@@ -5,6 +5,26 @@ workflow:
   version: "2.0.0"
   description: "Design, document and release a public API or SDK with versioning and deprecation."
 steps:
+  - id: "setup"
+    command: "sdd.init"
+    input:
+      args: "complete stage Set up the workspace for API / SDK Platform"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "api_platform_setup_verdict"
+    message: "Gate 1: Set up the workspace. Evidence: Project initialized; Active feature recorded; Template stack resolves"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "setup"
+    command: "sdd.init"
+    input:
+      args: "complete stage Set up the workspace for API / SDK Platform"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "api_platform_setup_verdict"
+    message: "Gate 2: Set up the workspace. Evidence: Project initialized; Active feature recorded; Template stack resolves"
+    options: [approve, reject]
+    on_reject: abort
   - id: "design"
     command: "sdd.specify"
     input:
@@ -12,7 +32,7 @@ steps:
   - id: "gate-design"
     type: gate
     verdict_input: "api_platform_design_verdict"
-    message: "Gate 1: Design the contract. Evidence: Contract reviewed; Error model defined; Versioning chosen"
+    message: "Gate 3: Design the contract. Evidence: Contract reviewed; Error model defined; Versioning chosen"
     options: [approve, reject]
     on_reject: abort
   - id: "build"
@@ -22,7 +42,7 @@ steps:
   - id: "gate-build"
     type: gate
     verdict_input: "api_platform_build_verdict"
-    message: "Gate 2: Build and test. Evidence: Contract tests pass; Backward compatibility checked"
+    message: "Gate 4: Build and test. Evidence: Contract tests pass; Backward compatibility checked"
     options: [approve, reject]
     on_reject: abort
   - id: "docs"
@@ -32,7 +52,7 @@ steps:
   - id: "gate-docs"
     type: gate
     verdict_input: "api_platform_docs_verdict"
-    message: "Gate 3: Document and publish SDK. Evidence: Every endpoint documented; Examples tested"
+    message: "Gate 5: Document and publish SDK. Evidence: Every endpoint documented; Examples tested"
     options: [approve, reject]
     on_reject: abort
   - id: "release"
@@ -42,7 +62,7 @@ steps:
   - id: "gate-release"
     type: gate
     verdict_input: "api_platform_release_verdict"
-    message: "Gate 4: Release and deprecate. Evidence: Migration guide; Deprecation timeline; Rollback"
+    message: "Gate 6: Release and deprecate. Evidence: Migration guide; Deprecation timeline; Rollback"
     options: [approve, reject]
     on_reject: abort
   - id: "operate"
@@ -52,6 +72,26 @@ steps:
   - id: "gate-operate"
     type: gate
     verdict_input: "api_platform_operate_verdict"
-    message: "Gate 5: Operate. Evidence: Usage and error budgets; Support path"
+    message: "Gate 7: Operate. Evidence: Usage and error budgets; Support path"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for API / SDK Platform"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "api_platform_closeout_verdict"
+    message: "Gate 8: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for API / SDK Platform"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "api_platform_closeout_verdict"
+    message: "Gate 9: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort

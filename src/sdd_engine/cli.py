@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """SDD Engine - a Kilo-native, dependency-free reimplementation of GitHub Spec Kit.
 
 Stdlib only. Manages project scaffolds, template composition, extensions,
@@ -2202,6 +2202,422 @@ def playbook_show(pid: str, path: Path = Path(".")) -> dict:
     die(f"unknown playbook: {pid}")
 
 
+def _stage_ref(pb: dict, ref: str | int | None) -> int:
+    stages = pb.get("stages", [])
+    if ref in (None, ""):
+        return 0
+    value = str(ref)
+    for i, s in enumerate(stages):
+        if s["id"] == value or str(i + 1) == value:
+            return i
+    die(f"unknown stage for playbook {pb['id']}: {ref}")
+
+
+def _sync_state(pb: dict, st: dict) -> bool:
+    aliases = {
+        "validate": "discovery",
+        "specify": "requirements",
+        "design": "architecture",
+        "harden": "security",
+        "closeout": "operate",
+    }
+    old_stages = st.get("stages") or []
+    old_current = int(st.get("current", 0))
+    current_id = (
+        old_stages[old_current]["id"] if old_current < len(old_stages) else None
+    )
+    by_id = {}
+    for old in old_stages:
+        sid = aliases.get(old.get("id"), old.get("id"))
+        by_id.setdefault(sid, old)
+    merged = []
+    for definition in pb["stages"]:
+        item = by_id.get(definition["id"])
+        if item is None:
+            item = {
+                "id": definition["id"],
+                "name": definition["name"],
+                "status": "pending",
+                "evidence": [],
+                "gate": None,
+            }
+        else:
+            item["id"] = definition["id"]
+            item["name"] = definition["name"]
+        item.setdefault("status", "pending")
+        item.setdefault("evidence", [])
+        item.setdefault("gate", None)
+        merged.append(item)
+    target_id = aliases.get(current_id, current_id)
+    target = next(
+        (i for i, item in enumerate(merged) if item["id"] == target_id),
+        min(old_current, len(merged) - 1),
+    )
+    changed = st.get("stages") != merged or st.get("current") != target
+    st["stages"] = merged
+    st["current"] = target
+    if target < len(merged) and merged[target].get("status") in ("pending", "skipped"):
+        merged[target]["status"] = "active"
+    return changed
+
+
+def _stage_dir(path: Path, pid: str, sid: str) -> Path:
+    d = _pb_base(path) / pid / "stages" / sid
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def _answers_path(path: Path, pid: str, sid: str) -> Path:
+    return _stage_dir(path, pid, sid) / "answers.json"
+
+
+def _load_answers(path: Path, pid: str, sid: str) -> dict:
+    data = read_json(_answers_path(path, pid, sid), {})
+    if not isinstance(data, dict):
+        data = {}
+    data.setdefault("stage", sid)
+    data.setdefault("answers", {})
+    return data
+
+
+def _save_answers(path: Path, pid: str, sid: str, data: dict) -> None:
+    data["stage"] = sid
+    data["updated_at"] = now()
+    write_json(_answers_path(path, pid, sid), data)
+
+
+def _research_path(path: Path, pid: str, sid: str) -> Path:
+    return _stage_dir(path, pid, sid) / "research.json"
+
+
+def _load_research(path: Path, pid: str, sid: str) -> dict:
+    data = read_json(_research_path(path, pid, sid), {})
+    if not isinstance(data, dict):
+        data = {}
+    data.setdefault("stage", sid)
+    data.setdefault("status", "not-started")
+    data.setdefault("queries", [])
+    data.setdefault("sources", [])
+    data.setdefault("findings", [])
+    data.setdefault("brief", "")
+    return data
+
+
+def _save_research(path: Path, pid: str, sid: str, data: dict) -> None:
+    data["stage"] = sid
+    data["updated_at"] = now()
+    write_json(_research_path(path, pid, sid), data)
+    lines = [
+        f"# Stage research: {sid}",
+        "",
+        f"Status: {data.get('status', 'not-started')}",
+        f"Updated: {data.get('updated_at', '')}",
+        "",
+        "## Brief",
+        "",
+        data.get("brief") or "No research brief recorded yet.",
+        "",
+        "## Queries",
+        "",
+    ]
+    lines += [f"- {q}" for q in data.get("queries", [])] or ["- None recorded"]
+    lines += ["", "## Sources", ""]
+    sources = data.get("sources", [])
+    if sources:
+        for src in sources:
+            title = src.get("title") or src.get("url") or "Untitled source"
+            url = src.get("url", "")
+            published = src.get("published", "")
+            suffix = f" ({published})" if published else ""
+            lines.append(f"- [{title}]({url}){suffix}" if url else f"- {title}{suffix}")
+    else:
+        lines.append("- None recorded")
+    lines += ["", "## Findings", ""]
+    lines += [f"- {f}" for f in data.get("findings", [])] or ["- None recorded"]
+    (_stage_dir(path, pid, sid) / "research.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def _stage_progress(stage: dict, answers: dict, research: dict | None = None) -> dict:
+    questions = stage.get("questions", [])
+    required = [q for q in questions if q.get("required", False)]
+    recorded = answers.get("answers", {})
+    missing = []
+    for q in required:
+        entry = recorded.get(q["id"])
+        if not entry or entry.get("choice") == "unknown":
+            missing.append(q["id"])
+    answered = sum(1 for q in questions if q["id"] in recorded)
+    deferred = [qid for qid, a in recorded.items() if a.get("choice") == "deferred"]
+    unknown = [qid for qid, a in recorded.items() if a.get("choice") == "unknown"]
+    decisions = [qid for qid, a in recorded.items() if a.get("choice") == "decide"]
+    return {
+        "total": len(questions),
+        "answered": answered,
+        "required_total": len(required),
+        "required_answered": len(required) - len(missing),
+        "missing_required": missing,
+        "deferred": deferred,
+        "unknown": unknown,
+        "needs_decision": decisions,
+        "complete": not missing,
+    }
+
+
+def _stage_status_update(pb: dict, index: int, stage: dict, progress: dict, research: dict) -> str:
+    research_state = research.get("status", "not-started")
+    sources = len(research.get("sources", []))
+    lines = [
+        f"Stage {index + 1} of {len(pb['stages'])}: {stage['name']}.",
+        f"Inputs recorded: {progress['answered']}/{progress['total']} "
+        f"({progress['required_answered']}/{progress['required_total']} required).",
+        f"Research: {research_state} with {sources} cited source(s).",
+    ]
+    if progress["missing_required"]:
+        lines.append("Still needed: " + ", ".join(progress["missing_required"]) + ".")
+    if progress["needs_decision"]:
+        lines.append("Decision prompts: " + ", ".join(progress["needs_decision"]) + ".")
+    return " ".join(lines)
+
+
+def _next_step_prompt(pb: dict, index: int, stage: dict, progress: dict, research: dict) -> dict:
+    options = []
+    if not progress["complete"]:
+        options.append(
+            {
+                "label": "Answer the remaining stage questions (Recommended)",
+                "description": f"Collect {len(progress['missing_required'])} required input(s) before research or gate review.",
+            }
+        )
+    if research.get("status") != "complete":
+        options.append(
+            {
+                "label": "Run cited research for this stage",
+                "description": "Research current industry standards, options and recommendations before implementation.",
+            }
+        )
+    else:
+        options.append(
+            {
+                "label": "Review the cited stage research",
+                "description": "Inspect the cached brief, sources and recommendations before implementation.",
+            }
+        )
+    options.append(
+        {
+            "label": "Run the stage gate",
+            "description": "Validate evidence against the gate criteria and capture any override reason.",
+        }
+    )
+    options.append(
+        {
+            "label": "Brainstorm the next decision with me",
+            "description": "Use a focused question prompt to resolve ambiguity before moving on.",
+        }
+    )
+    options.append(
+        {
+            "label": "Pause and resume later",
+            "description": "Save all answers and continue from this exact stage and question next time.",
+        }
+    )
+    return {
+        "question": f"Stage {index + 1} ({stage['name']}) is ready for your next decision. What should we do?",
+        "header": "Playbook next step"[:30],
+        "options": options,
+        "multiple": False,
+    }
+
+
+def playbook_interview(path: Path, pid: str, stage_ref: str | None = None) -> dict:
+    pb = playbook_show(pid, path)
+    st = playbook_load(path, pid)
+    if _sync_state(pb, st):
+        write_json(_pb_state(path, pid), st)
+    index = _stage_ref(pb, stage_ref or st.get("current", 0) + 1)
+    stage = pb["stages"][index]
+    answers = _load_answers(path, pid, stage["id"])
+    research = _load_research(path, pid, stage["id"])
+    progress = _stage_progress(stage, answers, research)
+    return {
+        "playbook": pid,
+        "stage": {
+            "index": index + 1,
+            "total": len(pb["stages"]),
+            "id": stage["id"],
+            "name": stage["name"],
+            "purpose": stage.get("note", ""),
+            "artifacts": stage.get("artifacts", []),
+            "industry_standards": stage.get("industry_standards", []),
+        },
+        "status_update": _stage_status_update(pb, index, stage, progress, research),
+        "progress": progress,
+        "research": {
+            "required": (stage.get("research") or {}).get("required", True),
+            "status": research.get("status", "not-started"),
+            "sources": len(research.get("sources", [])),
+            "brief": research.get("brief", ""),
+            "plan": stage.get("research", {}),
+            "path": str(_stage_dir(path, pid, stage["id"]) / "research.md"),
+        },
+        "questions": stage.get("questions", []),
+        "brainstorm": stage.get("brainstorm", []),
+        "next_question": _next_step_prompt(pb, index, stage, progress, research),
+    }
+
+
+def playbook_answer(
+    path: Path,
+    pid: str,
+    stage_ref: str,
+    question_id: str,
+    values: list,
+    evidence: list,
+    sources: list,
+    note: str | None,
+    choice: str,
+) -> dict:
+    pb = playbook_show(pid, path)
+    index = _stage_ref(pb, stage_ref)
+    stage = pb["stages"][index]
+    questions = {q["id"]: q for q in stage.get("questions", [])}
+    if question_id not in questions:
+        die(f"unknown question for stage {stage['id']}: {question_id}")
+    q = questions[question_id]
+    if choice == "answered" and q.get("required") and not values:
+        die("required question needs at least one --value")
+    if choice == "deferred" and not note:
+        note = "Deferred with an explicit assumption; revisit before release."
+    if choice == "decide" and not note:
+        note = "User requested a joint decision; capture the options and recommendation."
+    answers = _load_answers(path, pid, stage["id"])
+    answers["answers"][question_id] = {
+        "values": values,
+        "choice": choice,
+        "note": note or "",
+        "evidence": evidence,
+        "sources": sources,
+        "answered_at": now(),
+    }
+    _save_answers(path, pid, stage["id"], answers)
+    st = playbook_load(path, pid)
+    idx = int(st.get("current", 0))
+    if idx == index:
+        stage_state = st["stages"][idx]
+        stage_state["inputs"] = _stage_progress(stage, answers, _load_research(path, pid, stage["id"]))
+        stage_state["last_activity"] = now()
+        st["updated_at"] = now()
+        write_json(_pb_state(path, pid), st)
+    research = _load_research(path, pid, stage["id"])
+    progress = _stage_progress(stage, answers, research)
+    return {
+        "saved": question_id,
+        "stage": stage["name"],
+        "choice": choice,
+        "progress": progress,
+        "status_update": _stage_status_update(pb, index, stage, progress, research),
+        "next_question": _next_step_prompt(pb, index, stage, progress, research),
+    }
+
+
+def playbook_research(
+    path: Path,
+    pid: str,
+    stage_ref: str,
+    status: str,
+    queries: list,
+    sources: list,
+    title: str | None,
+    published: str | None,
+    findings: list,
+    brief: str | None,
+) -> dict:
+    pb = playbook_show(pid, path)
+    index = _stage_ref(pb, stage_ref)
+    stage = pb["stages"][index]
+    research = _load_research(path, pid, stage["id"])
+    if status:
+        research["status"] = status
+    for query in queries:
+        if query not in research["queries"]:
+            research["queries"].append(query)
+    if sources:
+        for url in sources:
+            src = {"url": url}
+            if title:
+                src["title"] = title
+            if published:
+                src["published"] = published
+            research["sources"].append(src)
+    for finding in findings:
+        if finding not in research["findings"]:
+            research["findings"].append(finding)
+    if brief is not None:
+        research["brief"] = brief
+    if research["status"] == "not-started" and (queries or sources or findings or brief):
+        research["status"] = "in-progress"
+    _save_research(path, pid, stage["id"], research)
+    st = playbook_load(path, pid)
+    idx = int(st.get("current", 0))
+    if idx == index:
+        st["stages"][idx]["research"] = research["status"]
+        st["stages"][idx]["research_sources"] = len(research["sources"])
+        st["updated_at"] = now()
+        write_json(_pb_state(path, pid), st)
+    answers = _load_answers(path, pid, stage["id"])
+    progress = _stage_progress(stage, answers, research)
+    return {
+        "stage": stage["name"],
+        "research": {
+            "status": research["status"],
+            "queries": len(research["queries"]),
+            "sources": len(research["sources"]),
+            "findings": len(research["findings"]),
+            "path": str(_stage_dir(path, pid, stage["id"]) / "research.md"),
+        },
+        "progress": progress,
+        "status_update": _stage_status_update(pb, index, stage, progress, research),
+        "next_question": _next_step_prompt(pb, index, stage, progress, research),
+    }
+
+
+def playbook_resume(path: Path, pid: str, stage_ref: str | None = None) -> dict:
+    pb = playbook_show(pid, path)
+    st = playbook_load(path, pid)
+    if _sync_state(pb, st):
+        write_json(_pb_state(path, pid), st)
+    index = _stage_ref(pb, stage_ref) if stage_ref else int(st.get("current", 0))
+    if stage_ref:
+        for i, item in enumerate(st["stages"]):
+            if i < index and item.get("status") in ("pending", "active"):
+                item["status"] = "skipped"
+        st["stages"][index]["status"] = "active"
+        st["current"] = index
+        st["updated_at"] = now()
+        write_json(_pb_state(path, pid), st)
+    stage = pb["stages"][index]
+    answers = _load_answers(path, pid, stage["id"])
+    research = _load_research(path, pid, stage["id"])
+    progress = _stage_progress(stage, answers, research)
+    return {
+        "playbook": pid,
+        "status": st.get("status"),
+        "stage": {
+            "index": index + 1,
+            "total": len(pb["stages"]),
+            "id": stage["id"],
+            "name": stage["name"],
+            "status": st["stages"][index].get("status"),
+        },
+        "progress": progress,
+        "research": research.get("status", "not-started"),
+        "status_update": _stage_status_update(pb, index, stage, progress, research),
+        "resume_with": str(_stage_dir(path, pid, stage["id"]) / "answers.json"),
+        "questions": stage.get("questions", []),
+        "brainstorm": stage.get("brainstorm", []),
+        "next_question": _next_step_prompt(pb, index, stage, progress, research),
+    }
+
+
 def playbook_start(pid: str, path: Path, params: dict) -> dict:
     pb = playbook_show(pid, path)
     path = path.resolve()
@@ -2232,12 +2648,17 @@ def playbook_start(pid: str, path: Path, params: dict) -> dict:
     dest.parent.mkdir(parents=True, exist_ok=True)
     write_json(dest, state)
     first = pb["stages"][0]
+    view = playbook_interview(path, pid, first["id"])
     return {
         "started": pid,
         "state": str(dest),
         "stage": first["name"],
         "modes": first["modes"],
         "gate": [i["criterion"] for i in (first.get("gate") or {}).get("items", [])],
+        "status_update": view["status_update"],
+        "research": view["research"],
+        "question_count": len(view["questions"]),
+        "next_question": view["next_question"],
     }
 
 
@@ -2288,9 +2709,26 @@ def playbook_load(path: Path, pid: str | None = None) -> dict:
 
 def playbook_status(path: Path, pid: str | None = None) -> dict:
     st = playbook_load(path, pid)
-    return {
+    pb = playbook_show(st["id"], path)
+    if _sync_state(pb, st):
+        write_json(_pb_state(path, st["id"]), st)
+    out = {
         k: st.get(k) for k in ("id", "name", "domain", "params", "current", "status", "started_at")
     } | {"stages": st.get("stages", [])}
+    idx = int(st.get("current", 0))
+    if idx < len(st.get("stages", [])):
+        sid = st["stages"][idx]["id"]
+        answers = _load_answers(path, st["id"], sid)
+        research = _load_research(path, st["id"], sid)
+        progress = _stage_progress(pb["stages"][idx], answers, research)
+        out["answers_path"] = str(_answers_path(path, st["id"], sid))
+        out["research_path"] = str(_research_path(path, st["id"], sid))
+        out["recorded_answers"] = len(answers.get("answers", {}))
+        out["research_status"] = research.get("status", "not-started")
+        out["input_progress"] = progress
+        out["status_update"] = _stage_status_update(pb, idx, pb["stages"][idx], progress, research)
+        out["next_question"] = _next_step_prompt(pb, idx, pb["stages"][idx], progress, research)
+    return out
 
 
 def playbook_gate(
@@ -2302,13 +2740,15 @@ def playbook_gate(
     items: list | None = None,
 ) -> dict:
     st = playbook_load(path, pid)
+    pb = playbook_show(pid, path)
+    if _sync_state(pb, st):
+        write_json(_pb_state(path, pid), st)
     idx = int(st.get("current", 0))
     if idx >= len(st["stages"]):
         die("playbook already complete")
     stage = st["stages"][idx]
     if stage["status"] == "passed":
         return {"stage": stage["name"], "status": "already-passed"}
-    pb = playbook_show(pid, path)
     definition = pb["stages"][idx]
     criteria = (definition.get("gate") or {}).get("items", [])
     supplied = {}
@@ -2342,16 +2782,25 @@ def playbook_gate(
     }
     st["updated_at"] = now()
     write_json(_pb_state(path, pid), st)
+    answers = _load_answers(path, pid, definition["id"])
+    research = _load_research(path, pid, definition["id"])
+    progress = _stage_progress(definition, answers, research)
     return {
         "stage": stage["name"],
         "status": "passed",
         "override": bool(override),
         "items": supplied,
+        "input_progress": progress,
+        "status_update": _stage_status_update(pb, idx, definition, progress, research),
+        "next_question": _next_step_prompt(pb, idx, definition, progress, research),
     }
 
 
 def playbook_next(path: Path, pid: str) -> dict:
     st = playbook_load(path, pid)
+    pb = playbook_show(pid, path)
+    if _sync_state(pb, st):
+        write_json(_pb_state(path, pid), st)
     idx = int(st.get("current", 0))
     if idx >= len(st["stages"]):
         return {"status": "complete"}
@@ -2362,18 +2811,44 @@ def playbook_next(path: Path, pid: str) -> dict:
         st["status"] = "complete"
         st["current"] = idx + 1
         write_json(_pb_state(path, pid), st)
-        return {"status": "complete", "playbook": pid}
+        return {
+            "status": "complete",
+            "playbook": pid,
+            "next_question": {
+                "question": "The playbook is complete. What should we do with the delivered artifacts?",
+                "header": "Playbook complete",
+                "options": [
+                    {
+                        "label": "Run a post-launch review",
+                        "description": "Assess outcomes, evidence, operational readiness and lessons learned.",
+                    },
+                    {
+                        "label": "Start a follow-on playbook",
+                        "description": "Choose the next playbook while preserving this project's artifacts.",
+                    },
+                    {
+                        "label": "Export the artifact inventory",
+                        "description": "Package the complete evidence trail for handover.",
+                    },
+                ],
+                "multiple": False,
+            },
+        }
     st["current"] = idx + 1
     st["stages"][idx + 1]["status"] = "active"
     write_json(_pb_state(path, pid), st)
     pb = playbook_show(pid, path)
     nxt = pb["stages"][idx + 1]
+    view = playbook_interview(path, pid, nxt["id"])
     return {
         "status": "running",
         "stage": nxt["name"],
         "modes": nxt["modes"],
         "gate": [i["criterion"] for i in (nxt.get("gate") or {}).get("items", [])],
         "artifacts": nxt["artifacts"],
+        "status_update": view["status_update"],
+        "question_count": len(view["questions"]),
+        "next_question": view["next_question"],
     }
 
 
@@ -3709,6 +4184,39 @@ def build_parser():
     x = ps.add_parser("next")
     x.add_argument("id")
     x.add_argument("--path", default=".")
+    x = ps.add_parser("interview")
+    x.add_argument("id")
+    x.add_argument("--stage")
+    x.add_argument("--path", default=".")
+    x = ps.add_parser("answer")
+    x.add_argument("id")
+    x.add_argument("--stage", required=True)
+    x.add_argument("--question", required=True)
+    x.add_argument("--value", action="append", default=[])
+    x.add_argument("--evidence", action="append", default=[])
+    x.add_argument("--source", action="append", default=[])
+    x.add_argument("--note")
+    x.add_argument("--defer", action="store_true")
+    x.add_argument("--unknown", action="store_true")
+    x.add_argument("--decide", action="store_true")
+    x.add_argument("--path", default=".")
+    x = ps.add_parser("research")
+    x.add_argument("id")
+    x.add_argument("--stage", required=True)
+    x.add_argument(
+        "--status", choices=["not-started", "in-progress", "complete"], default=None
+    )
+    x.add_argument("--query", action="append", default=[])
+    x.add_argument("--source", action="append", default=[])
+    x.add_argument("--title")
+    x.add_argument("--published")
+    x.add_argument("--finding", action="append", default=[])
+    x.add_argument("--brief")
+    x.add_argument("--path", default=".")
+    x = ps.add_parser("resume")
+    x.add_argument("id")
+    x.add_argument("--stage")
+    x.add_argument("--path", default=".")
     x = ps.add_parser("compose")
     x.add_argument("--name", required=True)
     x.add_argument("--stages", required=True)
@@ -3905,6 +4413,55 @@ def main(argv=None) -> int:
             return EXIT_OK
         if action == "next":
             emit(playbook_next(base, args.id), True)
+            return EXIT_OK
+        if action == "interview":
+            emit(playbook_interview(base, args.id, getattr(args, "stage", None)), True)
+            return EXIT_OK
+        if action == "answer":
+            choice = "answered"
+            if getattr(args, "defer", False):
+                choice = "deferred"
+            if getattr(args, "unknown", False):
+                choice = "unknown"
+            if getattr(args, "decide", False):
+                choice = "decide"
+            emit(
+                playbook_answer(
+                    base,
+                    args.id,
+                    args.stage,
+                    args.question,
+                    args.value,
+                    args.evidence,
+                    args.source,
+                    args.note,
+                    choice,
+                ),
+                True,
+            )
+            return EXIT_OK
+        if action == "research":
+            sources = list(args.source)
+            if args.title and not sources:
+                sources = [""]
+            emit(
+                playbook_research(
+                    base,
+                    args.id,
+                    args.stage,
+                    args.status,
+                    args.query,
+                    sources,
+                    args.title,
+                    args.published,
+                    args.finding,
+                    args.brief,
+                ),
+                True,
+            )
+            return EXIT_OK
+        if action == "resume":
+            emit(playbook_resume(base, args.id, getattr(args, "stage", None)), True)
             return EXIT_OK
         die(f"unknown playbook action: {action}")
 

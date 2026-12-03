@@ -122,6 +122,9 @@ def transform(pb):
 
 
 PLAYBOOKS = [transform(p) for p in old["playbooks"]]
+_product = json.loads((ASSETS / "product-zero-to-one.json").read_text(encoding="utf-8"))
+PLAYBOOKS = [p for p in PLAYBOOKS if p["id"] != _product["id"]]
+PLAYBOOKS.insert(0, _product)
 by_id = {p["id"]: p for p in PLAYBOOKS}
 
 
@@ -961,6 +964,15 @@ NEW.append(
 )
 
 PLAYBOOKS.extend(NEW)
+_seen = set()
+_merged = []
+for _pb in PLAYBOOKS:
+    if _pb["id"] in _seen:
+        continue
+    _seen.add(_pb["id"])
+    _merged.append(_pb)
+PLAYBOOKS = _merged
+by_id = {p["id"]: p for p in PLAYBOOKS}
 for _pb in PLAYBOOKS:
     _pb.setdefault("version", "2.0.0")
 

@@ -1,0 +1,5212 @@
+{
+  "id": "product-zero-to-one",
+  "domain": "software",
+  "name": "Product Zero-to-One",
+  "version": "2.0.0",
+  "purpose": "Take a new product from validated problem to a released, measured and operable v1 using a 14-stage industry-standard lifecycle.",
+  "outcomes": [
+    "Validated problem, market and business case",
+    "Executable product specification, experience and architecture",
+    "Secure, tested and operable v1",
+    "Evidence-based launch and post-launch learning"
+  ],
+  "parameters": [
+    {
+      "key": "product",
+      "question": "What is the product and who is it for?",
+      "required": true
+    },
+    {
+      "key": "stack",
+      "question": "Language, framework, data store, hosting?",
+      "required": true
+    },
+    {
+      "key": "constraints",
+      "question": "Budget, deadline, compliance or platform constraints?",
+      "required": false
+    },
+    {
+      "key": "stage",
+      "question": "Resume from which stage?",
+      "required": false
+    }
+  ],
+  "stages": [
+    {
+      "id": "discovery",
+      "name": "Discovery and problem framing",
+      "modes": [
+        "assess-intake",
+        "assess-define",
+        "research"
+      ],
+      "engine": [
+        "frame the outcome before proposing a solution",
+        "capture the customer story and the job to be done",
+        "separate observations, assumptions and decisions",
+        "record the go/continue/kill decision"
+      ],
+      "artifacts": [
+        ".specify/playbooks/product-zero-to-one/discovery/decision.md",
+        ".specify/playbooks/product-zero-to-one/discovery/brief.md"
+      ],
+      "gate": {
+        "criteria": [
+          "Outcome and target customer are explicit",
+          "Problem story is evidenced, not solution-led",
+          "Riskiest desirability, viability, feasibility, usability and ethical assumptions are recorded",
+          "Go/continue/kill decision and owner are recorded"
+        ],
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Outcome and target customer are explicit",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Problem story is evidenced, not solution-led",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Riskiest desirability, viability, feasibility, usability and ethical assumptions are recorded",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c4",
+            "criterion": "Go/continue/kill decision and owner are recorded",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "research",
+        "engineering"
+      ],
+      "note": "Start from a measurable outcome and customer evidence. Do not name a solution until the problem, segment and alternatives are understood.",
+      "industry_standards": [
+        {
+          "name": "Design Council Double Diamond",
+          "url": "https://www.designcouncil.org.uk/resources/the-double-diamond",
+          "use": "Discover, define, develop and deliver framing for product discovery and design."
+        },
+        {
+          "name": "Opportunity Solution Tree",
+          "url": "https://www.producttalk.org/opportunity-solution-trees/",
+          "use": "Outcome -> opportunities -> solutions -> assumption tests."
+        },
+        {
+          "name": "Stage-Gate Discovery-to-Launch",
+          "url": "https://www.stage-gate.com/blog/the-stage-gate-model-an-overview",
+          "use": "Stage and gate governance from discovery through launch and post-launch review."
+        }
+      ],
+      "questions": [
+        {
+          "id": "outcome",
+          "section": "Outcome",
+          "prompt": "What measurable outcome should this product change, and for whom? Include the baseline and target horizon.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "customer",
+          "section": "Customer",
+          "prompt": "Who experiences the problem most acutely? Describe the primary segment, secondary segment and excluded users.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "job",
+          "section": "Job to be done",
+          "prompt": "What job is the customer trying to get done, in their own words, and what triggers the need?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "story",
+          "section": "Evidence",
+          "prompt": "Describe the last three real situations where the customer struggled. What happened, what did they do, and what did it cost them?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "alternatives",
+          "section": "Alternatives",
+          "prompt": "What do customers use today: competitors, spreadsheets, manual work, internal tools or doing nothing? Why is that insufficient?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "frequency",
+          "section": "Problem quality",
+          "prompt": "How frequent, severe and urgent is the problem? Select all that apply.",
+          "type": "multi",
+          "required": true,
+          "multiple": true,
+          "options": [
+            {
+              "value": "daily",
+              "label": "Daily",
+              "description": ""
+            },
+            {
+              "value": "weekly",
+              "label": "Weekly",
+              "description": ""
+            },
+            {
+              "value": "monthly",
+              "label": "Monthly",
+              "description": ""
+            },
+            {
+              "value": "seasonal",
+              "label": "Seasonal",
+              "description": ""
+            },
+            {
+              "value": "high-severity",
+              "label": "High Severity",
+              "description": ""
+            },
+            {
+              "value": "regulatory",
+              "label": "Regulatory",
+              "description": ""
+            },
+            {
+              "value": "revenue-impact",
+              "label": "Revenue Impact",
+              "description": ""
+            },
+            {
+              "value": "safety-impact",
+              "label": "Safety Impact",
+              "description": ""
+            }
+          ],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "why-now",
+          "section": "Why now",
+          "prompt": "Why is this problem worth solving now rather than next quarter? Include market, technology, policy or organisational triggers.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "assumptions",
+          "section": "Assumptions",
+          "prompt": "List the five riskiest assumptions across desirable, viable, feasible, usable and ethical. Which evidence would falsify each?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "non-goals",
+          "section": "Scope",
+          "prompt": "What is explicitly out of scope for this product's first release, and why?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "stakeholders",
+          "section": "Stakeholders",
+          "prompt": "Who are the sponsor, decision-maker, users, buyers, operators and blockers? What does each need?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "constraints",
+          "section": "Constraints",
+          "prompt": "What budget, deadline, platform, contractual, legal or team constraints apply?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "success-signal",
+          "section": "Success",
+          "prompt": "What leading signal would prove the problem is worth continuing to investigate?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "decision",
+          "section": "Decision",
+          "prompt": "What is the decision now?",
+          "type": "single",
+          "required": true,
+          "multiple": false,
+          "options": [
+            {
+              "value": "continue",
+              "label": "Continue to research",
+              "description": "Proceed to market and user research."
+            },
+            {
+              "value": "pause",
+              "label": "Pause",
+              "description": "Hold until a named dependency is resolved."
+            },
+            {
+              "value": "kill",
+              "label": "Kill",
+              "description": "Stop investment and record why."
+            }
+          ],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        }
+      ],
+      "brainstorm": [
+        "Which assumption would make the whole product idea fail if it were false?",
+        "Which customer segment is most likely to be a false positive, and how will we test that?",
+        "What evidence would make us stop rather than pivot?"
+      ],
+      "research": {
+        "required": true,
+        "objectives": [
+          "Validate the problem space and whether the need is real, frequent and valuable",
+          "Identify the segment, alternatives and current workarounds",
+          "Find regulatory or market constraints that change the product framing"
+        ],
+        "queries": [
+          "jobs to be done customer interviews product discovery",
+          "opportunity solution tree continuous discovery",
+          "problem validation evidence product management"
+        ],
+        "source_types": [
+          "independent customer interviews",
+          "market reports",
+          "competitor documentation",
+          "regulatory guidance"
+        ],
+        "deliverable": "A cited discovery brief separating observations, assumptions, evidence and the decision.",
+        "cache": "research.json and research.md in the stage folder",
+        "recommendations": [
+          "Anchor the stage to one measurable outcome and a specific customer segment; reject solution-first framing.",
+          "Collect concrete past-behaviour stories before asking for opinions or feature requests.",
+          "Test the riskiest desirability, viability, feasibility, usability and ethical assumptions explicitly.",
+          "Record a go/continue/kill decision with an owner and the evidence that would reverse it."
+        ]
+      }
+    },
+    {
+      "id": "research",
+      "name": "Market and user research",
+      "modes": [
+        "assess-research",
+        "research",
+        "analyze"
+      ],
+      "engine": [
+        "design a research protocol before collecting data",
+        "interview users about past behaviour, not hypothetical intent",
+        "size the market with explicit assumptions",
+        "synthesise evidence into opportunities and confidence"
+      ],
+      "artifacts": [
+        ".specify/playbooks/product-zero-to-one/research/research-plan.md",
+        ".specify/playbooks/product-zero-to-one/research/evidence.md"
+      ],
+      "gate": {
+        "criteria": [
+          "Research questions, sample and method are documented a priori",
+          "Evidence includes at least two independent sources per critical claim",
+          "Market sizing assumptions are explicit and reproducible",
+          "Synthesis separates facts, interpretations and open questions"
+        ],
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Research questions, sample and method are documented a priori",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Evidence includes at least two independent sources per critical claim",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Market sizing assumptions are explicit and reproducible",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c4",
+            "criterion": "Synthesis separates facts, interpretations and open questions",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "research",
+        "data"
+      ],
+      "note": "Use a written protocol, search log and inclusion criteria. Distinguish qualitative insight from market fact and record confidence.",
+      "industry_standards": [
+        {
+          "name": "Opportunity Solution Tree",
+          "url": "https://www.producttalk.org/opportunity-solution-trees/",
+          "use": "Outcome -> opportunities -> solutions -> assumption tests."
+        },
+        {
+          "name": "Gartner product planning",
+          "url": "https://www.gartner.com/en/product-management/topics/product-planning",
+          "use": "Market sizing, segmentation, voice of customer and business planning."
+        },
+        {
+          "name": "Stage-Gate Discovery-to-Launch",
+          "url": "https://www.stage-gate.com/blog/the-stage-gate-model-an-overview",
+          "use": "Stage and gate governance from discovery through launch and post-launch review."
+        }
+      ],
+      "questions": [
+        {
+          "id": "questions",
+          "section": "Protocol",
+          "prompt": "What are the three to five research questions this stage must answer? Rank them by decision impact.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "method",
+          "section": "Protocol",
+          "prompt": "Which research methods will you use? Select all that apply.",
+          "type": "multi",
+          "required": true,
+          "multiple": true,
+          "options": [
+            {
+              "value": "customer-interviews",
+              "label": "Customer Interviews",
+              "description": ""
+            },
+            {
+              "value": "contextual-inquiry",
+              "label": "Contextual Inquiry",
+              "description": ""
+            },
+            {
+              "value": "usability-test",
+              "label": "Usability Test",
+              "description": ""
+            },
+            {
+              "value": "survey",
+              "label": "Survey",
+              "description": ""
+            },
+            {
+              "value": "diary-study",
+              "label": "Diary Study",
+              "description": ""
+            },
+            {
+              "value": "analytics",
+              "label": "Analytics",
+              "description": ""
+            },
+            {
+              "value": "competitor-teardown",
+              "label": "Competitor Teardown",
+              "description": ""
+            },
+            {
+              "value": "desk-research",
+              "label": "Desk Research",
+              "description": ""
+            }
+          ],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "sample",
+          "section": "Sample",
+          "prompt": "Who will you recruit, how many, how will you screen them, and what incentive or access is required?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "icp",
+          "section": "Market",
+          "prompt": "Describe the ideal customer profile: industry, size, role, trigger, budget owner and disqualifiers.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "market-size",
+          "section": "Market",
+          "prompt": "What are the TAM, SAM and SOM estimates? State the top-down and bottom-up assumptions and sources.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "competition",
+          "section": "Competition",
+          "prompt": "Who are the direct, indirect and substitute alternatives? What evidence shows they are winning or failing?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "willingness",
+          "section": "Demand",
+          "prompt": "What evidence shows willingness to pay, switch or change behaviour? Include price points and objections.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "interview-log",
+          "section": "Evidence",
+          "prompt": "Summarise the strongest customer stories and exact quotes. What surprised you or contradicted the team?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "synthesis",
+          "section": "Synthesis",
+          "prompt": "What patterns emerged? Group them into opportunities and rank by evidence strength and expected outcome impact.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "confidence",
+          "section": "Confidence",
+          "prompt": "For each critical claim, what is the confidence level and what would raise it?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "unknowns",
+          "section": "Unknowns",
+          "prompt": "What remains unknown, unrepresentative or ethically sensitive? What will you not claim?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "decision",
+          "section": "Decision",
+          "prompt": "What decision does the evidence support?",
+          "type": "single",
+          "required": true,
+          "multiple": false,
+          "options": [
+            {
+              "value": "proceed",
+              "label": "Proceed",
+              "description": "Evidence is sufficient to shape a product."
+            },
+            {
+              "value": "more-research",
+              "label": "Research more",
+              "description": "A critical unknown remains."
+            },
+            {
+              "value": "pivot",
+              "label": "Pivot",
+              "description": "Change segment, problem or approach."
+            },
+            {
+              "value": "kill",
+              "label": "Kill",
+              "description": "The opportunity does not justify investment."
+            }
+          ],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        }
+      ],
+      "brainstorm": [
+        "Which finding is strongest, and which is only a plausible story?",
+        "What sample bias could invalidate the research?",
+        "Which segment has the highest pain and ability to pay, even if it is not the largest?"
+      ],
+      "research": {
+        "required": true,
+        "objectives": [
+          "Test the riskiest problem and segment assumptions with primary and secondary evidence",
+          "Estimate market size with explicit top-down and bottom-up assumptions",
+          "Map competitors, substitutes and willingness to pay"
+        ],
+        "queries": [
+          "TAM SAM SOM market sizing product",
+          "customer interview synthesis opportunity solution tree",
+          "competitive analysis product market research"
+        ],
+        "source_types": [
+          "customer interviews",
+          "industry reports",
+          "analyst estimates",
+          "competitor pricing and documentation"
+        ],
+        "deliverable": "A research plan, search log, evidence table, opportunity map and cited confidence assessment.",
+        "cache": "research.json and research.md in the stage folder",
+        "recommendations": [
+          "Write the protocol, sample and inclusion criteria before collecting evidence.",
+          "Triangulate critical claims with at least two independent sources and label confidence.",
+          "Show top-down and bottom-up TAM/SAM/SOM assumptions instead of a single market number.",
+          "Separate observed facts, interpreted opportunities and unresolved unknowns in the synthesis."
+        ]
+      }
+    },
+    {
+      "id": "business-case",
+      "name": "Business case and product strategy",
+      "modes": [
+        "assess-shape",
+        "assess-decide",
+        "proposal",
+        "research"
+      ],
+      "engine": [
+        "define value proposition and positioning",
+        "model revenue, cost and unit economics",
+        "compare build, buy, partner and defer",
+        "record investment decision and guardrails"
+      ],
+      "artifacts": [
+        ".specify/playbooks/product-zero-to-one/business-case/business-case.md",
+        ".specify/playbooks/product-zero-to-one/business-case/model.json"
+      ],
+      "gate": {
+        "criteria": [
+          "Value proposition and positioning are evidence-based",
+          "Revenue, cost and unit economics have explicit assumptions",
+          "Alternatives and opportunity cost are compared",
+          "Investment decision, owner and guardrails are recorded"
+        ],
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Value proposition and positioning are evidence-based",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Revenue, cost and unit economics have explicit assumptions",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Alternatives and opportunity cost are compared",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c4",
+            "criterion": "Investment decision, owner and guardrails are recorded",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "research",
+        "consulting"
+      ],
+      "note": "A business case is a decision document, not a sales pitch. Show assumptions, ranges and what would change the answer.",
+      "industry_standards": [
+        {
+          "name": "Stage-Gate Discovery-to-Launch",
+          "url": "https://www.stage-gate.com/blog/the-stage-gate-model-an-overview",
+          "use": "Stage and gate governance from discovery through launch and post-launch review."
+        },
+        {
+          "name": "Gartner product planning",
+          "url": "https://www.gartner.com/en/product-management/topics/product-planning",
+          "use": "Market sizing, segmentation, voice of customer and business planning."
+        },
+        {
+          "name": "Forrester launch best practices",
+          "url": "https://www.forrester.com/blogs/seven-launch-best-practices-to-drive-the-results-you-want/",
+          "use": "Launch goals, audience segmentation, proof and cross-functional readiness."
+        }
+      ],
+      "questions": [
+        {
+          "id": "value-prop",
+          "section": "Strategy",
+          "prompt": "State the value proposition in one sentence: for whom, what outcome, why better than alternatives.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "positioning",
+          "section": "Strategy",
+          "prompt": "How will the product be positioned and categorised? What are the three proof points?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "model",
+          "section": "Business model",
+          "prompt": "How does value become revenue? Select all that apply.",
+          "type": "multi",
+          "required": true,
+          "multiple": true,
+          "options": [
+            {
+              "value": "subscription",
+              "label": "Subscription",
+              "description": ""
+            },
+            {
+              "value": "usage-based",
+              "label": "Usage Based",
+              "description": ""
+            },
+            {
+              "value": "seat-based",
+              "label": "Seat Based",
+              "description": ""
+            },
+            {
+              "value": "transaction-fee",
+              "label": "Transaction Fee",
+              "description": ""
+            },
+            {
+              "value": "licence",
+              "label": "Licence",
+              "description": ""
+            },
+            {
+              "value": "services",
+              "label": "Services",
+              "description": ""
+            },
+            {
+              "value": "marketplace",
+              "label": "Marketplace",
+              "description": ""
+            },
+            {
+              "value": "internal-cost-savings",
+              "label": "Internal Cost Savings",
+              "description": ""
+            },
+            {
+              "value": "advertising",
+              "label": "Advertising",
+              "description": ""
+            }
+          ],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "pricing",
+          "section": "Pricing",
+          "prompt": "What price, package and willingness-to-pay evidence exists? Include discounting and expansion paths.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "unit-economics",
+          "section": "Economics",
+          "prompt": "What are CAC, gross margin, payback, LTV and contribution margin assumptions? Show the ranges.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "costs",
+          "section": "Economics",
+          "prompt": "What are the build, run, support, compliance and go-to-market costs for the first 12 months?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "funding",
+          "section": "Funding",
+          "prompt": "What funding or budget is available, who owns it, and what stage gates release it?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "alternatives",
+          "section": "Options",
+          "prompt": "Compare build, buy, partner, manual service and defer. What are the trade-offs and reversibility?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "strategic-fit",
+          "section": "Strategy",
+          "prompt": "How does this support the organisation's strategy, and what would make it a distraction?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "risks",
+          "section": "Risk",
+          "prompt": "What are the top commercial, legal, operational and reputational risks? Include mitigations and owners.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "guardrails",
+          "section": "Guardrails",
+          "prompt": "What spend, scope or risk limits must not be crossed without a new decision?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "decision",
+          "section": "Decision",
+          "prompt": "What investment decision is requested?",
+          "type": "single",
+          "required": true,
+          "multiple": false,
+          "options": [
+            {
+              "value": "invest",
+              "label": "Invest",
+              "description": "Fund discovery and delivery."
+            },
+            {
+              "value": "seed",
+              "label": "Seed a bounded experiment",
+              "description": "Fund a small test first."
+            },
+            {
+              "value": "defer",
+              "label": "Defer",
+              "description": "Wait for a named condition."
+            },
+            {
+              "value": "reject",
+              "label": "Reject",
+              "description": "Do not invest."
+            }
+          ],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        }
+      ],
+      "brainstorm": [
+        "Which unit-economics assumption is most fragile?",
+        "What would have to be true for this to be a venture-scale opportunity?",
+        "Would a manual concierge version prove demand faster and cheaper?"
+      ],
+      "research": {
+        "required": true,
+        "objectives": [
+          "Benchmark pricing, packaging and unit economics for comparable products",
+          "Identify regulatory, procurement and competitive constraints",
+          "Test the commercial case against credible alternatives"
+        ],
+        "queries": [
+          "SaaS pricing benchmark gross margin CAC payback",
+          "product business case template unit economics",
+          "build buy partner decision software"
+        ],
+        "source_types": [
+          "pricing pages",
+          "analyst reports",
+          "public financial filings",
+          "procurement guidance"
+        ],
+        "deliverable": "A cited business case with sensitivity ranges, alternatives and a decision recommendation.",
+        "cache": "research.json and research.md in the stage folder",
+        "recommendations": [
+          "Express pricing, CAC, margin and payback as ranges with the assumptions that move them.",
+          "Compare build, buy, partner, manual service and defer, including reversibility and opportunity cost.",
+          "Tie the investment request to stage-gated funding and explicit guardrails.",
+          "Show what would make the business case fail, not only why it will succeed."
+        ]
+      }
+    },
+    {
+      "id": "constitution",
+      "name": "Vision, principles and engineering constitution",
+      "modes": [
+        "constitution",
+        "assess-define"
+      ],
+      "engine": [
+        "write the product vision and non-negotiable principles",
+        "set measurable quality attributes",
+        "define decision rights and governance",
+        "make the constitution enforceable at gates"
+      ],
+      "artifacts": [
+        ".specify/memory/constitution.md",
+        ".specify/playbooks/product-zero-to-one/constitution/quality-attributes.md"
+      ],
+      "gate": {
+        "criteria": [
+          "Vision and target outcome are explicit",
+          "Four to six principles are specific and testable",
+          "Quality attributes and targets are measurable",
+          "Governance, decision rights and exceptions are stated"
+        ],
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Vision and target outcome are explicit",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Four to six principles are specific and testable",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Quality attributes and targets are measurable",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c4",
+            "criterion": "Governance, decision rights and exceptions are stated",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "engineering",
+        "security"
+      ],
+      "note": "Principles must change decisions. If a principle cannot fail a gate, it is a slogan.",
+      "industry_standards": [
+        {
+          "name": "ISO/IEC 25010:2023",
+          "url": "https://www.iso.org/standard/78176.html",
+          "use": "Product quality model and measurable non-functional requirements."
+        },
+        {
+          "name": "NIST SP 800-218 SSDF",
+          "url": "https://csrc.nist.gov/projects/ssdf",
+          "use": "Prepare, protect, produce and respond secure development practices."
+        },
+        {
+          "name": "Stage-Gate Discovery-to-Launch",
+          "url": "https://www.stage-gate.com/blog/the-stage-gate-model-an-overview",
+          "use": "Stage and gate governance from discovery through launch and post-launch review."
+        }
+      ],
+      "questions": [
+        {
+          "id": "vision",
+          "section": "Vision",
+          "prompt": "What future state does this product create, and what must remain true even under pressure?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "principles",
+          "section": "Principles",
+          "prompt": "List four to six principles. For each, state the trade-off it forces and the evidence that proves it.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "quality",
+          "section": "Quality attributes",
+          "prompt": "Which quality attributes matter most? Select all that apply.",
+          "type": "multi",
+          "required": true,
+          "multiple": true,
+          "options": [
+            {
+              "value": "functional-suitability",
+              "label": "Functional Suitability",
+              "description": ""
+            },
+            {
+              "value": "performance-efficiency",
+              "label": "Performance Efficiency",
+              "description": ""
+            },
+            {
+              "value": "compatibility",
+              "label": "Compatibility",
+              "description": ""
+            },
+            {
+              "value": "usability",
+              "label": "Usability",
+              "description": ""
+            },
+            {
+              "value": "reliability",
+              "label": "Reliability",
+              "description": ""
+            },
+            {
+              "value": "security",
+              "label": "Security",
+              "description": ""
+            },
+            {
+              "value": "maintainability",
+              "label": "Maintainability",
+              "description": ""
+            },
+            {
+              "value": "portability",
+              "label": "Portability",
+              "description": ""
+            },
+            {
+              "value": "safety",
+              "label": "Safety",
+              "description": ""
+            },
+            {
+              "value": "accessibility",
+              "label": "Accessibility",
+              "description": ""
+            }
+          ],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "targets",
+          "section": "Quality targets",
+          "prompt": "For each selected quality attribute, define a measurable target and verification method.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "security-baseline",
+          "section": "Security",
+          "prompt": "What security baseline applies: OWASP ASVS level, SSDF practices, data classification or regulatory standard?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "accessibility",
+          "section": "Accessibility",
+          "prompt": "What accessibility conformance level and assistive-technology coverage are required?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "privacy",
+          "section": "Privacy",
+          "prompt": "What data is personal, sensitive or regulated? What privacy principles and retention rules apply?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "operating-model",
+          "section": "Governance",
+          "prompt": "Who owns product, architecture, security, quality, release and operations decisions?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "exceptions",
+          "section": "Governance",
+          "prompt": "How are exceptions requested, approved, time-boxed and recorded?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "definition-done",
+          "section": "Governance",
+          "prompt": "What organisation-wide definition of done applies to every stage and release?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "enforcement",
+          "section": "Governance",
+          "prompt": "How will the constitution be checked at each gate, and who can block a release?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        }
+      ],
+      "brainstorm": [
+        "Which principle will be hardest to honour under deadline pressure?",
+        "Which quality attribute conflicts most with speed, and how will we adjudicate?",
+        "What would make us amend the constitution rather than quietly ignore it?"
+      ],
+      "research": {
+        "required": true,
+        "objectives": [
+          "Select quality attributes and measurable targets using ISO/IEC 25010",
+          "Identify applicable security, privacy and accessibility baselines",
+          "Benchmark governance and definition-of-done practices"
+        ],
+        "queries": [
+          "ISO 25010 quality attributes measurable",
+          "OWASP ASVS levels software",
+          "definition of done engineering governance"
+        ],
+        "source_types": [
+          "ISO standards",
+          "OWASP guidance",
+          "regulatory guidance",
+          "engineering handbooks"
+        ],
+        "deliverable": "A constitution with testable principles, quality targets, governance and exception handling.",
+        "cache": "research.json and research.md in the stage folder",
+        "recommendations": [
+          "Use ISO/IEC 25010 to select measurable quality attributes and verification methods.",
+          "Set a security baseline (for example OWASP ASVS level) and a privacy/accessibility baseline.",
+          "Define decision rights, exceptions and who can block a release.",
+          "Make every principle testable; if it cannot fail a gate, rewrite it."
+        ]
+      }
+    },
+    {
+      "id": "requirements",
+      "name": "Requirements and product specification",
+      "modes": [
+        "specify",
+        "clarify",
+        "checklist"
+      ],
+      "engine": [
+        "write the product goal and user journeys",
+        "define scope, non-goals and edge cases",
+        "write measurable acceptance criteria",
+        "trace requirements to evidence and tests"
+      ],
+      "artifacts": [
+        "specs/001-*/spec.md",
+        "specs/001-*/checklists/requirements.md",
+        ".specify/playbooks/product-zero-to-one/requirements/traceability.md"
+      ],
+      "gate": {
+        "criteria": [
+          "Goals, personas, journeys and scope agree",
+          "Acceptance criteria are measurable and testable",
+          "Edge cases, errors and non-goals are defined",
+          "Requirements trace to evidence, design and tests"
+        ],
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Goals, personas, journeys and scope agree",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Acceptance criteria are measurable and testable",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Edge cases, errors and non-goals are defined",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c4",
+            "criterion": "Requirements trace to evidence, design and tests",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "engineering",
+        "research"
+      ],
+      "note": "A PRD is a shared decision surface. Capture assumptions, open questions and what is deliberately excluded.",
+      "industry_standards": [
+        {
+          "name": "Atlassian PRD guidance",
+          "url": "https://www.atlassian.com/agile/product-management/requirements",
+          "use": "PRD structure, assumptions, user stories and out-of-scope statements."
+        },
+        {
+          "name": "ISO/IEC 25010:2023",
+          "url": "https://www.iso.org/standard/78176.html",
+          "use": "Product quality model and measurable non-functional requirements."
+        },
+        {
+          "name": "Opportunity Solution Tree",
+          "url": "https://www.producttalk.org/opportunity-solution-trees/",
+          "use": "Outcome -> opportunities -> solutions -> assumption tests."
+        }
+      ],
+      "questions": [
+        {
+          "id": "goal",
+          "section": "Product definition",
+          "prompt": "What product goal and user outcome does v1 deliver? Link it to the discovery outcome.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "personas",
+          "section": "Users",
+          "prompt": "Who are the primary, secondary and excluded users? What are their goals, context and constraints?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "journey",
+          "section": "Journeys",
+          "prompt": "Describe the end-to-end journey for the primary use case, including triggers, decisions, handoffs and success.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "scope",
+          "section": "Scope",
+          "prompt": "What is in scope for v1? List the minimum capabilities needed to deliver the outcome.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "non-goals",
+          "section": "Scope",
+          "prompt": "What is explicitly out of scope for v1, and what happens if a user needs it?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "stories",
+          "section": "Requirements",
+          "prompt": "Write the core user stories in As a / I want / So that form. Rank them by outcome impact.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "functional",
+          "section": "Requirements",
+          "prompt": "List functional requirements with IDs, priority and source. Include permissions, notifications and integrations.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "nfr",
+          "section": "Requirements",
+          "prompt": "List non-functional requirements for performance, reliability, security, privacy, accessibility and maintainability with targets.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "data",
+          "section": "Data",
+          "prompt": "What data is created, read, updated, deleted or retained? Define ownership, classification and lifecycle.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "integrations",
+          "section": "Integrations",
+          "prompt": "What external systems, APIs, identities or data sources are required? What are their contracts and failure modes?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "edge-cases",
+          "section": "Quality",
+          "prompt": "What are the empty, loading, error, permission, concurrency, offline, migration and abuse cases?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "acceptance",
+          "section": "Quality",
+          "prompt": "For each core story, write pass/fail acceptance criteria and the evidence required.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "open-questions",
+          "section": "Ambiguity",
+          "prompt": "What remains ambiguous? Record the question, owner, deadline and impact of guessing wrong.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "priority",
+          "section": "Prioritisation",
+          "prompt": "How will scope be prioritised and cut? State the method and the minimum viable outcome.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "signoff",
+          "section": "Decision",
+          "prompt": "Who approves the specification, and what are the conditions of approval?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        }
+      ],
+      "brainstorm": [
+        "Which acceptance criterion is still a proxy rather than the real outcome?",
+        "Which edge case would cause the most harm if missed?",
+        "What can be removed from v1 without losing the core outcome?"
+      ],
+      "research": {
+        "required": true,
+        "objectives": [
+          "Validate requirement structure and acceptance criteria against PRD practice",
+          "Benchmark non-functional targets and regulatory constraints",
+          "Find domain-specific edge cases and integration standards"
+        ],
+        "queries": [
+          "product requirements document PRD acceptance criteria",
+          "non functional requirements ISO 25010",
+          "domain edge cases regulatory requirements"
+        ],
+        "source_types": [
+          "domain standards",
+          "competitor documentation",
+          "regulatory guidance",
+          "engineering references"
+        ],
+        "deliverable": "A specification with traceability, acceptance criteria, edge cases and unresolved questions.",
+        "cache": "research.json and research.md in the stage folder",
+        "recommendations": [
+          "Write pass/fail acceptance criteria and link every requirement to evidence and tests.",
+          "Specify non-functional targets for performance, reliability, security, privacy and accessibility.",
+          "Cover empty, loading, error, permission, concurrency, offline and abuse cases.",
+          "Keep assumptions, open questions and non-goals visible in the PRD."
+        ]
+      }
+    },
+    {
+      "id": "ux",
+      "name": "Experience and service design",
+      "modes": [
+        "specify",
+        "plan",
+        "checklist"
+      ],
+      "engine": [
+        "map the end-to-end service and information architecture",
+        "prototype the critical journey before build",
+        "test usability and accessibility with representative users",
+        "define content, error and onboarding states"
+      ],
+      "artifacts": [
+        "design/journey-map.md",
+        "design/wireframes/",
+        "design/usability-report.md",
+        "design/content-style.md"
+      ],
+      "gate": {
+        "criteria": [
+          "Critical journey and information architecture are prototyped",
+          "Usability testing covers representative users and tasks",
+          "Accessibility requirements are designed and tested",
+          "Empty, loading, error and recovery states are specified"
+        ],
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Critical journey and information architecture are prototyped",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Usability testing covers representative users and tasks",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Accessibility requirements are designed and tested",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c4",
+            "criterion": "Empty, loading, error and recovery states are specified",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "engineering",
+        "research"
+      ],
+      "note": "Design the whole service, including handoffs, support and failure recovery, not only the happy-path screens.",
+      "industry_standards": [
+        {
+          "name": "Design Council Double Diamond",
+          "url": "https://www.designcouncil.org.uk/resources/the-double-diamond",
+          "use": "Discover, define, develop and deliver framing for product discovery and design."
+        },
+        {
+          "name": "WCAG 2.2",
+          "url": "https://www.w3.org/TR/WCAG22",
+          "use": "Accessibility conformance levels A, AA and AAA."
+        },
+        {
+          "name": "Opportunity Solution Tree",
+          "url": "https://www.producttalk.org/opportunity-solution-trees/",
+          "use": "Outcome -> opportunities -> solutions -> assumption tests."
+        }
+      ],
+      "questions": [
+        {
+          "id": "journey-map",
+          "section": "Journey",
+          "prompt": "Map the end-to-end service: actors, triggers, steps, decisions, handoffs, pain points and moments of truth.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "ia",
+          "section": "Structure",
+          "prompt": "What is the information architecture and navigation model? How will users find the first valuable action?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "flows",
+          "section": "Structure",
+          "prompt": "Which critical flows need prototypes? Include onboarding, core task, recovery and cancellation.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "prototype",
+          "section": "Prototype",
+          "prompt": "What fidelity is needed, and what will be tested before engineering commits?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "usability",
+          "section": "Validation",
+          "prompt": "Who will test the prototype, on which tasks, and what pass criteria define usable?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "accessibility",
+          "section": "Accessibility",
+          "prompt": "How will the design meet the required WCAG level? Include keyboard, screen reader, contrast and motion.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "content",
+          "section": "Content",
+          "prompt": "What language, tone, labels, help and error messages are required? Include localisation constraints.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "states",
+          "section": "Quality",
+          "prompt": "Define empty, loading, partial, error, offline, permission-denied and recovery states for each critical screen.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "design-system",
+          "section": "Design system",
+          "prompt": "Which components, tokens and patterns will be reused or created? What is the accessibility and maintenance cost?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "onboarding",
+          "section": "Adoption",
+          "prompt": "How does a new user reach first value? What is the time-to-value target and measurement?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "support",
+          "section": "Service",
+          "prompt": "What support, documentation and human handoff are part of the experience?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "metrics",
+          "section": "Validation",
+          "prompt": "Which usability, accessibility and adoption signals will be measured in prototype and beta?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "decision",
+          "section": "Decision",
+          "prompt": "Is the experience ready to inform architecture and delivery?",
+          "type": "single",
+          "required": true,
+          "multiple": false,
+          "options": [
+            {
+              "value": "approve",
+              "label": "Approve",
+              "description": "Prototype evidence is sufficient."
+            },
+            {
+              "value": "iterate",
+              "label": "Iterate",
+              "description": "Test again after named changes."
+            },
+            {
+              "value": "reject",
+              "label": "Reject",
+              "description": "The experience does not meet user or accessibility needs."
+            }
+          ],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        }
+      ],
+      "brainstorm": [
+        "Which moment of truth is most likely to cause abandonment?",
+        "Which user group is most likely to be excluded by the current design?",
+        "What would we learn from a concierge or paper prototype before building?"
+      ],
+      "research": {
+        "required": true,
+        "objectives": [
+          "Benchmark interaction patterns and accessibility for the target journey",
+          "Identify usability testing methods and sample sizes",
+          "Research domain-specific content, trust and error-handling expectations"
+        ],
+        "queries": [
+          "WCAG 2.2 AA accessibility design",
+          "usability testing prototype sample size",
+          "service blueprint customer journey product design"
+        ],
+        "source_types": [
+          "W3C WCAG",
+          "Nielsen Norman Group",
+          "design system documentation",
+          "accessibility guidance"
+        ],
+        "deliverable": "A journey map, prototype, usability and accessibility evidence, and design decisions.",
+        "cache": "research.json and research.md in the stage folder",
+        "recommendations": [
+          "Prototype and test the critical journey before engineering commits to detail.",
+          "Test with representative users and assistive-technology users, not only internal staff.",
+          "Design empty, loading, error, offline and recovery states, not only the happy path.",
+          "Set a WCAG conformance target and measure time to first value."
+        ]
+      }
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture and technical design",
+      "modes": [
+        "plan",
+        "analyze",
+        "research"
+      ],
+      "engine": [
+        "define system context, containers and components",
+        "choose stack and build/buy options with trade-offs",
+        "model data, APIs, failure modes and scale",
+        "record architecture decisions and technical risks"
+      ],
+      "artifacts": [
+        "plan.md",
+        "data-model.md",
+        "contracts/",
+        "docs/adr/",
+        ".specify/playbooks/product-zero-to-one/architecture/design-review.md"
+      ],
+      "gate": {
+        "criteria": [
+          "Context, containers, components and data flows are documented",
+          "Stack and build/buy choices have recorded rationale",
+          "Failure modes, capacity and cost are assessed",
+          "Security, privacy and operability requirements are designed in"
+        ],
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Context, containers, components and data flows are documented",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Stack and build/buy choices have recorded rationale",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Failure modes, capacity and cost are assessed",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c4",
+            "criterion": "Security, privacy and operability requirements are designed in",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "engineering",
+        "security",
+        "operability"
+      ],
+      "note": "Architecture is the set of decisions that are expensive to reverse. Record context, options and consequences.",
+      "industry_standards": [
+        {
+          "name": "ISO/IEC/IEEE 42010:2022",
+          "url": "https://www.iso.org/standard/74393.html",
+          "use": "Architecture description, viewpoints, decisions and rationale."
+        },
+        {
+          "name": "AWS Architecture Decision Records",
+          "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html",
+          "use": "Context, options, decision, consequences and immutable decision log."
+        },
+        {
+          "name": "Google SRE reliable product launches",
+          "url": "https://sre.google/sre-book/reliable-product-launches",
+          "use": "Production readiness review across architecture, capacity, failure modes and operations."
+        }
+      ],
+      "questions": [
+        {
+          "id": "context",
+          "section": "System",
+          "prompt": "Describe the system context: users, external systems, trust boundaries and primary data flows.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "constraints",
+          "section": "System",
+          "prompt": "What technical, organisational, regulatory and legacy constraints shape the design?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "containers",
+          "section": "Design",
+          "prompt": "What are the deployable containers/services, their responsibilities and communication paths?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "stack",
+          "section": "Technology",
+          "prompt": "Which language, framework, data store, hosting and infrastructure options are viable? Compare them.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "build-buy",
+          "section": "Technology",
+          "prompt": "For each major capability, should we build, buy, reuse open source or partner? State the rationale.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "data-model",
+          "section": "Data",
+          "prompt": "What is the core data model, ownership, consistency and migration strategy?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "apis",
+          "section": "Interfaces",
+          "prompt": "What APIs, events or contracts exist? How are they versioned, authenticated and observed?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "scale",
+          "section": "Quality",
+          "prompt": "What are the expected volumes, growth, latency, availability and recovery targets? Show calculations.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "failure",
+          "section": "Reliability",
+          "prompt": "What are the single points of failure and degraded-mode behaviours? How will the system fail safely?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "observability",
+          "section": "Operability",
+          "prompt": "What logs, metrics, traces, health checks and dashboards are required from day one?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "security-design",
+          "section": "Security",
+          "prompt": "Where are the authentication, authorisation, secrets, encryption and tenant-isolation boundaries?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "cost",
+          "section": "Cost",
+          "prompt": "What is the expected infrastructure and operational cost at launch and at 10x?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "adr",
+          "section": "Decisions",
+          "prompt": "Which decisions need ADRs? Summarise the top options, decision and consequences.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "spikes",
+          "section": "Risk",
+          "prompt": "What technical unknowns need spikes or prototypes before commitment? Define pass criteria.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        }
+      ],
+      "brainstorm": [
+        "Which architectural decision is most expensive to reverse?",
+        "Where is the first likely bottleneck under 10x load?",
+        "What are we deliberately not designing for in v1?"
+      ],
+      "research": {
+        "required": true,
+        "objectives": [
+          "Benchmark architecture options, stack choices and managed services",
+          "Validate quality attributes and failure-mode practices",
+          "Research domain integrations and regulatory architecture constraints"
+        ],
+        "queries": [
+          "C4 model architecture containers components",
+          "architecture decision records trade-offs",
+          "AWS well architected reliability security"
+        ],
+        "source_types": [
+          "AWS Well-Architected",
+          "ISO/IEC/IEEE 42010",
+          "vendor documentation",
+          "architecture case studies"
+        ],
+        "deliverable": "A design pack with context, containers, data model, contracts, ADRs, capacity and risks.",
+        "cache": "research.json and research.md in the stage folder",
+        "recommendations": [
+          "Document context, containers, components, data flows and trust boundaries using C4 or equivalent views.",
+          "Record expensive-to-reverse choices as ADRs with options, rationale and consequences.",
+          "Assess capacity, failure modes, degraded operation, cost at launch and at 10x.",
+          "Design observable systems from day one: logs, metrics, traces, health checks and dashboards."
+        ]
+      }
+    },
+    {
+      "id": "security",
+      "name": "Security, privacy and compliance",
+      "modes": [
+        "security-review",
+        "assess-research",
+        "checklist"
+      ],
+      "engine": [
+        "classify data and map privacy obligations",
+        "threat model assets, actors and abuse cases",
+        "define verifiable security requirements",
+        "plan supply-chain, vulnerability and incident controls"
+      ],
+      "artifacts": [
+        ".specify/playbooks/product-zero-to-one/security/threat-model.md",
+        ".specify/playbooks/product-zero-to-one/security/security-requirements.md",
+        ".specify/playbooks/product-zero-to-one/security/privacy.md"
+      ],
+      "gate": {
+        "criteria": [
+          "Data classification and lawful basis are documented",
+          "Threat model covers assets, actors, abuse cases and mitigations",
+          "Security requirements map to ASVS or equivalent",
+          "Supply chain, vulnerability and incident controls are owned"
+        ],
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Data classification and lawful basis are documented",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Threat model covers assets, actors, abuse cases and mitigations",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Security requirements map to ASVS or equivalent",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c4",
+            "criterion": "Supply chain, vulnerability and incident controls are owned",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "security",
+        "engineering"
+      ],
+      "note": "Security and privacy are design inputs. A checklist completed after build is evidence of hope, not assurance.",
+      "industry_standards": [
+        {
+          "name": "NIST SP 800-218 SSDF",
+          "url": "https://csrc.nist.gov/projects/ssdf",
+          "use": "Prepare, protect, produce and respond secure development practices."
+        },
+        {
+          "name": "OWASP ASVS",
+          "url": "https://asvs.owasp.org/",
+          "use": "Verifiable application security requirements and assurance levels."
+        },
+        {
+          "name": "NIST SP 800-204D",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-204D.pdf",
+          "use": "Secure integration of supply-chain security into CI/CD pipelines."
+        }
+      ],
+      "questions": [
+        {
+          "id": "data-classification",
+          "section": "Data",
+          "prompt": "What data does the product collect, process, store or share? Classify each as public, internal, confidential, personal, sensitive or regulated.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "privacy",
+          "section": "Privacy",
+          "prompt": "What is the lawful basis, consent model, retention, deletion and data-subject request process?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "regulatory",
+          "section": "Compliance",
+          "prompt": "Which regulations, standards or contractual controls apply? List evidence and owners.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "assets",
+          "section": "Threat model",
+          "prompt": "What are the most valuable assets and the harm if each is disclosed, altered or unavailable?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "actors",
+          "section": "Threat model",
+          "prompt": "Who are the threat actors and trusted insiders? What are their capabilities and motivations?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "abuse",
+          "section": "Threat model",
+          "prompt": "What are the top abuse cases: account takeover, injection, tenant escape, scraping, fraud or denial of service?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "authn",
+          "section": "Controls",
+          "prompt": "How are identity, authentication, session management and recovery handled?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "authz",
+          "section": "Controls",
+          "prompt": "How is authorisation enforced, tested and audited across roles and tenants?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "secrets",
+          "section": "Controls",
+          "prompt": "How are secrets stored, rotated, scanned and kept out of logs, code and build artifacts?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "supply-chain",
+          "section": "Supply chain",
+          "prompt": "Which dependencies, build systems and artifact registries are trusted? What provenance and SBOM controls apply?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "security-req",
+          "section": "Requirements",
+          "prompt": "Which ASVS level or equivalent requirements apply? List exceptions with rationale.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "testing",
+          "section": "Verification",
+          "prompt": "What SAST, SCA, DAST, secret scanning, threat-model review and penetration testing will run and when?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "incident",
+          "section": "Response",
+          "prompt": "What is the vulnerability disclosure, incident response and customer notification process?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "decision",
+          "section": "Decision",
+          "prompt": "Is the security and privacy posture acceptable to proceed?",
+          "type": "single",
+          "required": true,
+          "multiple": false,
+          "options": [
+            {
+              "value": "approve",
+              "label": "Approve",
+              "description": "Controls and evidence are sufficient."
+            },
+            {
+              "value": "conditional",
+              "label": "Conditional",
+              "description": "Proceed with named compensating controls."
+            },
+            {
+              "value": "block",
+              "label": "Block",
+              "description": "A critical risk must be resolved first."
+            }
+          ],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        }
+      ],
+      "brainstorm": [
+        "Which threat would cause the most customer harm?",
+        "Which compliance claim cannot be supported by evidence today?",
+        "What is the smallest secure-by-default configuration we can ship?"
+      ],
+      "research": {
+        "required": true,
+        "objectives": [
+          "Map applicable security, privacy and compliance standards",
+          "Identify threat patterns for the product domain and architecture",
+          "Benchmark supply-chain and vulnerability-management controls"
+        ],
+        "queries": [
+          "OWASP ASVS requirements level",
+          "NIST SSDF practices",
+          "privacy impact assessment GDPR product",
+          "SLSA provenance SBOM"
+        ],
+        "source_types": [
+          "OWASP ASVS",
+          "NIST SSDF",
+          "regulator guidance",
+          "SLSA specification"
+        ],
+        "deliverable": "A threat model, data classification, privacy assessment and verifiable security requirements.",
+        "cache": "research.json and research.md in the stage folder",
+        "recommendations": [
+          "Classify data first, then derive privacy, retention and access obligations.",
+          "Threat-model assets, actors and abuse cases before choosing controls.",
+          "Map verifiable controls to OWASP ASVS and NIST SSDF practices.",
+          "Plan SBOM, provenance, vulnerability response and customer notification before release."
+        ]
+      }
+    },
+    {
+      "id": "delivery-plan",
+      "name": "Delivery plan and estimation",
+      "modes": [
+        "plan",
+        "assess-decide",
+        "proposal"
+      ],
+      "engine": [
+        "sequence the minimum outcome into milestones",
+        "estimate with ranges and explicit assumptions",
+        "define team, dependencies and decision cadence",
+        "set release strategy and contingency"
+      ],
+      "artifacts": [
+        "plan.md",
+        ".specify/playbooks/product-zero-to-one/delivery-plan/plan.md",
+        ".specify/playbooks/product-zero-to-one/delivery-plan/risk-register.md"
+      ],
+      "gate": {
+        "criteria": [
+          "Milestones deliver measurable outcomes, not activity",
+          "Estimates include ranges, assumptions and confidence",
+          "Dependencies, critical path and capacity are explicit",
+          "Release, rollback and contingency plans are approved"
+        ],
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Milestones deliver measurable outcomes, not activity",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Estimates include ranges, assumptions and confidence",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Dependencies, critical path and capacity are explicit",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c4",
+            "criterion": "Release, rollback and contingency plans are approved",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "engineering",
+        "consulting",
+        "release"
+      ],
+      "note": "Plan by outcome and evidence. Separate fixed dates from fixed scope and record what will be cut.",
+      "industry_standards": [
+        {
+          "name": "Stage-Gate Discovery-to-Launch",
+          "url": "https://www.stage-gate.com/blog/the-stage-gate-model-an-overview",
+          "use": "Stage and gate governance from discovery through launch and post-launch review."
+        },
+        {
+          "name": "Google SRE reliable product launches",
+          "url": "https://sre.google/sre-book/reliable-product-launches",
+          "use": "Production readiness review across architecture, capacity, failure modes and operations."
+        },
+        {
+          "name": "ISO/IEC 25010:2023",
+          "url": "https://www.iso.org/standard/78176.html",
+          "use": "Product quality model and measurable non-functional requirements."
+        }
+      ],
+      "questions": [
+        {
+          "id": "milestones",
+          "section": "Plan",
+          "prompt": "What are the milestones from now to first release? For each, state the outcome, evidence and decision.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "mvp",
+          "section": "Plan",
+          "prompt": "What is the minimum releasable outcome, and what is deliberately deferred?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "estimate",
+          "section": "Estimation",
+          "prompt": "What is the estimate for each workstream? Provide optimistic, likely and pessimistic values with assumptions.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "team",
+          "section": "Capacity",
+          "prompt": "Who is available, for how long, at what allocation? What skills are missing?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "dependencies",
+          "section": "Dependencies",
+          "prompt": "What internal and external dependencies could block delivery? Who owns each?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "critical-path",
+          "section": "Plan",
+          "prompt": "What is the critical path, and where is the schedule float?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "budget",
+          "section": "Budget",
+          "prompt": "What budget is approved by category, and what triggers a reforecast?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "risks",
+          "section": "Risk",
+          "prompt": "What are the top delivery risks and mitigations? Include probability, impact and owner.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "release-strategy",
+          "section": "Release",
+          "prompt": "Will you use pilot, beta, feature flag, canary or full release? Why?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "rollback",
+          "section": "Release",
+          "prompt": "What is the rollback, restore and data-reconciliation plan?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "governance",
+          "section": "Governance",
+          "prompt": "What is the cadence for status, decisions, escalation and gate reviews?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "contingency",
+          "section": "Plan",
+          "prompt": "What is the contingency if the deadline, budget or key person is lost?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "decision",
+          "section": "Decision",
+          "prompt": "Is the plan approved?",
+          "type": "single",
+          "required": true,
+          "multiple": false,
+          "options": [
+            {
+              "value": "approve",
+              "label": "Approve",
+              "description": "Plan and capacity are credible."
+            },
+            {
+              "value": "revise",
+              "label": "Revise",
+              "description": "Change scope, date or capacity."
+            },
+            {
+              "value": "pause",
+              "label": "Pause",
+              "description": "Do not start until a dependency is resolved."
+            }
+          ],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        }
+      ],
+      "brainstorm": [
+        "Which milestone is actually an activity masquerading as an outcome?",
+        "What is the most likely cause of a late launch?",
+        "What scope would we cut first if capacity drops by 30%?"
+      ],
+      "research": {
+        "required": true,
+        "objectives": [
+          "Benchmark estimation, milestone and capacity practices",
+          "Research delivery risks for the chosen stack and domain",
+          "Validate release and rollback patterns"
+        ],
+        "queries": [
+          "software estimation ranges cone of uncertainty",
+          "release plan milestones rollback",
+          "critical path capacity planning software"
+        ],
+        "source_types": [
+          "DORA guidance",
+          "PMI/PMBOK",
+          "SRE release guidance",
+          "delivery case studies"
+        ],
+        "deliverable": "An outcome-based delivery plan with estimate ranges, risk register and release strategy.",
+        "cache": "research.json and research.md in the stage folder",
+        "recommendations": [
+          "Plan milestones as measurable outcomes with evidence, not activity checklists.",
+          "Use optimistic, likely and pessimistic estimates and show the assumptions behind them.",
+          "Make dependencies, critical path, capacity and contingency explicit.",
+          "Define release strategy, rollback and the scope that will be cut first."
+        ]
+      }
+    },
+    {
+      "id": "backlog",
+      "name": "Backlog, tasks and acceptance",
+      "modes": [
+        "tasks",
+        "checklist",
+        "plan"
+      ],
+      "engine": [
+        "break outcomes into independently valuable stories",
+        "apply definition of ready and done",
+        "map tasks, owners, dependencies and tests",
+        "trace every task to a requirement and gate"
+      ],
+      "artifacts": [
+        "tasks.md",
+        ".specify/playbooks/product-zero-to-one/backlog/board.md",
+        ".specify/playbooks/product-zero-to-one/backlog/dor-dod.md"
+      ],
+      "gate": {
+        "criteria": [
+          "Every story has a user outcome and acceptance criteria",
+          "Definition of ready and done are applied",
+          "Tasks have owners, estimates and dependencies",
+          "No orphan tasks or untraceable requirements"
+        ],
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Every story has a user outcome and acceptance criteria",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Definition of ready and done are applied",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Tasks have owners, estimates and dependencies",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c4",
+            "criterion": "No orphan tasks or untraceable requirements",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "engineering",
+        "research"
+      ],
+      "note": "A task is not ready until the outcome, acceptance evidence and test approach are clear.",
+      "industry_standards": [
+        {
+          "name": "Atlassian PRD guidance",
+          "url": "https://www.atlassian.com/agile/product-management/requirements",
+          "use": "PRD structure, assumptions, user stories and out-of-scope statements."
+        },
+        {
+          "name": "Opportunity Solution Tree",
+          "url": "https://www.producttalk.org/opportunity-solution-trees/",
+          "use": "Outcome -> opportunities -> solutions -> assumption tests."
+        },
+        {
+          "name": "Stage-Gate Discovery-to-Launch",
+          "url": "https://www.stage-gate.com/blog/the-stage-gate-model-an-overview",
+          "use": "Stage and gate governance from discovery through launch and post-launch review."
+        }
+      ],
+      "questions": [
+        {
+          "id": "epics",
+          "section": "Backlog",
+          "prompt": "What epics or outcome groups exist? Rank them by outcome impact and risk.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "stories",
+          "section": "Backlog",
+          "prompt": "List the stories for the first release. Use INVEST and link each to a requirement.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "acceptance",
+          "section": "Quality",
+          "prompt": "What acceptance criteria and evidence will prove each story is done?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "dor",
+          "section": "Quality",
+          "prompt": "What is the definition of ready for this team?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "dod",
+          "section": "Quality",
+          "prompt": "What is the definition of done, including tests, docs, security and operability?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "tasks",
+          "section": "Execution",
+          "prompt": "Break each ready story into engineering, test, documentation and release tasks.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "owners",
+          "section": "Execution",
+          "prompt": "Who owns each task, and what is the backup?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "dependencies",
+          "section": "Execution",
+          "prompt": "What task dependencies and handoffs exist? What is the critical path?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "estimates",
+          "section": "Execution",
+          "prompt": "What are the estimates and confidence for each task?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "priority",
+          "section": "Prioritisation",
+          "prompt": "How is the backlog ordered? State the method and the cut line.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "spikes",
+          "section": "Risk",
+          "prompt": "Which tasks need spikes or proof-of-concept before commitment?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "traceability",
+          "section": "Quality",
+          "prompt": "How will requirements, tasks, tests and release evidence be linked?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        }
+      ],
+      "brainstorm": [
+        "Which story is too large to finish in one iteration?",
+        "Which task has no clear acceptance evidence?",
+        "What is the first task that would reveal a fatal assumption?"
+      ],
+      "research": {
+        "required": true,
+        "objectives": [
+          "Benchmark backlog, story-splitting and definition-of-done practices",
+          "Identify test and evidence expectations per task",
+          "Research domain-specific compliance tasks"
+        ],
+        "queries": [
+          "INVEST user stories definition of ready done",
+          "vertical slice backlog task breakdown",
+          "acceptance criteria test traceability"
+        ],
+        "source_types": [
+          "Agile practice guides",
+          "engineering handbooks",
+          "testing standards"
+        ],
+        "deliverable": "A traceable backlog with ready stories, tasks, owners, estimates and acceptance evidence.",
+        "cache": "research.json and research.md in the stage folder",
+        "recommendations": [
+          "Split work into small vertical slices that deliver observable value.",
+          "Apply INVEST plus an explicit definition of ready and definition of done.",
+          "Give every task an owner, estimate, dependency and acceptance evidence.",
+          "Trace requirements to stories, tasks, tests and release evidence."
+        ]
+      }
+    },
+    {
+      "id": "build",
+      "name": "Build and continuous integration",
+      "modes": [
+        "implement",
+        "converge",
+        "bug",
+        "analyze"
+      ],
+      "engine": [
+        "establish repository, environments and development loop",
+        "implement in small vertical slices",
+        "automate build, test and security checks",
+        "keep main releasable and record evidence"
+      ],
+      "artifacts": [
+        "src/",
+        "tests/",
+        "ci/",
+        ".specify/playbooks/product-zero-to-one/build/build-log.md"
+      ],
+      "gate": {
+        "criteria": [
+          "Main branch is releasable and protected",
+          "Build, unit tests, lint and security checks are automated",
+          "Changes are reviewed and traceable to tasks",
+          "Build artifacts are reproducible and provenance is recorded"
+        ],
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Main branch is releasable and protected",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Build, unit tests, lint and security checks are automated",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Changes are reviewed and traceable to tasks",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c4",
+            "criterion": "Build artifacts are reproducible and provenance is recorded",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "engineering",
+        "security",
+        "release"
+      ],
+      "note": "Build in the smallest slice that proves the outcome. Keep the pipeline trustworthy from the first commit.",
+      "industry_standards": [
+        {
+          "name": "NIST SP 800-218 SSDF",
+          "url": "https://csrc.nist.gov/projects/ssdf",
+          "use": "Prepare, protect, produce and respond secure development practices."
+        },
+        {
+          "name": "NIST SP 800-204D",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-204D.pdf",
+          "use": "Secure integration of supply-chain security into CI/CD pipelines."
+        },
+        {
+          "name": "SLSA supply-chain levels",
+          "url": "https://slsa.dev/",
+          "use": "Build provenance, artifact integrity and release verification."
+        }
+      ],
+      "questions": [
+        {
+          "id": "repo",
+          "section": "Engineering",
+          "prompt": "Where is the repository, and what is the branching and review model?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "environments",
+          "section": "Engineering",
+          "prompt": "What development, test, staging and production environments exist? How are they isolated?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "standards",
+          "section": "Engineering",
+          "prompt": "What coding standards, lint rules, type checks and review checklist apply?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "pipeline",
+          "section": "CI/CD",
+          "prompt": "What runs on every change: build, unit tests, integration tests, SAST, SCA, secret scan and artifact signing?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "quality-gates",
+          "section": "CI/CD",
+          "prompt": "Which checks are blocking, and what thresholds apply?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "artifacts",
+          "section": "Supply chain",
+          "prompt": "How are build artifacts versioned, signed, stored and promoted?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "migrations",
+          "section": "Data",
+          "prompt": "How are schema and data migrations tested, applied and reversed?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "flags",
+          "section": "Release",
+          "prompt": "Which features need flags or staged activation? How will they be removed?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "observability",
+          "section": "Operability",
+          "prompt": "What instrumentation is added with the code, not after it?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "docs",
+          "section": "Documentation",
+          "prompt": "What README, ADR, API and runbook updates ship with the change?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "review",
+          "section": "Quality",
+          "prompt": "What peer review, pair review or security review is required?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "progress",
+          "section": "Status",
+          "prompt": "What is the current build status, open defects and remaining tasks?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "blockers",
+          "section": "Risk",
+          "prompt": "What is blocking progress now, and what decision is needed?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        }
+      ],
+      "brainstorm": [
+        "Which quality check is most likely to be bypassed under pressure?",
+        "What is the smallest deployable slice that proves the riskiest assumption?",
+        "Which manual step should be automated next?"
+      ],
+      "research": {
+        "required": true,
+        "objectives": [
+          "Benchmark secure CI/CD, branch protection and artifact provenance",
+          "Select testing and static-analysis tooling for the stack",
+          "Research build reproducibility and dependency controls"
+        ],
+        "queries": [
+          "secure CI CD pipeline controls",
+          "SLSA build provenance levels",
+          "trunk based development code review"
+        ],
+        "source_types": [
+          "NIST SP 800-204D",
+          "SLSA",
+          "OpenSSF Scorecard",
+          "CI vendor documentation"
+        ],
+        "deliverable": "A working pipeline, build evidence and a build log linked to tasks and decisions.",
+        "cache": "research.json and research.md in the stage folder",
+        "recommendations": [
+          "Protect main and keep it releasable; require review and automated checks.",
+          "Run build, tests, lint, SAST, SCA and secret scanning on every change.",
+          "Sign and store artifacts with provenance; make builds reproducible.",
+          "Test migrations and rollback before production data is involved."
+        ]
+      }
+    },
+    {
+      "id": "qa",
+      "name": "Quality assurance and evaluation",
+      "modes": [
+        "converge",
+        "bug-test",
+        "checklist",
+        "metrics"
+      ],
+      "engine": [
+        "define the test strategy and coverage model",
+        "run functional, accessibility, performance and security tests",
+        "validate with users and acceptance criteria",
+        "record defects, risks and exit decision"
+      ],
+      "artifacts": [
+        "tests/",
+        ".specify/playbooks/product-zero-to-one/qa/test-plan.md",
+        ".specify/playbooks/product-zero-to-one/qa/test-report.md"
+      ],
+      "gate": {
+        "criteria": [
+          "Test strategy covers unit, integration, end-to-end and non-functional risks",
+          "Acceptance criteria and accessibility are verified",
+          "Defects are triaged with severity and owners",
+          "Exit criteria and residual risk are approved"
+        ],
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Test strategy covers unit, integration, end-to-end and non-functional risks",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Acceptance criteria and accessibility are verified",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Defects are triaged with severity and owners",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c4",
+            "criterion": "Exit criteria and residual risk are approved",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "engineering",
+        "security",
+        "operability"
+      ],
+      "note": "Test the risks that matter. Coverage is a diagnostic, not a release criterion by itself.",
+      "industry_standards": [
+        {
+          "name": "ISO/IEC 25010:2023",
+          "url": "https://www.iso.org/standard/78176.html",
+          "use": "Product quality model and measurable non-functional requirements."
+        },
+        {
+          "name": "WCAG 2.2",
+          "url": "https://www.w3.org/TR/WCAG22",
+          "use": "Accessibility conformance levels A, AA and AAA."
+        },
+        {
+          "name": "OWASP ASVS",
+          "url": "https://asvs.owasp.org/",
+          "use": "Verifiable application security requirements and assurance levels."
+        }
+      ],
+      "questions": [
+        {
+          "id": "strategy",
+          "section": "Test plan",
+          "prompt": "What is the test strategy? Describe scope, levels, environments, data and responsibilities.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "pyramid",
+          "section": "Test plan",
+          "prompt": "How is effort distributed across unit, integration, contract, end-to-end and exploratory testing?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "coverage",
+          "section": "Test plan",
+          "prompt": "What coverage thresholds and critical-path coverage apply? What is excluded and why?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "functional",
+          "section": "Verification",
+          "prompt": "Which acceptance criteria and user journeys are verified, and with what evidence?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "accessibility",
+          "section": "Verification",
+          "prompt": "How is WCAG conformance tested manually and automatically? Who signs off?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "performance",
+          "section": "Verification",
+          "prompt": "What load, latency, soak and capacity tests are required? State pass thresholds.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "security",
+          "section": "Verification",
+          "prompt": "What security tests run: SAST, SCA, DAST, threat-model review, penetration test?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "uat",
+          "section": "Validation",
+          "prompt": "Who performs user acceptance testing, on which scenarios, and what is the pass condition?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "beta",
+          "section": "Validation",
+          "prompt": "What beta or pilot cohort, duration and success criteria apply?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "data-quality",
+          "section": "Data",
+          "prompt": "How is data correctness, migration and reconciliation verified?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "defects",
+          "section": "Quality",
+          "prompt": "What defects are open? Classify severity, impact, owner and target release.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "residual-risk",
+          "section": "Decision",
+          "prompt": "What residual risk remains, and who accepts it?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "exit",
+          "section": "Decision",
+          "prompt": "What are the exit criteria for release?",
+          "type": "single",
+          "required": true,
+          "multiple": false,
+          "options": [
+            {
+              "value": "pass",
+              "label": "Pass",
+              "description": "All mandatory criteria met."
+            },
+            {
+              "value": "conditional",
+              "label": "Conditional pass",
+              "description": "Named low risks accepted."
+            },
+            {
+              "value": "fail",
+              "label": "Fail",
+              "description": "Release blocked."
+            }
+          ],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        }
+      ],
+      "brainstorm": [
+        "Which untested path has the highest customer impact?",
+        "What evidence would change the release decision?",
+        "Which test is slow, flaky or low-value and should be replaced?"
+      ],
+      "research": {
+        "required": true,
+        "objectives": [
+          "Benchmark test strategy, coverage and release exit criteria",
+          "Identify accessibility and performance test methods",
+          "Research domain-specific failure and compliance tests"
+        ],
+        "queries": [
+          "test pyramid strategy acceptance testing",
+          "WCAG 2.2 testing methods",
+          "performance testing SLO thresholds"
+        ],
+        "source_types": [
+          "ISO 25010",
+          "W3C WCAG",
+          "OWASP testing guide",
+          "SRE guidance"
+        ],
+        "deliverable": "A test plan, executed evidence, defect triage and signed release recommendation.",
+        "cache": "research.json and research.md in the stage folder",
+        "recommendations": [
+          "Use a risk-based test pyramid; coverage is a diagnostic, not the goal.",
+          "Verify acceptance criteria, accessibility, performance and security explicitly.",
+          "Run user acceptance testing against realistic data and scenarios.",
+          "Record residual risk and name the person who accepts it."
+        ]
+      }
+    },
+    {
+      "id": "release",
+      "name": "Release and launch readiness",
+      "modes": [
+        "deploy",
+        "publish",
+        "checklist",
+        "postmortem"
+      ],
+      "engine": [
+        "confirm production readiness across product, security and operations",
+        "prepare deployment, rollback and support",
+        "align launch, pricing, messaging and legal",
+        "run go/no-go and record the decision"
+      ],
+      "artifacts": [
+        "CHANGELOG.md",
+        ".specify/playbooks/product-zero-to-one/release/release-plan.md",
+        ".specify/playbooks/product-zero-to-one/release/runbook.md",
+        ".specify/playbooks/product-zero-to-one/release/go-no-go.md"
+      ],
+      "gate": {
+        "criteria": [
+          "Production readiness review is complete",
+          "Deployment, rollback and backup are rehearsed",
+          "Support, monitoring and on-call are ready",
+          "Launch messaging, pricing and legal approvals are complete"
+        ],
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Production readiness review is complete",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Deployment, rollback and backup are rehearsed",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Support, monitoring and on-call are ready",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c4",
+            "criterion": "Launch messaging, pricing and legal approvals are complete",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "release",
+        "operability",
+        "security"
+      ],
+      "note": "Launch readiness is cross-functional. A code-complete product with no support path is not ready.",
+      "industry_standards": [
+        {
+          "name": "Google SRE reliable product launches",
+          "url": "https://sre.google/sre-book/reliable-product-launches",
+          "use": "Production readiness review across architecture, capacity, failure modes and operations."
+        },
+        {
+          "name": "Forrester launch best practices",
+          "url": "https://www.forrester.com/blogs/seven-launch-best-practices-to-drive-the-results-you-want/",
+          "use": "Launch goals, audience segmentation, proof and cross-functional readiness."
+        },
+        {
+          "name": "Google SRE service level objectives",
+          "url": "https://sre.google/sre-book/service-level-objectives",
+          "use": "SLIs, SLOs, error budgets and reliability trade-offs."
+        }
+      ],
+      "questions": [
+        {
+          "id": "scope",
+          "section": "Release",
+          "prompt": "What exactly is shipping, for whom, and what is excluded? Link to the release scope.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "version",
+          "section": "Release",
+          "prompt": "What version, changelog and release notes will be published?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "readiness",
+          "section": "Readiness",
+          "prompt": "Complete the production readiness review: architecture, capacity, failure modes, monitoring, backups and security.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "deploy",
+          "section": "Deployment",
+          "prompt": "What is the deployment sequence, owner, window and communication plan?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "rollback",
+          "section": "Deployment",
+          "prompt": "What is the rollback trigger, procedure, data impact and rehearsal evidence?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "monitoring",
+          "section": "Operations",
+          "prompt": "Which SLIs, SLOs, dashboards, alerts and error budgets go live with the release?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "oncall",
+          "section": "Operations",
+          "prompt": "Who is on call, how are incidents escalated, and where is the runbook?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "backup",
+          "section": "Operations",
+          "prompt": "What backup, restore and disaster-recovery tests have passed?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "support",
+          "section": "Support",
+          "prompt": "What support channels, SLAs, known limitations and escalation paths are ready?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "docs",
+          "section": "Documentation",
+          "prompt": "What user, admin, API and operational documentation is published?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "gtm",
+          "section": "Launch",
+          "prompt": "What are the launch goals, audiences, positioning, channels and proof points?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "pricing",
+          "section": "Launch",
+          "prompt": "Is pricing, packaging, billing and refund handling ready?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "legal",
+          "section": "Launch",
+          "prompt": "Are terms, privacy, accessibility and regulatory approvals complete?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "metrics",
+          "section": "Launch",
+          "prompt": "What launch metrics, baselines and review dates are agreed?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "decision",
+          "section": "Decision",
+          "prompt": "What is the go/no-go decision?",
+          "type": "single",
+          "required": true,
+          "multiple": false,
+          "options": [
+            {
+              "value": "go",
+              "label": "Go",
+              "description": "Release now."
+            },
+            {
+              "value": "conditional",
+              "label": "Conditional go",
+              "description": "Release with named constraints."
+            },
+            {
+              "value": "no-go",
+              "label": "No-go",
+              "description": "Fix the blocking issue first."
+            }
+          ],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        }
+      ],
+      "brainstorm": [
+        "Which launch dependency has no owner?",
+        "What is the most likely failure on day one?",
+        "What would make us delay the launch rather than accept the risk?"
+      ],
+      "research": {
+        "required": true,
+        "objectives": [
+          "Benchmark production readiness and launch checklists",
+          "Validate rollback, monitoring and incident practices",
+          "Research launch, pricing and legal requirements for the domain"
+        ],
+        "queries": [
+          "production readiness review checklist",
+          "product launch go to market checklist",
+          "rollback plan deployment best practices"
+        ],
+        "source_types": [
+          "Google SRE",
+          "Forrester",
+          "Gartner",
+          "regulatory guidance"
+        ],
+        "deliverable": "A signed go/no-go package with readiness evidence, rollback and launch plan.",
+        "cache": "research.json and research.md in the stage folder",
+        "recommendations": [
+          "Complete a production readiness review covering architecture, capacity, failure modes and operations.",
+          "Rehearse deployment, rollback, backup and restore before the launch window.",
+          "Confirm on-call, alerts, support, documentation and known limitations are ready.",
+          "Align launch goals, audience, proof points, pricing and legal approvals."
+        ]
+      }
+    },
+    {
+      "id": "operate",
+      "name": "Operate, measure and learn",
+      "modes": [
+        "operate",
+        "metrics",
+        "postmortem",
+        "close"
+      ],
+      "engine": [
+        "monitor customer, reliability and cost outcomes",
+        "run incidents and retrospectives",
+        "compare outcomes with the business case",
+        "decide to scale, iterate, pause or retire"
+      ],
+      "artifacts": [
+        ".specify/playbooks/product-zero-to-one/operate/slo.md",
+        ".specify/playbooks/product-zero-to-one/operate/post-launch-review.md",
+        "CHANGELOG.md"
+      ],
+      "gate": {
+        "criteria": [
+          "SLIs, SLOs, alerts and error budgets are live",
+          "Incident and postmortem process is operating",
+          "Outcomes are compared with the business case",
+          "Next investment decision and owner are recorded"
+        ],
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "SLIs, SLOs, alerts and error budgets are live",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Incident and postmortem process is operating",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Outcomes are compared with the business case",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c4",
+            "criterion": "Next investment decision and owner are recorded",
+            "evidence": [
+              "link",
+              "file",
+              "output",
+              "interview",
+              "decision"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "operability",
+        "maintenance",
+        "data"
+      ],
+      "note": "Launch is the start of learning. Measure outcomes, not activity, and keep the evidence trail current.",
+      "industry_standards": [
+        {
+          "name": "Google SRE service level objectives",
+          "url": "https://sre.google/sre-book/service-level-objectives",
+          "use": "SLIs, SLOs, error budgets and reliability trade-offs."
+        },
+        {
+          "name": "Google SRE reliable product launches",
+          "url": "https://sre.google/sre-book/reliable-product-launches",
+          "use": "Production readiness review across architecture, capacity, failure modes and operations."
+        },
+        {
+          "name": "Stage-Gate Discovery-to-Launch",
+          "url": "https://www.stage-gate.com/blog/the-stage-gate-model-an-overview",
+          "use": "Stage and gate governance from discovery through launch and post-launch review."
+        }
+      ],
+      "questions": [
+        {
+          "id": "slo",
+          "section": "Reliability",
+          "prompt": "What are the SLIs and SLOs for availability, latency, quality and support? Include measurement windows.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "alerts",
+          "section": "Reliability",
+          "prompt": "Which alerts are symptom-based and actionable? Who receives them?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "error-budget",
+          "section": "Reliability",
+          "prompt": "How is the error budget used to decide release pace?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "incidents",
+          "section": "Operations",
+          "prompt": "What incidents occurred? Summarise impact, detection, response and follow-ups.",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "postmortem",
+          "section": "Operations",
+          "prompt": "What did the latest postmortem teach us? Which actions are owned and dated?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "cost",
+          "section": "Operations",
+          "prompt": "What is actual run cost versus forecast? Where is the largest avoidable cost?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "adoption",
+          "section": "Outcomes",
+          "prompt": "What are activation, engagement, retention and time-to-value results versus targets?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "business",
+          "section": "Outcomes",
+          "prompt": "What are revenue, margin, CAC, payback and retention results versus the business case?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "feedback",
+          "section": "Learning",
+          "prompt": "What are customers saying, and which assumptions were confirmed or disproved?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": true,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "experiments",
+          "section": "Learning",
+          "prompt": "Which experiments or improvements are running, and what decision will each inform?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "risks",
+          "section": "Risk",
+          "prompt": "What new operational, security, privacy or compliance risks emerged?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "roadmap",
+          "section": "Decision",
+          "prompt": "What should happen next: scale, iterate, pause or retire?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "handover",
+          "section": "Governance",
+          "prompt": "Who owns the product, runbook, metrics and backlog after this playbook?",
+          "type": "textarea",
+          "required": true,
+          "multiple": false,
+          "options": [],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        },
+        {
+          "id": "decision",
+          "section": "Decision",
+          "prompt": "What is the post-launch decision?",
+          "type": "single",
+          "required": true,
+          "multiple": false,
+          "options": [
+            {
+              "value": "scale",
+              "label": "Scale",
+              "description": "Invest for growth."
+            },
+            {
+              "value": "iterate",
+              "label": "Iterate",
+              "description": "Fix the primary constraint and re-measure."
+            },
+            {
+              "value": "pause",
+              "label": "Pause",
+              "description": "Hold investment pending evidence."
+            },
+            {
+              "value": "retire",
+              "label": "Retire",
+              "description": "Stop and decommission responsibly."
+            }
+          ],
+          "allow_custom": true,
+          "allow_defer": true,
+          "allow_unknown": true,
+          "allow_decide": true,
+          "evidence_required": false,
+          "help": "",
+          "followups": []
+        }
+      ],
+      "brainstorm": [
+        "Which metric is vanity, and which reflects real customer value?",
+        "What would make us reverse the launch decision?",
+        "Which operational cost will grow fastest with success?"
+      ],
+      "research": {
+        "required": true,
+        "objectives": [
+          "Benchmark SLO, observability and incident practices",
+          "Research outcome metrics and retention analysis",
+          "Identify decommissioning and data-retention obligations"
+        ],
+        "queries": [
+          "SLO SLI error budget observability",
+          "product activation retention cohort metrics",
+          "software decommissioning data retention"
+        ],
+        "source_types": [
+          "Google SRE",
+          "product analytics guidance",
+          "regulatory guidance",
+          "operational case studies"
+        ],
+        "deliverable": "An operating review with SLO evidence, outcome metrics, incident learning and the next decision.",
+        "cache": "research.json and research.md in the stage folder",
+        "recommendations": [
+          "Define SLIs, SLOs and error budgets and use them to govern release pace.",
+          "Measure activation, time-to-value, retention and unit economics against the business case.",
+          "Run blameless postmortems and track owned, dated follow-ups.",
+          "Decide explicitly to scale, iterate, pause or retire, and record the owner."
+        ]
+      }
+    }
+  ],
+  "next": [
+    "launch-gtm",
+    "micro-saas",
+    "security-hardening",
+    "plan-execution"
+  ]
+}

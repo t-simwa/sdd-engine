@@ -5,6 +5,26 @@ workflow:
   version: "2.0.0"
   description: "Set up, customize, extend and retire the SDD engine itself; the meta playbook for full feature reachability."
 steps:
+  - id: "setup"
+    command: "sdd.status"
+    input:
+      args: "complete stage Set up the workspace for Engine Operations"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "engine_operations_setup_verdict"
+    message: "Gate 1: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "setup"
+    command: "sdd.status"
+    input:
+      args: "complete stage Set up the workspace for Engine Operations"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "engine_operations_setup_verdict"
+    message: "Gate 2: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
+    options: [approve, reject]
+    on_reject: abort
   - id: "provision"
     command: "sdd.init"
     input:
@@ -12,7 +32,7 @@ steps:
   - id: "gate-provision"
     type: gate
     verdict_input: "engine_operations_provision_verdict"
-    message: "Gate 1: Provision. Evidence: Init clean; Integration recorded; Doctor passes"
+    message: "Gate 3: Provision. Evidence: Init clean; Integration recorded; Doctor passes"
     options: [approve, reject]
     on_reject: abort
   - id: "compose"
@@ -22,7 +42,7 @@ steps:
   - id: "gate-compose"
     type: gate
     verdict_input: "engine_operations_compose_verdict"
-    message: "Gate 2: Compose. Evidence: Components reviewed; Composition resolves; No unread hooks"
+    message: "Gate 4: Compose. Evidence: Components reviewed; Composition resolves; No unread hooks"
     options: [approve, reject]
     on_reject: abort
   - id: "automate"
@@ -32,7 +52,7 @@ steps:
   - id: "gate-automate"
     type: gate
     verdict_input: "engine_operations_automate_verdict"
-    message: "Gate 3: Automate. Evidence: Shell steps approved; Custom code trusted explicitly; Hooks surfaced"
+    message: "Gate 5: Automate. Evidence: Shell steps approved; Custom code trusted explicitly; Hooks surfaced"
     options: [approve, reject]
     on_reject: abort
   - id: "sources"
@@ -42,7 +62,7 @@ steps:
   - id: "gate-sources"
     type: gate
     verdict_input: "engine_operations_sources_verdict"
-    message: "Gate 4: Sources and auth. Evidence: Only trusted catalogs; Credentials host-scoped"
+    message: "Gate 6: Sources and auth. Evidence: Only trusted catalogs; Credentials host-scoped"
     options: [approve, reject]
     on_reject: abort
   - id: "author"
@@ -52,7 +72,7 @@ steps:
   - id: "gate-author"
     type: gate
     verdict_input: "engine_operations_author_verdict"
-    message: "Gate 5: Author playbooks. Evidence: Stages and gates valid; No duplicate ids"
+    message: "Gate 7: Author playbooks. Evidence: Stages and gates valid; No duplicate ids"
     options: [approve, reject]
     on_reject: abort
   - id: "retire"
@@ -62,6 +82,26 @@ steps:
   - id: "gate-retire"
     type: gate
     verdict_input: "engine_operations_retire_verdict"
-    message: "Gate 6: Retire. Evidence: Modified files preserved; Specs retained or archived; Exit recorded"
+    message: "Gate 8: Retire. Evidence: Modified files preserved; Specs retained or archived; Exit recorded"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Engine Operations"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "engine_operations_closeout_verdict"
+    message: "Gate 9: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Engine Operations"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "engine_operations_closeout_verdict"
+    message: "Gate 10: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort

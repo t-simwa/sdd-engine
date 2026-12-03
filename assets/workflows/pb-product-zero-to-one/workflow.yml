@@ -3,95 +3,145 @@ workflow:
   id: "pb-product-zero-to-one"
   name: "Playbook: Product Zero-to-One"
   version: "2.0.0"
-  description: "Take a new product from validated problem to a released, operable v1."
+  description: "Take a new product from validated problem to a released, measured and operable v1 using a 14-stage industry-standard lifecycle."
 steps:
-  - id: "setup"
-    command: "sdd.init"
-    input:
-      args: "complete stage Set up the workspace for Product Zero-to-One"
-  - id: "gate-setup"
-    type: gate
-    verdict_input: "product_zero_to_one_setup_verdict"
-    message: "Gate 1: Set up the workspace. Evidence: Project initialized; Active feature recorded; Template stack resolves"
-    options: [approve, reject]
-    on_reject: abort
-  - id: "validate"
+  - id: "discovery"
     command: "sdd.assess-intake"
     input:
-      args: "complete stage Validate the problem for Product Zero-to-One"
-  - id: "gate-validate"
+      args: "complete stage Discovery and problem framing for Product Zero-to-One"
+  - id: "gate-discovery"
     type: gate
-    verdict_input: "product_zero_to_one_validate_verdict"
-    message: "Gate 2: Validate the problem. Evidence: Problem is evidenced, not assumed; At least two independent sources; Go/kill recorded"
+    verdict_input: "product_zero_to_one_discovery_verdict"
+    message: "Gate 1: Discovery and problem framing. Evidence: Outcome and target customer are explicit; Problem story is evidenced, not solution-led; Riskiest desirability, viability, feasibility, usability and ethical assumptions are recorded; Go/continue/kill decision and owner are recorded"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "research"
+    command: "sdd.assess-research"
+    input:
+      args: "complete stage Market and user research for Product Zero-to-One"
+  - id: "gate-research"
+    type: gate
+    verdict_input: "product_zero_to_one_research_verdict"
+    message: "Gate 2: Market and user research. Evidence: Research questions, sample and method are documented a priori; Evidence includes at least two independent sources per critical claim; Market sizing assumptions are explicit and reproducible; Synthesis separates facts, interpretations and open questions"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "business-case"
+    command: "sdd.assess-shape"
+    input:
+      args: "complete stage Business case and product strategy for Product Zero-to-One"
+  - id: "gate-business-case"
+    type: gate
+    verdict_input: "product_zero_to_one_business-case_verdict"
+    message: "Gate 3: Business case and product strategy. Evidence: Value proposition and positioning are evidence-based; Revenue, cost and unit economics have explicit assumptions; Alternatives and opportunity cost are compared; Investment decision, owner and guardrails are recorded"
     options: [approve, reject]
     on_reject: abort
   - id: "constitution"
     command: "sdd.constitution"
     input:
-      args: "complete stage Set engineering constitution for Product Zero-to-One"
+      args: "complete stage Vision, principles and engineering constitution for Product Zero-to-One"
   - id: "gate-constitution"
     type: gate
     verdict_input: "product_zero_to_one_constitution_verdict"
-    message: "Gate 3: Set engineering constitution. Evidence: 4-6 specific principles; Governance stated"
+    message: "Gate 4: Vision, principles and engineering constitution. Evidence: Vision and target outcome are explicit; Four to six principles are specific and testable; Quality attributes and targets are measurable; Governance, decision rights and exceptions are stated"
     options: [approve, reject]
     on_reject: abort
-  - id: "specify"
+  - id: "requirements"
     command: "sdd.specify"
     input:
-      args: "complete stage Specify v1 for Product Zero-to-One"
-  - id: "gate-specify"
+      args: "complete stage Requirements and product specification for Product Zero-to-One"
+  - id: "gate-requirements"
     type: gate
-    verdict_input: "product_zero_to_one_specify_verdict"
-    message: "Gate 4: Specify v1. Evidence: Acceptance criteria measurable; Edge cases defined; No unresolved ambiguity"
+    verdict_input: "product_zero_to_one_requirements_verdict"
+    message: "Gate 5: Requirements and product specification. Evidence: Goals, personas, journeys and scope agree; Acceptance criteria are measurable and testable; Edge cases, errors and non-goals are defined; Requirements trace to evidence, design and tests"
     options: [approve, reject]
     on_reject: abort
-  - id: "design"
+  - id: "ux"
+    command: "sdd.specify"
+    input:
+      args: "complete stage Experience and service design for Product Zero-to-One"
+  - id: "gate-ux"
+    type: gate
+    verdict_input: "product_zero_to_one_ux_verdict"
+    message: "Gate 6: Experience and service design. Evidence: Critical journey and information architecture are prototyped; Usability testing covers representative users and tasks; Accessibility requirements are designed and tested; Empty, loading, error and recovery states are specified"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "architecture"
     command: "sdd.plan"
     input:
-      args: "complete stage Plan and shape tasks for Product Zero-to-One"
-  - id: "gate-design"
+      args: "complete stage Architecture and technical design for Product Zero-to-One"
+  - id: "gate-architecture"
     type: gate
-    verdict_input: "product_zero_to_one_design_verdict"
-    message: "Gate 5: Plan and shape tasks. Evidence: Architecture and stack approved; Constitution check passes; No orphan tasks"
+    verdict_input: "product_zero_to_one_architecture_verdict"
+    message: "Gate 7: Architecture and technical design. Evidence: Context, containers, components and data flows are documented; Stack and build/buy choices have recorded rationale; Failure modes, capacity and cost are assessed; Security, privacy and operability requirements are designed in"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "security"
+    command: "sdd.security-review"
+    input:
+      args: "complete stage Security, privacy and compliance for Product Zero-to-One"
+  - id: "gate-security"
+    type: gate
+    verdict_input: "product_zero_to_one_security_verdict"
+    message: "Gate 8: Security, privacy and compliance. Evidence: Data classification and lawful basis are documented; Threat model covers assets, actors, abuse cases and mitigations; Security requirements map to ASVS or equivalent; Supply chain, vulnerability and incident controls are owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "delivery-plan"
+    command: "sdd.plan"
+    input:
+      args: "complete stage Delivery plan and estimation for Product Zero-to-One"
+  - id: "gate-delivery-plan"
+    type: gate
+    verdict_input: "product_zero_to_one_delivery-plan_verdict"
+    message: "Gate 9: Delivery plan and estimation. Evidence: Milestones deliver measurable outcomes, not activity; Estimates include ranges, assumptions and confidence; Dependencies, critical path and capacity are explicit; Release, rollback and contingency plans are approved"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "backlog"
+    command: "sdd.tasks"
+    input:
+      args: "complete stage Backlog, tasks and acceptance for Product Zero-to-One"
+  - id: "gate-backlog"
+    type: gate
+    verdict_input: "product_zero_to_one_backlog_verdict"
+    message: "Gate 10: Backlog, tasks and acceptance. Evidence: Every story has a user outcome and acceptance criteria; Definition of ready and done are applied; Tasks have owners, estimates and dependencies; No orphan tasks or untraceable requirements"
     options: [approve, reject]
     on_reject: abort
   - id: "build"
     command: "sdd.implement"
     input:
-      args: "complete stage Build and converge for Product Zero-to-One"
+      args: "complete stage Build and continuous integration for Product Zero-to-One"
   - id: "gate-build"
     type: gate
     verdict_input: "product_zero_to_one_build_verdict"
-    message: "Gate 6: Build and converge. Evidence: All tasks complete; Tests pass; Converged with no appended tasks"
+    message: "Gate 11: Build and continuous integration. Evidence: Main branch is releasable and protected; Build, unit tests, lint and security checks are automated; Changes are reviewed and traceable to tasks; Build artifacts are reproducible and provenance is recorded"
     options: [approve, reject]
     on_reject: abort
-  - id: "harden"
-    command: "sdd.security-review"
+  - id: "qa"
+    command: "sdd.converge"
     input:
-      args: "complete stage Harden for production for Product Zero-to-One"
-  - id: "gate-harden"
+      args: "complete stage Quality assurance and evaluation for Product Zero-to-One"
+  - id: "gate-qa"
     type: gate
-    verdict_input: "product_zero_to_one_harden_verdict"
-    message: "Gate 7: Harden for production. Evidence: No unresolved high findings; Rollback rehearsed; Secrets and deps reviewed"
+    verdict_input: "product_zero_to_one_qa_verdict"
+    message: "Gate 12: Quality assurance and evaluation. Evidence: Test strategy covers unit, integration, end-to-end and non-functional risks; Acceptance criteria and accessibility are verified; Defects are triaged with severity and owners; Exit criteria and residual risk are approved"
     options: [approve, reject]
     on_reject: abort
   - id: "release"
     command: "sdd.deploy"
     input:
-      args: "complete stage Release and operate for Product Zero-to-One"
+      args: "complete stage Release and launch readiness for Product Zero-to-One"
   - id: "gate-release"
     type: gate
     verdict_input: "product_zero_to_one_release_verdict"
-    message: "Gate 8: Release and operate. Evidence: Smoke tests pass; SLOs and alerts live; Rollback tested"
+    message: "Gate 13: Release and launch readiness. Evidence: Production readiness review is complete; Deployment, rollback and backup are rehearsed; Support, monitoring and on-call are ready; Launch messaging, pricing and legal approvals are complete"
     options: [approve, reject]
     on_reject: abort
-  - id: "closeout"
-    command: "sdd.doc"
+  - id: "operate"
+    command: "sdd.operate"
     input:
-      args: "complete stage Close out and hand over for Product Zero-to-One"
-  - id: "gate-closeout"
+      args: "complete stage Operate, measure and learn for Product Zero-to-One"
+  - id: "gate-operate"
     type: gate
-    verdict_input: "product_zero_to_one_closeout_verdict"
-    message: "Gate 9: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    verdict_input: "product_zero_to_one_operate_verdict"
+    message: "Gate 14: Operate, measure and learn. Evidence: SLIs, SLOs, alerts and error budgets are live; Incident and postmortem process is operating; Outcomes are compared with the business case; Next investment decision and owner are recorded"
     options: [approve, reject]
     on_reject: abort

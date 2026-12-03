@@ -118,7 +118,7 @@ then only the inputs it still needs.
 | SDD | Spec-Driven Development: decide what and why before how. |
 | Mode | A focused operation such as `specify`, `gate` or `extension`. 62 exist. |
 | Playbook | An end-to-end, stage-gated workflow built from modes. 27 exist. |
-| Stage | One step in a playbook. 187 exist. |
+| Stage | One step in a playbook. 304 exist. |
 | Gate | A checkpoint that passes only with evidence. |
 | Evidence | A URL, path, screenshot, command output or attestation. |
 | Manifest | Describes a component (extension, preset, workflow, bundle, step, function). |
@@ -2828,7 +2828,7 @@ $sdd plan "$env:SDD_PLANS\route-a-plan-2026" vault
 # 8. Playbooks overview
 
 A playbook is a start-to-finish workflow. Every stage ends with a gate; every gate needs evidence.
-27 playbooks cover 187 stages.
+27 playbooks cover 304 stages.
 
 ## 8.1 Shape
 
@@ -2897,211 +2897,332 @@ Every stage is gated. Complete its modes, then pass every mandatory gate item wi
 
 ## Product Zero-to-One (`product-zero-to-one`)
 
-**Why it exists:** Take a new product from validated problem to a released, operable v1.
+**Why it exists:** Take a new product from validated problem to a released, measured and operable v1 using a 14-stage industry-standard lifecycle.
 
-**Outcomes:** Spec and plan committed; Working v1 with tests and CI; Release with rollback and runbook
+**Outcomes:** Validated problem, market and business case; Executable product specification, experience and architecture; Secure, tested and operable v1; Evidence-based launch and post-launch learning
 
 **Inputs asked for:**
 
 - `product` — What is the product and who is it for?
 - `stack` — Language, framework, data store, hosting?
 - `constraints` — Budget, deadline, compliance or platform constraints?
+- `stage` — Resume from which stage?
 
 **Flow:**
 
 ```
-Set up the workspace -> Validate the problem -> Set engineering constitution -> Specify v1 -> Plan and shape tasks -> Build and converge -> Harden for production -> Release and operate -> Close out and hand over
+Discovery and problem framing -> Market and user research -> Business case and product strategy -> Vision, principles and engineering constitution -> Requirements and product specification -> Experience and service design -> Architecture and technical design -> Security, privacy and compliance -> Delivery plan and estimation -> Backlog, tasks and acceptance -> Build and continuous integration -> Quality assurance and evaluation -> Release and launch readiness -> Operate, measure and learn
 ```
 
-### Stage 1: Set up the workspace
+### Stage 1: Discovery and problem framing
 
-**Goal:** complete set up the workspace and prove it.
+**Goal:** complete discovery and problem framing and prove it.
 
-**Modes:** `init`, `feature`, `status`, `template`
+**Modes:** `assess-intake`, `assess-define`, `research`
 
-**Engine calls:** `init . --script ps`; `feature new <name>`; `template resolve plan-template`
+**Engine calls:** `frame the outcome before proposing a solution`; `capture the customer story and the job to be done`; `separate observations, assumptions and decisions`; `record the go/continue/kill decision`
 
-**Artifacts:** .specify/state.json, .specify/templates/, specs/
+**Artifacts:** .specify/playbooks/product-zero-to-one/discovery/decision.md, .specify/playbooks/product-zero-to-one/discovery/brief.md
 
-**Standards:** engineering
+**Standards:** research, engineering
 
 **Gate checklist:**
 
-- [ ] `c1` Project initialized — evidence: link, file, output
-- [ ] `c2` Active feature recorded — evidence: link, file, output
-- [ ] `c3` Template stack resolves — evidence: link, file, output
+- [ ] `c1` Outcome and target customer are explicit — evidence: link, file, output, interview, decision
+- [ ] `c2` Problem story is evidenced, not solution-led — evidence: link, file, output, interview, decision
+- [ ] `c3` Riskiest desirability, viability, feasibility, usability and ethical assumptions are recorded — evidence: link, file, output, interview, decision
+- [ ] `c4` Go/continue/kill decision and owner are recorded — evidence: link, file, output, interview, decision
 
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Validate the problem
+### Stage 2: Market and user research
 
-**Goal:** complete validate the problem and prove it.
+**Goal:** complete market and user research and prove it.
 
-**Modes:** `assess-intake`, `assess-research`, `assess-decide`
+**Modes:** `assess-research`, `research`, `analyze`
 
-**Engine calls:** `design research with citations`; `record go/kill`
+**Engine calls:** `design a research protocol before collecting data`; `interview users about past behaviour, not hypothetical intent`; `size the market with explicit assumptions`; `synthesise evidence into opportunities and confidence`
 
-**Artifacts:** .specify/assessments/<slug>/decision.md
+**Artifacts:** .specify/playbooks/product-zero-to-one/research/research-plan.md, .specify/playbooks/product-zero-to-one/research/evidence.md
 
-**Standards:** research
+**Standards:** research, data
 
 **Gate checklist:**
 
-- [ ] `c1` Problem is evidenced, not assumed — evidence: link, file, output
-- [ ] `c2` At least two independent sources — evidence: link, file, output
-- [ ] `c3` Go/kill recorded — evidence: link, file, output
+- [ ] `c1` Research questions, sample and method are documented a priori — evidence: link, file, output, interview, decision
+- [ ] `c2` Evidence includes at least two independent sources per critical claim — evidence: link, file, output, interview, decision
+- [ ] `c3` Market sizing assumptions are explicit and reproducible — evidence: link, file, output, interview, decision
+- [ ] `c4` Synthesis separates facts, interpretations and open questions — evidence: link, file, output, interview, decision
 
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Set engineering constitution
+### Stage 3: Business case and product strategy
 
-**Goal:** complete set engineering constitution and prove it.
+**Goal:** complete business case and product strategy and prove it.
 
-**Modes:** `constitution`
+**Modes:** `assess-shape`, `assess-decide`, `proposal`, `research`
 
-**Engine calls:** `write principles: quality, security, ops, docs`
+**Engine calls:** `define value proposition and positioning`; `model revenue, cost and unit economics`; `compare build, buy, partner and defer`; `record investment decision and guardrails`
 
-**Artifacts:** .specify/memory/constitution.md
+**Artifacts:** .specify/playbooks/product-zero-to-one/business-case/business-case.md, .specify/playbooks/product-zero-to-one/business-case/model.json
+
+**Standards:** research, consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Value proposition and positioning are evidence-based — evidence: link, file, output, interview, decision
+- [ ] `c2` Revenue, cost and unit economics have explicit assumptions — evidence: link, file, output, interview, decision
+- [ ] `c3` Alternatives and opportunity cost are compared — evidence: link, file, output, interview, decision
+- [ ] `c4` Investment decision, owner and guardrails are recorded — evidence: link, file, output, interview, decision
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 4: Vision, principles and engineering constitution
+
+**Goal:** complete vision, principles and engineering constitution and prove it.
+
+**Modes:** `constitution`, `assess-define`
+
+**Engine calls:** `write the product vision and non-negotiable principles`; `set measurable quality attributes`; `define decision rights and governance`; `make the constitution enforceable at gates`
+
+**Artifacts:** .specify/memory/constitution.md, .specify/playbooks/product-zero-to-one/constitution/quality-attributes.md
 
 **Standards:** engineering, security
 
 **Gate checklist:**
 
-- [ ] `c1` 4-6 specific principles — evidence: link, file, output
-- [ ] `c2` Governance stated — evidence: link, file, output
+- [ ] `c1` Vision and target outcome are explicit — evidence: link, file, output, interview, decision
+- [ ] `c2` Four to six principles are specific and testable — evidence: link, file, output, interview, decision
+- [ ] `c3` Quality attributes and targets are measurable — evidence: link, file, output, interview, decision
+- [ ] `c4` Governance, decision rights and exceptions are stated — evidence: link, file, output, interview, decision
 
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Specify v1
+### Stage 5: Requirements and product specification
 
-**Goal:** complete specify v1 and prove it.
+**Goal:** complete requirements and product specification and prove it.
 
-**Modes:** `specify`, `clarify`
+**Modes:** `specify`, `clarify`, `checklist`
 
-**Engine calls:** `feature new <product>`; `answer ambiguity questions`
+**Engine calls:** `write the product goal and user journeys`; `define scope, non-goals and edge cases`; `write measurable acceptance criteria`; `trace requirements to evidence and tests`
 
-**Artifacts:** specs/001-*/spec.md, checklists/requirements.md
+**Artifacts:** specs/001-*/spec.md, specs/001-*/checklists/requirements.md, .specify/playbooks/product-zero-to-one/requirements/traceability.md
 
-**Standards:** engineering
+**Standards:** engineering, research
 
 **Gate checklist:**
 
-- [ ] `c1` Acceptance criteria measurable — evidence: link, file, output
-- [ ] `c2` Edge cases defined — evidence: link, file, output
-- [ ] `c3` No unresolved ambiguity — evidence: link, file, output
+- [ ] `c1` Goals, personas, journeys and scope agree — evidence: link, file, output, interview, decision
+- [ ] `c2` Acceptance criteria are measurable and testable — evidence: link, file, output, interview, decision
+- [ ] `c3` Edge cases, errors and non-goals are defined — evidence: link, file, output, interview, decision
+- [ ] `c4` Requirements trace to evidence, design and tests — evidence: link, file, output, interview, decision
 
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: Plan and shape tasks
+### Stage 6: Experience and service design
 
-**Goal:** complete plan and shape tasks and prove it.
+**Goal:** complete experience and service design and prove it.
 
-**Modes:** `plan`, `checklist`, `tasks`, `analyze`
+**Modes:** `specify`, `plan`, `checklist`
 
-**Engine calls:** `plan template`; `custom checklists`; `task breakdown`
+**Engine calls:** `map the end-to-end service and information architecture`; `prototype the critical journey before build`; `test usability and accessibility with representative users`; `define content, error and onboarding states`
 
-**Artifacts:** plan.md, data-model.md, contracts/, tasks.md
+**Artifacts:** design/journey-map.md, design/wireframes/, design/usability-report.md, design/content-style.md
 
-**Standards:** engineering, security
+**Standards:** engineering, research
 
 **Gate checklist:**
 
-- [ ] `c1` Architecture and stack approved — evidence: link, file, output
-- [ ] `c2` Constitution check passes — evidence: link, file, output
-- [ ] `c3` No orphan tasks — evidence: link, file, output
+- [ ] `c1` Critical journey and information architecture are prototyped — evidence: link, file, output, interview, decision
+- [ ] `c2` Usability testing covers representative users and tasks — evidence: link, file, output, interview, decision
+- [ ] `c3` Accessibility requirements are designed and tested — evidence: link, file, output, interview, decision
+- [ ] `c4` Empty, loading, error and recovery states are specified — evidence: link, file, output, interview, decision
 
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 6: Build and converge
+### Stage 7: Architecture and technical design
 
-**Goal:** complete build and converge and prove it.
+**Goal:** complete architecture and technical design and prove it.
 
-**Modes:** `implement`, `converge`, `bug`
+**Modes:** `plan`, `analyze`, `research`
 
-**Engine calls:** `phase-scoped implementation`; `convergence loop`
+**Engine calls:** `define system context, containers and components`; `choose stack and build/buy options with trade-offs`; `model data, APIs, failure modes and scale`; `record architecture decisions and technical risks`
 
-**Artifacts:** code, tests, tasks.md convergence block
+**Artifacts:** plan.md, data-model.md, contracts/, docs/adr/, .specify/playbooks/product-zero-to-one/architecture/design-review.md
 
-**Standards:** engineering
+**Standards:** engineering, security, operability
 
 **Gate checklist:**
 
-- [ ] `c1` All tasks complete — evidence: link, file, output
-- [ ] `c2` Tests pass — evidence: link, file, output
-- [ ] `c3` Converged with no appended tasks — evidence: link, file, output
+- [ ] `c1` Context, containers, components and data flows are documented — evidence: link, file, output, interview, decision
+- [ ] `c2` Stack and build/buy choices have recorded rationale — evidence: link, file, output, interview, decision
+- [ ] `c3` Failure modes, capacity and cost are assessed — evidence: link, file, output, interview, decision
+- [ ] `c4` Security, privacy and operability requirements are designed in — evidence: link, file, output, interview, decision
 
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 7: Harden for production
+### Stage 8: Security, privacy and compliance
 
-**Goal:** complete harden for production and prove it.
+**Goal:** complete security, privacy and compliance and prove it.
 
-**Modes:** `security-review`, `deploy`
+**Modes:** `security-review`, `assess-research`, `checklist`
 
-**Engine calls:** `ASVS/SLSA review`; `SBOM`; `deployment plan`; `rollback`
+**Engine calls:** `classify data and map privacy obligations`; `threat model assets, actors and abuse cases`; `define verifiable security requirements`; `plan supply-chain, vulnerability and incident controls`
 
-**Artifacts:** security-review.md, release-plan.md, runbook.md
+**Artifacts:** .specify/playbooks/product-zero-to-one/security/threat-model.md, .specify/playbooks/product-zero-to-one/security/security-requirements.md, .specify/playbooks/product-zero-to-one/security/privacy.md
 
-**Standards:** security, operability
+**Standards:** security, engineering
 
 **Gate checklist:**
 
-- [ ] `c1` No unresolved high findings — evidence: link, file, output
-- [ ] `c2` Rollback rehearsed — evidence: link, file, output
-- [ ] `c3` Secrets and deps reviewed — evidence: link, file, output
+- [ ] `c1` Data classification and lawful basis are documented — evidence: link, file, output, interview, decision
+- [ ] `c2` Threat model covers assets, actors, abuse cases and mitigations — evidence: link, file, output, interview, decision
+- [ ] `c3` Security requirements map to ASVS or equivalent — evidence: link, file, output, interview, decision
+- [ ] `c4` Supply chain, vulnerability and incident controls are owned — evidence: link, file, output, interview, decision
 
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 8: Release and operate
+### Stage 9: Delivery plan and estimation
 
-**Goal:** complete release and operate and prove it.
+**Goal:** complete delivery plan and estimation and prove it.
 
-**Modes:** `deploy`, `operate`, `postmortem`
+**Modes:** `plan`, `assess-decide`, `proposal`
 
-**Engine calls:** `release checklist`; `SLOs and alerts`; `post-launch review`
+**Engine calls:** `sequence the minimum outcome into milestones`; `estimate with ranges and explicit assumptions`; `define team, dependencies and decision cadence`; `set release strategy and contingency`
 
-**Artifacts:** CHANGELOG.md, SLO.md, post-launch-review.md
+**Artifacts:** plan.md, .specify/playbooks/product-zero-to-one/delivery-plan/plan.md, .specify/playbooks/product-zero-to-one/delivery-plan/risk-register.md
 
-**Standards:** release, operability, maintenance
+**Standards:** engineering, consulting, release
 
 **Gate checklist:**
 
-- [ ] `c1` Smoke tests pass — evidence: link, file, output
-- [ ] `c2` SLOs and alerts live — evidence: link, file, output
-- [ ] `c3` Rollback tested — evidence: link, file, output
+- [ ] `c1` Milestones deliver measurable outcomes, not activity — evidence: link, file, output, interview, decision
+- [ ] `c2` Estimates include ranges, assumptions and confidence — evidence: link, file, output, interview, decision
+- [ ] `c3` Dependencies, critical path and capacity are explicit — evidence: link, file, output, interview, decision
+- [ ] `c4` Release, rollback and contingency plans are approved — evidence: link, file, output, interview, decision
 
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 9: Close out and hand over
+### Stage 10: Backlog, tasks and acceptance
 
-**Goal:** complete close out and hand over and prove it.
+**Goal:** complete backlog, tasks and acceptance and prove it.
 
-**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+**Modes:** `tasks`, `checklist`, `plan`
 
-**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+**Engine calls:** `break outcomes into independently valuable stories`; `apply definition of ready and done`; `map tasks, owners, dependencies and tests`; `trace every task to a requirement and gate`
 
-**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+**Artifacts:** tasks.md, .specify/playbooks/product-zero-to-one/backlog/board.md, .specify/playbooks/product-zero-to-one/backlog/dor-dod.md
 
-**Standards:** documentation, maintenance, release
+**Standards:** engineering, research
 
 **Gate checklist:**
 
-- [ ] `c1` Documentation current — evidence: link, file, output
-- [ ] `c2` Artifacts inventoried — evidence: link, file, output
-- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+- [ ] `c1` Every story has a user outcome and acceptance criteria — evidence: link, file, output, interview, decision
+- [ ] `c2` Definition of ready and done are applied — evidence: link, file, output, interview, decision
+- [ ] `c3` Tasks have owners, estimates and dependencies — evidence: link, file, output, interview, decision
+- [ ] `c4` No orphan tasks or untraceable requirements — evidence: link, file, output, interview, decision
 
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-**Next:** launch-gtm, micro-saas, security-hardening
+### Stage 11: Build and continuous integration
+
+**Goal:** complete build and continuous integration and prove it.
+
+**Modes:** `implement`, `converge`, `bug`, `analyze`
+
+**Engine calls:** `establish repository, environments and development loop`; `implement in small vertical slices`; `automate build, test and security checks`; `keep main releasable and record evidence`
+
+**Artifacts:** src/, tests/, ci/, .specify/playbooks/product-zero-to-one/build/build-log.md
+
+**Standards:** engineering, security, release
+
+**Gate checklist:**
+
+- [ ] `c1` Main branch is releasable and protected — evidence: link, file, output, interview, decision
+- [ ] `c2` Build, unit tests, lint and security checks are automated — evidence: link, file, output, interview, decision
+- [ ] `c3` Changes are reviewed and traceable to tasks — evidence: link, file, output, interview, decision
+- [ ] `c4` Build artifacts are reproducible and provenance is recorded — evidence: link, file, output, interview, decision
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 12: Quality assurance and evaluation
+
+**Goal:** complete quality assurance and evaluation and prove it.
+
+**Modes:** `converge`, `bug-test`, `checklist`, `metrics`
+
+**Engine calls:** `define the test strategy and coverage model`; `run functional, accessibility, performance and security tests`; `validate with users and acceptance criteria`; `record defects, risks and exit decision`
+
+**Artifacts:** tests/, .specify/playbooks/product-zero-to-one/qa/test-plan.md, .specify/playbooks/product-zero-to-one/qa/test-report.md
+
+**Standards:** engineering, security, operability
+
+**Gate checklist:**
+
+- [ ] `c1` Test strategy covers unit, integration, end-to-end and non-functional risks — evidence: link, file, output, interview, decision
+- [ ] `c2` Acceptance criteria and accessibility are verified — evidence: link, file, output, interview, decision
+- [ ] `c3` Defects are triaged with severity and owners — evidence: link, file, output, interview, decision
+- [ ] `c4` Exit criteria and residual risk are approved — evidence: link, file, output, interview, decision
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 13: Release and launch readiness
+
+**Goal:** complete release and launch readiness and prove it.
+
+**Modes:** `deploy`, `publish`, `checklist`, `postmortem`
+
+**Engine calls:** `confirm production readiness across product, security and operations`; `prepare deployment, rollback and support`; `align launch, pricing, messaging and legal`; `run go/no-go and record the decision`
+
+**Artifacts:** CHANGELOG.md, .specify/playbooks/product-zero-to-one/release/release-plan.md, .specify/playbooks/product-zero-to-one/release/runbook.md, .specify/playbooks/product-zero-to-one/release/go-no-go.md
+
+**Standards:** release, operability, security
+
+**Gate checklist:**
+
+- [ ] `c1` Production readiness review is complete — evidence: link, file, output, interview, decision
+- [ ] `c2` Deployment, rollback and backup are rehearsed — evidence: link, file, output, interview, decision
+- [ ] `c3` Support, monitoring and on-call are ready — evidence: link, file, output, interview, decision
+- [ ] `c4` Launch messaging, pricing and legal approvals are complete — evidence: link, file, output, interview, decision
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 14: Operate, measure and learn
+
+**Goal:** complete operate, measure and learn and prove it.
+
+**Modes:** `operate`, `metrics`, `postmortem`, `close`
+
+**Engine calls:** `monitor customer, reliability and cost outcomes`; `run incidents and retrospectives`; `compare outcomes with the business case`; `decide to scale, iterate, pause or retire`
+
+**Artifacts:** .specify/playbooks/product-zero-to-one/operate/slo.md, .specify/playbooks/product-zero-to-one/operate/post-launch-review.md, CHANGELOG.md
+
+**Standards:** operability, maintenance, data
+
+**Gate checklist:**
+
+- [ ] `c1` SLIs, SLOs, alerts and error budgets are live — evidence: link, file, output, interview, decision
+- [ ] `c2` Incident and postmortem process is operating — evidence: link, file, output, interview, decision
+- [ ] `c3` Outcomes are compared with the business case — evidence: link, file, output, interview, decision
+- [ ] `c4` Next investment decision and owner are recorded — evidence: link, file, output, interview, decision
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+**Next:** launch-gtm, micro-saas, security-hardening, plan-execution
 
 ## Production Feature (`production-feature`)
 
@@ -3117,7 +3238,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **Flow:**
 
 ```
-Set up the workspace -> Baseline and risk -> Specify and clarify -> Plan, checklist, tasks -> Implement -> Verify -> Release -> Performance and capacity -> Close out and hand over
+Set up the workspace -> Set up the workspace -> Set up the workspace -> Baseline and risk -> Specify and clarify -> Plan, checklist, tasks -> Implement -> Verify -> Release -> Performance and capacity -> Close out and hand over -> Performance and capacity -> Close out and hand over -> Performance and capacity -> Close out and hand over
 ```
 
 ### Stage 1: Set up the workspace
@@ -3141,7 +3262,49 @@ Set up the workspace -> Baseline and risk -> Specify and clarify -> Plan, checkl
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Baseline and risk
+### Stage 2: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `init`, `feature`, `status`, `template`
+
+**Engine calls:** `init . --script ps`; `feature new <name>`; `template resolve plan-template`
+
+**Artifacts:** .specify/state.json, .specify/templates/, specs/
+
+**Standards:** engineering
+
+**Gate checklist:**
+
+- [ ] `c1` Project initialized — evidence: link, file, output
+- [ ] `c2` Active feature recorded — evidence: link, file, output
+- [ ] `c3` Template stack resolves — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 3: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `init`, `feature`, `status`, `template`
+
+**Engine calls:** `init . --script ps`; `feature new <name>`; `template resolve plan-template`
+
+**Artifacts:** .specify/state.json, .specify/templates/, specs/
+
+**Standards:** engineering
+
+**Gate checklist:**
+
+- [ ] `c1` Project initialized — evidence: link, file, output
+- [ ] `c2` Active feature recorded — evidence: link, file, output
+- [ ] `c3` Template stack resolves — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 4: Baseline and risk
 
 **Goal:** complete baseline and risk and prove it.
 
@@ -3161,7 +3324,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Specify and clarify
+### Stage 5: Specify and clarify
 
 **Goal:** complete specify and clarify and prove it.
 
@@ -3182,7 +3345,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Plan, checklist, tasks
+### Stage 6: Plan, checklist, tasks
 
 **Goal:** complete plan, checklist, tasks and prove it.
 
@@ -3202,7 +3365,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: Implement
+### Stage 7: Implement
 
 **Goal:** complete implement and prove it.
 
@@ -3222,7 +3385,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 6: Verify
+### Stage 8: Verify
 
 **Goal:** complete verify and prove it.
 
@@ -3242,7 +3405,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 7: Release
+### Stage 9: Release
 
 **Goal:** complete release and prove it.
 
@@ -3263,7 +3426,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 8: Performance and capacity
+### Stage 10: Performance and capacity
 
 **Goal:** complete performance and capacity and prove it.
 
@@ -3283,7 +3446,89 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 9: Close out and hand over
+### Stage 11: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 12: Performance and capacity
+
+**Goal:** complete performance and capacity and prove it.
+
+**Modes:** `deploy`, `operate`
+
+**Engine calls:** `define latency/throughput budgets`; `load test`; `capacity plan`
+
+**Artifacts:** perf-budget.md, load-test-report.md
+
+**Standards:** operability
+
+**Gate checklist:**
+
+- [ ] `c1` Budgets met under peak — evidence: link, file, output
+- [ ] `c2` Capacity headroom recorded — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 13: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 14: Performance and capacity
+
+**Goal:** complete performance and capacity and prove it.
+
+**Modes:** `deploy`, `operate`
+
+**Engine calls:** `define latency/throughput budgets`; `load test`; `capacity plan`
+
+**Artifacts:** perf-budget.md, load-test-report.md
+
+**Standards:** operability
+
+**Gate checklist:**
+
+- [ ] `c1` Budgets met under peak — evidence: link, file, output
+- [ ] `c2` Capacity headroom recorded — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 15: Close out and hand over
 
 **Goal:** complete close out and hand over and prove it.
 
@@ -3320,7 +3565,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **Flow:**
 
 ```
-Set up the workspace -> Specify the interface -> Build and test -> Document -> Release -> Community surface -> Maintain -> Community and DevRel -> Close out and hand over
+Set up the workspace -> Set up the workspace -> Set up the workspace -> Specify the interface -> Build and test -> Document -> Release -> Community surface -> Maintain -> Community and DevRel -> Close out and hand over -> Community and DevRel -> Close out and hand over -> Community and DevRel -> Close out and hand over
 ```
 
 ### Stage 1: Set up the workspace
@@ -3344,7 +3589,49 @@ Set up the workspace -> Specify the interface -> Build and test -> Document -> R
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Specify the interface
+### Stage 2: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `init`, `feature`, `status`, `template`
+
+**Engine calls:** `init . --script ps`; `feature new <name>`; `template resolve plan-template`
+
+**Artifacts:** .specify/state.json, .specify/templates/, specs/
+
+**Standards:** engineering
+
+**Gate checklist:**
+
+- [ ] `c1` Project initialized — evidence: link, file, output
+- [ ] `c2` Active feature recorded — evidence: link, file, output
+- [ ] `c3` Template stack resolves — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 3: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `init`, `feature`, `status`, `template`
+
+**Engine calls:** `init . --script ps`; `feature new <name>`; `template resolve plan-template`
+
+**Artifacts:** .specify/state.json, .specify/templates/, specs/
+
+**Standards:** engineering
+
+**Gate checklist:**
+
+- [ ] `c1` Project initialized — evidence: link, file, output
+- [ ] `c2` Active feature recorded — evidence: link, file, output
+- [ ] `c3` Template stack resolves — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 4: Specify the interface
 
 **Goal:** complete specify the interface and prove it.
 
@@ -3364,7 +3651,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Build and test
+### Stage 5: Build and test
 
 **Goal:** complete build and test and prove it.
 
@@ -3384,7 +3671,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Document
+### Stage 6: Document
 
 **Goal:** complete document and prove it.
 
@@ -3404,7 +3691,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: Release
+### Stage 7: Release
 
 **Goal:** complete release and prove it.
 
@@ -3424,7 +3711,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 6: Community surface
+### Stage 8: Community surface
 
 **Goal:** complete community surface and prove it.
 
@@ -3444,7 +3731,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 7: Maintain
+### Stage 9: Maintain
 
 **Goal:** complete maintain and prove it.
 
@@ -3464,7 +3751,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 8: Community and DevRel
+### Stage 10: Community and DevRel
 
 **Goal:** complete community and devrel and prove it.
 
@@ -3484,7 +3771,89 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 9: Close out and hand over
+### Stage 11: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 12: Community and DevRel
+
+**Goal:** complete community and devrel and prove it.
+
+**Modes:** `publish`, `case-study`
+
+**Engine calls:** `contribution funnel, events, advocacy`
+
+**Artifacts:** COMMUNITY.md
+
+**Standards:** maintenance
+
+**Gate checklist:**
+
+- [ ] `c1` Contribution path tested — evidence: link, file, output
+- [ ] `c2` Response commitments stated — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 13: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 14: Community and DevRel
+
+**Goal:** complete community and devrel and prove it.
+
+**Modes:** `publish`, `case-study`
+
+**Engine calls:** `contribution funnel, events, advocacy`
+
+**Artifacts:** COMMUNITY.md
+
+**Standards:** maintenance
+
+**Gate checklist:**
+
+- [ ] `c1` Contribution path tested — evidence: link, file, output
+- [ ] `c2` Response commitments stated — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 15: Close out and hand over
 
 **Goal:** complete close out and hand over and prove it.
 
@@ -3521,10 +3890,52 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **Flow:**
 
 ```
-Specify -> Build -> Device and accessibility QA -> Privacy and store compliance -> Release -> Operate
+Set up the workspace -> Set up the workspace -> Specify -> Build -> Device and accessibility QA -> Privacy and store compliance -> Release -> Operate -> Close out and hand over -> Close out and hand over
 ```
 
-### Stage 1: Specify
+### Stage 1: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `init`, `feature`, `status`, `template`
+
+**Engine calls:** `init . --script ps`; `feature new <name>`; `template resolve plan-template`
+
+**Artifacts:** .specify/state.json, .specify/templates/, specs/
+
+**Standards:** engineering
+
+**Gate checklist:**
+
+- [ ] `c1` Project initialized — evidence: link, file, output
+- [ ] `c2` Active feature recorded — evidence: link, file, output
+- [ ] `c3` Template stack resolves — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 2: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `init`, `feature`, `status`, `template`
+
+**Engine calls:** `init . --script ps`; `feature new <name>`; `template resolve plan-template`
+
+**Artifacts:** .specify/state.json, .specify/templates/, specs/
+
+**Standards:** engineering
+
+**Gate checklist:**
+
+- [ ] `c1` Project initialized — evidence: link, file, output
+- [ ] `c2` Active feature recorded — evidence: link, file, output
+- [ ] `c3` Template stack resolves — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 3: Specify
 
 **Goal:** complete specify and prove it.
 
@@ -3544,7 +3955,7 @@ Specify -> Build -> Device and accessibility QA -> Privacy and store compliance 
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Build
+### Stage 4: Build
 
 **Goal:** complete build and prove it.
 
@@ -3564,7 +3975,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Device and accessibility QA
+### Stage 5: Device and accessibility QA
 
 **Goal:** complete device and accessibility qa and prove it.
 
@@ -3585,7 +3996,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Privacy and store compliance
+### Stage 6: Privacy and store compliance
 
 **Goal:** complete privacy and store compliance and prove it.
 
@@ -3605,7 +4016,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: Release
+### Stage 7: Release
 
 **Goal:** complete release and prove it.
 
@@ -3626,7 +4037,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 6: Operate
+### Stage 8: Operate
 
 **Goal:** complete operate and prove it.
 
@@ -3642,6 +4053,48 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 
 - [ ] `c1` Crash/ANR thresholds — evidence: link, file, output
 - [ ] `c2` Update cadence owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 9: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 10: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
 
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
@@ -3662,10 +4115,52 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **Flow:**
 
 ```
-Design the contract -> Build and test -> Document and publish SDK -> Release and deprecate -> Operate
+Set up the workspace -> Set up the workspace -> Design the contract -> Build and test -> Document and publish SDK -> Release and deprecate -> Operate -> Close out and hand over -> Close out and hand over
 ```
 
-### Stage 1: Design the contract
+### Stage 1: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `init`, `feature`, `status`, `template`
+
+**Engine calls:** `init . --script ps`; `feature new <name>`; `template resolve plan-template`
+
+**Artifacts:** .specify/state.json, .specify/templates/, specs/
+
+**Standards:** engineering
+
+**Gate checklist:**
+
+- [ ] `c1` Project initialized — evidence: link, file, output
+- [ ] `c2` Active feature recorded — evidence: link, file, output
+- [ ] `c3` Template stack resolves — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 2: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `init`, `feature`, `status`, `template`
+
+**Engine calls:** `init . --script ps`; `feature new <name>`; `template resolve plan-template`
+
+**Artifacts:** .specify/state.json, .specify/templates/, specs/
+
+**Standards:** engineering
+
+**Gate checklist:**
+
+- [ ] `c1` Project initialized — evidence: link, file, output
+- [ ] `c2` Active feature recorded — evidence: link, file, output
+- [ ] `c3` Template stack resolves — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 3: Design the contract
 
 **Goal:** complete design the contract and prove it.
 
@@ -3686,7 +4181,7 @@ Design the contract -> Build and test -> Document and publish SDK -> Release and
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Build and test
+### Stage 4: Build and test
 
 **Goal:** complete build and test and prove it.
 
@@ -3706,7 +4201,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Document and publish SDK
+### Stage 5: Document and publish SDK
 
 **Goal:** complete document and publish sdk and prove it.
 
@@ -3726,7 +4221,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Release and deprecate
+### Stage 6: Release and deprecate
 
 **Goal:** complete release and deprecate and prove it.
 
@@ -3747,7 +4242,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: Operate
+### Stage 7: Operate
 
 **Goal:** complete operate and prove it.
 
@@ -3763,6 +4258,48 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 
 - [ ] `c1` Usage and error budgets — evidence: link, file, output
 - [ ] `c2` Support path — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 8: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 9: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
 
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
@@ -3783,10 +4320,52 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **Flow:**
 
 ```
-Design system and flows -> Build -> Accessibility audit -> Performance -> Release
+Set up the workspace -> Set up the workspace -> Design system and flows -> Build -> Accessibility audit -> Performance -> Release -> Close out and hand over -> Close out and hand over
 ```
 
-### Stage 1: Design system and flows
+### Stage 1: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `init`, `feature`, `status`, `template`
+
+**Engine calls:** `init . --script ps`; `feature new <name>`; `template resolve plan-template`
+
+**Artifacts:** .specify/state.json, .specify/templates/, specs/
+
+**Standards:** engineering
+
+**Gate checklist:**
+
+- [ ] `c1` Project initialized — evidence: link, file, output
+- [ ] `c2` Active feature recorded — evidence: link, file, output
+- [ ] `c3` Template stack resolves — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 2: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `init`, `feature`, `status`, `template`
+
+**Engine calls:** `init . --script ps`; `feature new <name>`; `template resolve plan-template`
+
+**Artifacts:** .specify/state.json, .specify/templates/, specs/
+
+**Standards:** engineering
+
+**Gate checklist:**
+
+- [ ] `c1` Project initialized — evidence: link, file, output
+- [ ] `c2` Active feature recorded — evidence: link, file, output
+- [ ] `c3` Template stack resolves — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 3: Design system and flows
 
 **Goal:** complete design system and flows and prove it.
 
@@ -3806,7 +4385,7 @@ Design system and flows -> Build -> Accessibility audit -> Performance -> Releas
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Build
+### Stage 4: Build
 
 **Goal:** complete build and prove it.
 
@@ -3826,7 +4405,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Accessibility audit
+### Stage 5: Accessibility audit
 
 **Goal:** complete accessibility audit and prove it.
 
@@ -3847,7 +4426,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Performance
+### Stage 6: Performance
 
 **Goal:** complete performance and prove it.
 
@@ -3867,7 +4446,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: Release
+### Stage 7: Release
 
 **Goal:** complete release and prove it.
 
@@ -3883,6 +4462,48 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 
 - [ ] `c1` Smoke and rollback — evidence: link, file, output
 - [ ] `c2` RUM enabled — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 8: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 9: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
 
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
@@ -3903,10 +4524,52 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **Flow:**
 
 ```
-Inventory -> Migration plan -> Migrate slices -> Verify dual-run -> Cut over and decommission
+Set up the workspace -> Set up the workspace -> Inventory -> Migration plan -> Migrate slices -> Verify dual-run -> Cut over and decommission -> Close out and hand over -> Close out and hand over
 ```
 
-### Stage 1: Inventory
+### Stage 1: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `init`, `feature`, `status`, `template`
+
+**Engine calls:** `init . --script ps`; `feature new <name>`; `template resolve plan-template`
+
+**Artifacts:** .specify/state.json, .specify/templates/, specs/
+
+**Standards:** engineering
+
+**Gate checklist:**
+
+- [ ] `c1` Project initialized — evidence: link, file, output
+- [ ] `c2` Active feature recorded — evidence: link, file, output
+- [ ] `c3` Template stack resolves — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 2: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `init`, `feature`, `status`, `template`
+
+**Engine calls:** `init . --script ps`; `feature new <name>`; `template resolve plan-template`
+
+**Artifacts:** .specify/state.json, .specify/templates/, specs/
+
+**Standards:** engineering
+
+**Gate checklist:**
+
+- [ ] `c1` Project initialized — evidence: link, file, output
+- [ ] `c2` Active feature recorded — evidence: link, file, output
+- [ ] `c3` Template stack resolves — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 3: Inventory
 
 **Goal:** complete inventory and prove it.
 
@@ -3926,7 +4589,7 @@ Inventory -> Migration plan -> Migrate slices -> Verify dual-run -> Cut over and
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Migration plan
+### Stage 4: Migration plan
 
 **Goal:** complete migration plan and prove it.
 
@@ -3947,7 +4610,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Migrate slices
+### Stage 5: Migrate slices
 
 **Goal:** complete migrate slices and prove it.
 
@@ -3967,7 +4630,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Verify dual-run
+### Stage 6: Verify dual-run
 
 **Goal:** complete verify dual-run and prove it.
 
@@ -3987,7 +4650,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: Cut over and decommission
+### Stage 7: Cut over and decommission
 
 **Goal:** complete cut over and decommission and prove it.
 
@@ -4003,6 +4666,48 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 
 - [ ] `c1` Cutover rehearsal — evidence: link, file, output
 - [ ] `c2` Decommission approved — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 8: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 9: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
 
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
@@ -4033,7 +4738,7 @@ Every stage is gated. Complete its modes, then pass every mandatory gate item wi
 **Flow:**
 
 ```
-Set up the workspace -> Validate demand -> Define offer and pricing -> Build the product -> Launch -> Operate -> Post-launch review -> Close out and hand over
+Set up the workspace -> Set up the workspace -> Set up the workspace -> Validate demand -> Define offer and pricing -> Build the product -> Launch -> Operate -> Post-launch review -> Close out and hand over -> Close out and hand over -> Close out and hand over
 ```
 
 ### Stage 1: Set up the workspace
@@ -4056,7 +4761,47 @@ Set up the workspace -> Validate demand -> Define offer and pricing -> Build the
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Validate demand
+### Stage 2: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 3: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 4: Validate demand
 
 **Goal:** complete validate demand and prove it.
 
@@ -4076,7 +4821,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Define offer and pricing
+### Stage 5: Define offer and pricing
 
 **Goal:** complete define offer and pricing and prove it.
 
@@ -4096,7 +4841,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Build the product
+### Stage 6: Build the product
 
 **Goal:** complete build the product and prove it.
 
@@ -4116,7 +4861,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: Launch
+### Stage 7: Launch
 
 **Goal:** complete launch and prove it.
 
@@ -4136,7 +4881,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 6: Operate
+### Stage 8: Operate
 
 **Goal:** complete operate and prove it.
 
@@ -4156,7 +4901,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 7: Post-launch review
+### Stage 9: Post-launch review
 
 **Goal:** complete post-launch review and prove it.
 
@@ -4176,7 +4921,49 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 8: Close out and hand over
+### Stage 10: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 11: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 12: Close out and hand over
 
 **Goal:** complete close out and hand over and prove it.
 
@@ -4214,7 +5001,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **Flow:**
 
 ```
-Set up the workspace -> Discovery -> Proposal -> Contract -> Mobilize -> Deliver -> Handover -> Close -> Close out and hand over
+Set up the workspace -> Set up the workspace -> Set up the workspace -> Discovery -> Proposal -> Contract -> Mobilize -> Deliver -> Handover -> Close -> Close out and hand over -> Close out and hand over -> Close out and hand over
 ```
 
 ### Stage 1: Set up the workspace
@@ -4237,7 +5024,47 @@ Set up the workspace -> Discovery -> Proposal -> Contract -> Mobilize -> Deliver
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Discovery
+### Stage 2: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 3: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 4: Discovery
 
 **Goal:** complete discovery and prove it.
 
@@ -4257,7 +5084,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Proposal
+### Stage 5: Proposal
 
 **Goal:** complete proposal and prove it.
 
@@ -4277,7 +5104,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Contract
+### Stage 6: Contract
 
 **Goal:** complete contract and prove it.
 
@@ -4297,7 +5124,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: Mobilize
+### Stage 7: Mobilize
 
 **Goal:** complete mobilize and prove it.
 
@@ -4317,7 +5144,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 6: Deliver
+### Stage 8: Deliver
 
 **Goal:** complete deliver and prove it.
 
@@ -4337,7 +5164,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 7: Handover
+### Stage 9: Handover
 
 **Goal:** complete handover and prove it.
 
@@ -4357,7 +5184,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 8: Close
+### Stage 10: Close
 
 **Goal:** complete close and prove it.
 
@@ -4377,7 +5204,49 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 9: Close out and hand over
+### Stage 11: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 12: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 13: Close out and hand over
 
 **Goal:** complete close out and hand over and prove it.
 
@@ -4414,7 +5283,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **Flow:**
 
 ```
-Set up the workspace -> Parse requirements -> Shape solution -> Price -> Risk and compliance -> Submit -> Grant and funder compliance -> Close out and hand over
+Set up the workspace -> Set up the workspace -> Set up the workspace -> Parse requirements -> Shape solution -> Price -> Risk and compliance -> Submit -> Grant and funder compliance -> Close out and hand over -> Grant and funder compliance -> Close out and hand over -> Grant and funder compliance -> Close out and hand over
 ```
 
 ### Stage 1: Set up the workspace
@@ -4437,7 +5306,47 @@ Set up the workspace -> Parse requirements -> Shape solution -> Price -> Risk an
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Parse requirements
+### Stage 2: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 3: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 4: Parse requirements
 
 **Goal:** complete parse requirements and prove it.
 
@@ -4457,7 +5366,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Shape solution
+### Stage 5: Shape solution
 
 **Goal:** complete shape solution and prove it.
 
@@ -4477,7 +5386,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Price
+### Stage 6: Price
 
 **Goal:** complete price and prove it.
 
@@ -4497,7 +5406,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: Risk and compliance
+### Stage 7: Risk and compliance
 
 **Goal:** complete risk and compliance and prove it.
 
@@ -4517,7 +5426,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 6: Submit
+### Stage 8: Submit
 
 **Goal:** complete submit and prove it.
 
@@ -4537,7 +5446,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 7: Grant and funder compliance
+### Stage 9: Grant and funder compliance
 
 **Goal:** complete grant and funder compliance and prove it.
 
@@ -4557,7 +5466,89 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 8: Close out and hand over
+### Stage 10: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 11: Grant and funder compliance
+
+**Goal:** complete grant and funder compliance and prove it.
+
+**Modes:** `checklist`, `proposal`
+
+**Engine calls:** `map funder criteria to evidence`; `eligibility and co-funding`
+
+**Artifacts:** funder-matrix.md
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Eligibility proven — evidence: link, file, output
+- [ ] `c2` Every criterion mapped — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 12: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 13: Grant and funder compliance
+
+**Goal:** complete grant and funder compliance and prove it.
+
+**Modes:** `checklist`, `proposal`
+
+**Engine calls:** `map funder criteria to evidence`; `eligibility and co-funding`
+
+**Artifacts:** funder-matrix.md
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Eligibility proven — evidence: link, file, output
+- [ ] `c2` Every criterion mapped — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 14: Close out and hand over
 
 **Goal:** complete close out and hand over and prove it.
 
@@ -4594,7 +5585,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **Flow:**
 
 ```
-Set up the workspace -> Position -> Assets -> Channels -> Launch -> Measure -> Post-launch review -> Close out and hand over
+Set up the workspace -> Set up the workspace -> Set up the workspace -> Position -> Assets -> Channels -> Launch -> Measure -> Post-launch review -> Close out and hand over -> Close out and hand over -> Close out and hand over
 ```
 
 ### Stage 1: Set up the workspace
@@ -4617,7 +5608,47 @@ Set up the workspace -> Position -> Assets -> Channels -> Launch -> Measure -> P
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Position
+### Stage 2: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 3: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 4: Position
 
 **Goal:** complete position and prove it.
 
@@ -4637,7 +5668,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Assets
+### Stage 5: Assets
 
 **Goal:** complete assets and prove it.
 
@@ -4657,7 +5688,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Channels
+### Stage 6: Channels
 
 **Goal:** complete channels and prove it.
 
@@ -4677,7 +5708,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: Launch
+### Stage 7: Launch
 
 **Goal:** complete launch and prove it.
 
@@ -4697,7 +5728,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 6: Measure
+### Stage 8: Measure
 
 **Goal:** complete measure and prove it.
 
@@ -4717,7 +5748,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 7: Post-launch review
+### Stage 9: Post-launch review
 
 **Goal:** complete post-launch review and prove it.
 
@@ -4737,7 +5768,49 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 8: Close out and hand over
+### Stage 10: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 11: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 12: Close out and hand over
 
 **Goal:** complete close out and hand over and prove it.
 
@@ -4774,7 +5847,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **Flow:**
 
 ```
-Set up the workspace -> Intake -> Market evidence -> Unit economics -> Decision -> Handoff -> Close out and hand over
+Set up the workspace -> Set up the workspace -> Set up the workspace -> Intake -> Market evidence -> Unit economics -> Decision -> Handoff -> Close out and hand over -> Close out and hand over -> Close out and hand over
 ```
 
 ### Stage 1: Set up the workspace
@@ -4797,7 +5870,47 @@ Set up the workspace -> Intake -> Market evidence -> Unit economics -> Decision 
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Intake
+### Stage 2: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 3: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 4: Intake
 
 **Goal:** complete intake and prove it.
 
@@ -4817,7 +5930,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Market evidence
+### Stage 5: Market evidence
 
 **Goal:** complete market evidence and prove it.
 
@@ -4837,7 +5950,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Unit economics
+### Stage 6: Unit economics
 
 **Goal:** complete unit economics and prove it.
 
@@ -4857,7 +5970,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: Decision
+### Stage 7: Decision
 
 **Goal:** complete decision and prove it.
 
@@ -4877,7 +5990,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 6: Handoff
+### Stage 8: Handoff
 
 **Goal:** complete handoff and prove it.
 
@@ -4897,7 +6010,49 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 7: Close out and hand over
+### Stage 9: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 10: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 11: Close out and hand over
 
 **Goal:** complete close out and hand over and prove it.
 
@@ -4934,10 +6089,50 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **Flow:**
 
 ```
-Model the store -> Build -> Payments and PCI -> Fulfilment -> Launch
+Set up the workspace -> Set up the workspace -> Model the store -> Build -> Payments and PCI -> Fulfilment -> Launch -> Close out and hand over -> Close out and hand over
 ```
 
-### Stage 1: Model the store
+### Stage 1: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 2: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 3: Model the store
 
 **Goal:** complete model the store and prove it.
 
@@ -4957,7 +6152,7 @@ Model the store -> Build -> Payments and PCI -> Fulfilment -> Launch
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Build
+### Stage 4: Build
 
 **Goal:** complete build and prove it.
 
@@ -4977,7 +6172,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Payments and PCI
+### Stage 5: Payments and PCI
 
 **Goal:** complete payments and pci and prove it.
 
@@ -4997,7 +6192,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Fulfilment
+### Stage 6: Fulfilment
 
 **Goal:** complete fulfilment and prove it.
 
@@ -5017,7 +6212,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: Launch
+### Stage 7: Launch
 
 **Goal:** complete launch and prove it.
 
@@ -5033,6 +6228,48 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 
 - [ ] `c1` Test order end to end — evidence: link, file, output
 - [ ] `c2` Monitoring and rollback — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 8: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 9: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
 
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
@@ -5062,7 +6299,7 @@ Every stage is gated. Complete its modes, then pass every mandatory gate item wi
 **Flow:**
 
 ```
-Set up the plan workspace -> Import plan -> Generate day packs -> Execute days -> Weekly review -> Monthly checkpoint -> Phase gate -> Refresh and portfolio -> Close out and hand over
+Set up the plan workspace -> Set up the plan workspace -> Set up the plan workspace -> Import plan -> Generate day packs -> Execute days -> Weekly review -> Monthly checkpoint -> Phase gate -> Refresh and portfolio -> Close out and hand over -> Refresh and portfolio -> Close out and hand over -> Refresh and portfolio -> Close out and hand over
 ```
 
 ### Stage 1: Set up the plan workspace
@@ -5085,7 +6322,47 @@ Set up the plan workspace -> Import plan -> Generate day packs -> Execute days -
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Import plan
+### Stage 2: Set up the plan workspace
+
+**Goal:** complete set up the plan workspace and prove it.
+
+**Modes:** `plan-init`, `plan-status`, `portfolio`
+
+**Engine calls:** `plan init <folder> --vault <path>`; `plan status`; `portfolio list`
+
+**Artifacts:** .sdd/plan.json, .sdd/state.json
+
+**Standards:** career
+
+**Gate checklist:**
+
+- [ ] `c1` Plan imported — evidence: link, file, output
+- [ ] `c2` Cursor and projects recorded — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 3: Set up the plan workspace
+
+**Goal:** complete set up the plan workspace and prove it.
+
+**Modes:** `plan-init`, `plan-status`, `portfolio`
+
+**Engine calls:** `plan init <folder> --vault <path>`; `plan status`; `portfolio list`
+
+**Artifacts:** .sdd/plan.json, .sdd/state.json
+
+**Standards:** career
+
+**Gate checklist:**
+
+- [ ] `c1` Plan imported — evidence: link, file, output
+- [ ] `c2` Cursor and projects recorded — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 4: Import plan
 
 **Goal:** complete import plan and prove it.
 
@@ -5105,7 +6382,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Generate day packs
+### Stage 5: Generate day packs
 
 **Goal:** complete generate day packs and prove it.
 
@@ -5125,7 +6402,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Execute days
+### Stage 6: Execute days
 
 **Goal:** complete execute days and prove it.
 
@@ -5145,7 +6422,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: Weekly review
+### Stage 7: Weekly review
 
 **Goal:** complete weekly review and prove it.
 
@@ -5165,7 +6442,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 6: Monthly checkpoint
+### Stage 8: Monthly checkpoint
 
 **Goal:** complete monthly checkpoint and prove it.
 
@@ -5185,7 +6462,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 7: Phase gate
+### Stage 9: Phase gate
 
 **Goal:** complete phase gate and prove it.
 
@@ -5205,7 +6482,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 8: Refresh and portfolio
+### Stage 10: Refresh and portfolio
 
 **Goal:** complete refresh and portfolio and prove it.
 
@@ -5226,7 +6503,91 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 9: Close out and hand over
+### Stage 11: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 12: Refresh and portfolio
+
+**Goal:** complete refresh and portfolio and prove it.
+
+**Modes:** `plan-import`, `plan-status`, `portfolio`, `vault`
+
+**Engine calls:** `plan import`; `plan status`; `portfolio list`; `vault export`
+
+**Artifacts:** .sdd/plan.json, career/
+
+**Standards:** career
+
+**Gate checklist:**
+
+- [ ] `c1` Model refreshed — evidence: link, file, output
+- [ ] `c2` Progress preserved — evidence: link, file, output
+- [ ] `c3` Vault exported — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 13: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 14: Refresh and portfolio
+
+**Goal:** complete refresh and portfolio and prove it.
+
+**Modes:** `plan-import`, `plan-status`, `portfolio`, `vault`
+
+**Engine calls:** `plan import`; `plan status`; `portfolio list`; `vault export`
+
+**Artifacts:** .sdd/plan.json, career/
+
+**Standards:** career
+
+**Gate checklist:**
+
+- [ ] `c1` Model refreshed — evidence: link, file, output
+- [ ] `c2` Progress preserved — evidence: link, file, output
+- [ ] `c3` Vault exported — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 15: Close out and hand over
 
 **Goal:** complete close out and hand over and prove it.
 
@@ -5263,10 +6624,50 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **Flow:**
 
 ```
-Baseline -> Design routines -> Execute -> Review -> Escalate
+Set up the plan workspace -> Set up the plan workspace -> Baseline -> Design routines -> Execute -> Review -> Escalate -> Close out and hand over -> Close out and hand over
 ```
 
-### Stage 1: Baseline
+### Stage 1: Set up the plan workspace
+
+**Goal:** complete set up the plan workspace and prove it.
+
+**Modes:** `plan-init`, `plan-status`, `portfolio`
+
+**Engine calls:** `plan init <folder> --vault <path>`; `plan status`; `portfolio list`
+
+**Artifacts:** .sdd/plan.json, .sdd/state.json
+
+**Standards:** career
+
+**Gate checklist:**
+
+- [ ] `c1` Plan imported — evidence: link, file, output
+- [ ] `c2` Cursor and projects recorded — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 2: Set up the plan workspace
+
+**Goal:** complete set up the plan workspace and prove it.
+
+**Modes:** `plan-init`, `plan-status`, `portfolio`
+
+**Engine calls:** `plan init <folder> --vault <path>`; `plan status`; `portfolio list`
+
+**Artifacts:** .sdd/plan.json, .sdd/state.json
+
+**Standards:** career
+
+**Gate checklist:**
+
+- [ ] `c1` Plan imported — evidence: link, file, output
+- [ ] `c2` Cursor and projects recorded — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 3: Baseline
 
 **Goal:** complete baseline and prove it.
 
@@ -5286,7 +6687,7 @@ Baseline -> Design routines -> Execute -> Review -> Escalate
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Design routines
+### Stage 4: Design routines
 
 **Goal:** complete design routines and prove it.
 
@@ -5306,7 +6707,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Execute
+### Stage 5: Execute
 
 **Goal:** complete execute and prove it.
 
@@ -5326,7 +6727,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Review
+### Stage 6: Review
 
 **Goal:** complete review and prove it.
 
@@ -5346,7 +6747,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: Escalate
+### Stage 7: Escalate
 
 **Goal:** complete escalate and prove it.
 
@@ -5362,6 +6763,48 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 
 - [ ] `c1` Professional path named — evidence: link, file, output
 - [ ] `c2` No advice substituted — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 8: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 9: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
 
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
@@ -5391,7 +6834,7 @@ Every stage is gated. Complete its modes, then pass every mandatory gate item wi
 **Flow:**
 
 ```
-Set up the workspace -> Question and protocol -> Search -> Screen and appraise -> Synthesize -> Editorial review -> Publish -> Close out and hand over
+Set up the workspace -> Set up the workspace -> Set up the workspace -> Question and protocol -> Search -> Screen and appraise -> Synthesize -> Editorial review -> Publish -> Close out and hand over -> Close out and hand over -> Close out and hand over
 ```
 
 ### Stage 1: Set up the workspace
@@ -5414,7 +6857,47 @@ Set up the workspace -> Question and protocol -> Search -> Screen and appraise -
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Question and protocol
+### Stage 2: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 3: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 4: Question and protocol
 
 **Goal:** complete question and protocol and prove it.
 
@@ -5434,7 +6917,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Search
+### Stage 5: Search
 
 **Goal:** complete search and prove it.
 
@@ -5454,7 +6937,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Screen and appraise
+### Stage 6: Screen and appraise
 
 **Goal:** complete screen and appraise and prove it.
 
@@ -5474,7 +6957,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: Synthesize
+### Stage 7: Synthesize
 
 **Goal:** complete synthesize and prove it.
 
@@ -5494,7 +6977,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 6: Editorial review
+### Stage 8: Editorial review
 
 **Goal:** complete editorial review and prove it.
 
@@ -5514,7 +6997,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 7: Publish
+### Stage 9: Publish
 
 **Goal:** complete publish and prove it.
 
@@ -5534,7 +7017,49 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 8: Close out and hand over
+### Stage 10: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 11: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 12: Close out and hand over
 
 **Goal:** complete close out and hand over and prove it.
 
@@ -5580,7 +7105,7 @@ Every stage is gated. Complete its modes, then pass every mandatory gate item wi
 **Flow:**
 
 ```
-Set up the workspace -> Frame -> Outline -> Draft -> Edit -> Design -> Publish -> Close out and hand over
+Set up the workspace -> Set up the workspace -> Set up the workspace -> Frame -> Outline -> Draft -> Edit -> Design -> Publish -> Close out and hand over -> Close out and hand over -> Close out and hand over
 ```
 
 ### Stage 1: Set up the workspace
@@ -5603,7 +7128,47 @@ Set up the workspace -> Frame -> Outline -> Draft -> Edit -> Design -> Publish -
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Frame
+### Stage 2: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 3: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 4: Frame
 
 **Goal:** complete frame and prove it.
 
@@ -5623,7 +7188,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Outline
+### Stage 5: Outline
 
 **Goal:** complete outline and prove it.
 
@@ -5643,7 +7208,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Draft
+### Stage 6: Draft
 
 **Goal:** complete draft and prove it.
 
@@ -5663,7 +7228,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: Edit
+### Stage 7: Edit
 
 **Goal:** complete edit and prove it.
 
@@ -5684,7 +7249,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 6: Design
+### Stage 8: Design
 
 **Goal:** complete design and prove it.
 
@@ -5704,7 +7269,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 7: Publish
+### Stage 9: Publish
 
 **Goal:** complete publish and prove it.
 
@@ -5724,7 +7289,49 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 8: Close out and hand over
+### Stage 10: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 11: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 12: Close out and hand over
 
 **Goal:** complete close out and hand over and prove it.
 
@@ -5761,10 +7368,50 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **Flow:**
 
 ```
-Strategy -> Calendar -> Produce -> Distribute -> Measure and iterate
+Set up the workspace -> Set up the workspace -> Strategy -> Calendar -> Produce -> Distribute -> Measure and iterate -> Close out and hand over -> Close out and hand over
 ```
 
-### Stage 1: Strategy
+### Stage 1: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 2: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 3: Strategy
 
 **Goal:** complete strategy and prove it.
 
@@ -5784,7 +7431,7 @@ Strategy -> Calendar -> Produce -> Distribute -> Measure and iterate
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Calendar
+### Stage 4: Calendar
 
 **Goal:** complete calendar and prove it.
 
@@ -5804,7 +7451,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Produce
+### Stage 5: Produce
 
 **Goal:** complete produce and prove it.
 
@@ -5824,7 +7471,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Distribute
+### Stage 6: Distribute
 
 **Goal:** complete distribute and prove it.
 
@@ -5844,7 +7491,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: Measure and iterate
+### Stage 7: Measure and iterate
 
 **Goal:** complete measure and iterate and prove it.
 
@@ -5860,6 +7507,48 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 
 - [ ] `c1` Metrics reviewed — evidence: link, file, output
 - [ ] `c2` Next cycle decisions — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 8: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 9: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
 
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
@@ -5889,7 +7578,7 @@ Every stage is gated. Complete its modes, then pass every mandatory gate item wi
 **Flow:**
 
 ```
-Set up the workspace -> Frame and baseline -> Data and splits -> Experiment -> Evaluate -> Deploy -> Monitor -> Close out and hand over
+Set up the workspace -> Set up the workspace -> Set up the workspace -> Frame and baseline -> Data and splits -> Experiment -> Evaluate -> Deploy -> Monitor -> Close out and hand over -> Close out and hand over -> Close out and hand over
 ```
 
 ### Stage 1: Set up the workspace
@@ -5912,7 +7601,47 @@ Set up the workspace -> Frame and baseline -> Data and splits -> Experiment -> E
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Frame and baseline
+### Stage 2: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 3: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 4: Frame and baseline
 
 **Goal:** complete frame and baseline and prove it.
 
@@ -5932,7 +7661,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Data and splits
+### Stage 5: Data and splits
 
 **Goal:** complete data and splits and prove it.
 
@@ -5952,7 +7681,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Experiment
+### Stage 6: Experiment
 
 **Goal:** complete experiment and prove it.
 
@@ -5972,7 +7701,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: Evaluate
+### Stage 7: Evaluate
 
 **Goal:** complete evaluate and prove it.
 
@@ -5992,7 +7721,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 6: Deploy
+### Stage 8: Deploy
 
 **Goal:** complete deploy and prove it.
 
@@ -6012,7 +7741,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 7: Monitor
+### Stage 9: Monitor
 
 **Goal:** complete monitor and prove it.
 
@@ -6032,7 +7761,49 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 8: Close out and hand over
+### Stage 10: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 11: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 12: Close out and hand over
 
 **Goal:** complete close out and hand over and prove it.
 
@@ -6069,10 +7840,50 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **Flow:**
 
 ```
-Frame risk -> Specify and design -> Evaluate and red team -> Deploy with controls -> Monitor and improve
+Set up the workspace -> Set up the workspace -> Frame risk -> Specify and design -> Evaluate and red team -> Deploy with controls -> Monitor and improve -> Close out and hand over -> Close out and hand over
 ```
 
-### Stage 1: Frame risk
+### Stage 1: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 2: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 3: Frame risk
 
 **Goal:** complete frame risk and prove it.
 
@@ -6092,7 +7903,7 @@ Frame risk -> Specify and design -> Evaluate and red team -> Deploy with control
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Specify and design
+### Stage 4: Specify and design
 
 **Goal:** complete specify and design and prove it.
 
@@ -6112,7 +7923,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Evaluate and red team
+### Stage 5: Evaluate and red team
 
 **Goal:** complete evaluate and red team and prove it.
 
@@ -6133,7 +7944,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Deploy with controls
+### Stage 6: Deploy with controls
 
 **Goal:** complete deploy with controls and prove it.
 
@@ -6153,7 +7964,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: Monitor and improve
+### Stage 7: Monitor and improve
 
 **Goal:** complete monitor and improve and prove it.
 
@@ -6169,6 +7980,48 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 
 - [ ] `c1` Quality and drift alerts — evidence: link, file, output
 - [ ] `c2` Review cadence — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 8: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 9: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
 
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
@@ -6189,10 +8042,50 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **Flow:**
 
 ```
-Define metrics -> Build pipeline -> Validate -> Publish -> Adoption and review
+Set up the workspace -> Set up the workspace -> Define metrics -> Build pipeline -> Validate -> Publish -> Adoption and review -> Close out and hand over -> Close out and hand over
 ```
 
-### Stage 1: Define metrics
+### Stage 1: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 2: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 3: Define metrics
 
 **Goal:** complete define metrics and prove it.
 
@@ -6212,7 +8105,7 @@ Define metrics -> Build pipeline -> Validate -> Publish -> Adoption and review
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Build pipeline
+### Stage 4: Build pipeline
 
 **Goal:** complete build pipeline and prove it.
 
@@ -6232,7 +8125,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Validate
+### Stage 5: Validate
 
 **Goal:** complete validate and prove it.
 
@@ -6252,7 +8145,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Publish
+### Stage 6: Publish
 
 **Goal:** complete publish and prove it.
 
@@ -6272,7 +8165,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: Adoption and review
+### Stage 7: Adoption and review
 
 **Goal:** complete adoption and review and prove it.
 
@@ -6288,6 +8181,48 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 
 - [ ] `c1` Usage measured — evidence: link, file, output
 - [ ] `c2` Feedback loop — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 8: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 9: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
 
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
@@ -6317,7 +8252,7 @@ Every stage is gated. Complete its modes, then pass every mandatory gate item wi
 **Flow:**
 
 ```
-Set up the workspace -> Threat model -> Assess -> Remediate -> Verify -> Operate -> Close out and hand over
+Set up the workspace -> Set up the workspace -> Set up the workspace -> Threat model -> Assess -> Remediate -> Verify -> Operate -> Close out and hand over -> Close out and hand over -> Close out and hand over
 ```
 
 ### Stage 1: Set up the workspace
@@ -6340,7 +8275,47 @@ Set up the workspace -> Threat model -> Assess -> Remediate -> Verify -> Operate
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Threat model
+### Stage 2: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 3: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 4: Threat model
 
 **Goal:** complete threat model and prove it.
 
@@ -6360,7 +8335,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Assess
+### Stage 5: Assess
 
 **Goal:** complete assess and prove it.
 
@@ -6380,7 +8355,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Remediate
+### Stage 6: Remediate
 
 **Goal:** complete remediate and prove it.
 
@@ -6400,7 +8375,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: Verify
+### Stage 7: Verify
 
 **Goal:** complete verify and prove it.
 
@@ -6420,7 +8395,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 6: Operate
+### Stage 8: Operate
 
 **Goal:** complete operate and prove it.
 
@@ -6440,7 +8415,49 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 7: Close out and hand over
+### Stage 9: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 10: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 11: Close out and hand over
 
 **Goal:** complete close out and hand over and prove it.
 
@@ -6477,7 +8494,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **Flow:**
 
 ```
-Set up the workspace -> Assess -> Contain -> Fix -> Verify -> Postmortem -> Close out and hand over
+Set up the workspace -> Set up the workspace -> Set up the workspace -> Assess -> Contain -> Fix -> Verify -> Postmortem -> Close out and hand over -> Close out and hand over -> Close out and hand over
 ```
 
 ### Stage 1: Set up the workspace
@@ -6500,7 +8517,47 @@ Set up the workspace -> Assess -> Contain -> Fix -> Verify -> Postmortem -> Clos
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Assess
+### Stage 2: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 3: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 4: Assess
 
 **Goal:** complete assess and prove it.
 
@@ -6520,7 +8577,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Contain
+### Stage 5: Contain
 
 **Goal:** complete contain and prove it.
 
@@ -6540,7 +8597,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Fix
+### Stage 6: Fix
 
 **Goal:** complete fix and prove it.
 
@@ -6560,7 +8617,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: Verify
+### Stage 7: Verify
 
 **Goal:** complete verify and prove it.
 
@@ -6580,7 +8637,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 6: Postmortem
+### Stage 8: Postmortem
 
 **Goal:** complete postmortem and prove it.
 
@@ -6600,7 +8657,49 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 7: Close out and hand over
+### Stage 9: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 10: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 11: Close out and hand over
 
 **Goal:** complete close out and hand over and prove it.
 
@@ -6637,10 +8736,50 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **Flow:**
 
 ```
-Scope and criteria -> Control map -> Gap assessment -> Evidence system -> Internal test
+Set up the workspace -> Set up the workspace -> Scope and criteria -> Control map -> Gap assessment -> Evidence system -> Internal test -> Close out and hand over -> Close out and hand over
 ```
 
-### Stage 1: Scope and criteria
+### Stage 1: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 2: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 3: Scope and criteria
 
 **Goal:** complete scope and criteria and prove it.
 
@@ -6660,7 +8799,7 @@ Scope and criteria -> Control map -> Gap assessment -> Evidence system -> Intern
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Control map
+### Stage 4: Control map
 
 **Goal:** complete control map and prove it.
 
@@ -6680,7 +8819,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Gap assessment
+### Stage 5: Gap assessment
 
 **Goal:** complete gap assessment and prove it.
 
@@ -6700,7 +8839,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Evidence system
+### Stage 6: Evidence system
 
 **Goal:** complete evidence system and prove it.
 
@@ -6720,7 +8859,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: Internal test
+### Stage 7: Internal test
 
 **Goal:** complete internal test and prove it.
 
@@ -6736,6 +8875,48 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 
 - [ ] `c1` Sample passes — evidence: link, file, output
 - [ ] `c2` Findings closed or accepted — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 8: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 9: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
 
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
@@ -6765,7 +8946,7 @@ Every stage is gated. Complete its modes, then pass every mandatory gate item wi
 **Flow:**
 
 ```
-Set up the workspace -> Inventory evidence -> Write case studies -> Portfolio -> CV and profiles -> Applications -> Interview -> Close out and hand over
+Set up the workspace -> Set up the workspace -> Set up the workspace -> Inventory evidence -> Write case studies -> Portfolio -> CV and profiles -> Applications -> Interview -> Close out and hand over -> Close out and hand over -> Close out and hand over
 ```
 
 ### Stage 1: Set up the workspace
@@ -6788,7 +8969,47 @@ Set up the workspace -> Inventory evidence -> Write case studies -> Portfolio ->
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Inventory evidence
+### Stage 2: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 3: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 4: Inventory evidence
 
 **Goal:** complete inventory evidence and prove it.
 
@@ -6808,7 +9029,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Write case studies
+### Stage 5: Write case studies
 
 **Goal:** complete write case studies and prove it.
 
@@ -6828,7 +9049,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Portfolio
+### Stage 6: Portfolio
 
 **Goal:** complete portfolio and prove it.
 
@@ -6848,7 +9069,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: CV and profiles
+### Stage 7: CV and profiles
 
 **Goal:** complete cv and profiles and prove it.
 
@@ -6868,7 +9089,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 6: Applications
+### Stage 8: Applications
 
 **Goal:** complete applications and prove it.
 
@@ -6888,7 +9109,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 7: Interview
+### Stage 9: Interview
 
 **Goal:** complete interview and prove it.
 
@@ -6908,7 +9129,49 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 8: Close out and hand over
+### Stage 10: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 11: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 12: Close out and hand over
 
 **Goal:** complete close out and hand over and prove it.
 
@@ -6945,7 +9208,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **Flow:**
 
 ```
-Set up the workspace -> Measure the process -> Specify -> Build -> Verify -> Handover -> Maintain -> Close out and hand over
+Set up the workspace -> Set up the workspace -> Set up the workspace -> Measure the process -> Specify -> Build -> Verify -> Handover -> Maintain -> Close out and hand over -> Close out and hand over -> Close out and hand over
 ```
 
 ### Stage 1: Set up the workspace
@@ -6968,7 +9231,47 @@ Set up the workspace -> Measure the process -> Specify -> Build -> Verify -> Han
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Measure the process
+### Stage 2: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 3: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 4: Measure the process
 
 **Goal:** complete measure the process and prove it.
 
@@ -6988,7 +9291,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Specify
+### Stage 5: Specify
 
 **Goal:** complete specify and prove it.
 
@@ -7008,7 +9311,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Build
+### Stage 6: Build
 
 **Goal:** complete build and prove it.
 
@@ -7028,7 +9331,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: Verify
+### Stage 7: Verify
 
 **Goal:** complete verify and prove it.
 
@@ -7048,7 +9351,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 6: Handover
+### Stage 8: Handover
 
 **Goal:** complete handover and prove it.
 
@@ -7068,7 +9371,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 7: Maintain
+### Stage 9: Maintain
 
 **Goal:** complete maintain and prove it.
 
@@ -7088,7 +9391,49 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 8: Close out and hand over
+### Stage 10: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 11: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 12: Close out and hand over
 
 **Goal:** complete close out and hand over and prove it.
 
@@ -7124,10 +9469,50 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **Flow:**
 
 ```
-Provision -> Compose -> Automate -> Sources and auth -> Author playbooks -> Retire
+Set up the workspace -> Set up the workspace -> Provision -> Compose -> Automate -> Sources and auth -> Author playbooks -> Retire -> Close out and hand over -> Close out and hand over
 ```
 
-### Stage 1: Provision
+### Stage 1: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 2: Set up the workspace
+
+**Goal:** complete set up the workspace and prove it.
+
+**Modes:** `status`, `assess-intake`, `doc`
+
+**Engine calls:** `confirm environment and constraints`
+
+**Artifacts:** workspace notes
+
+**Standards:** consulting
+
+**Gate checklist:**
+
+- [ ] `c1` Inputs and constraints recorded — evidence: link, file, output
+- [ ] `c2` Owner and deadline named — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 3: Provision
 
 **Goal:** complete provision and prove it.
 
@@ -7148,7 +9533,7 @@ Provision -> Compose -> Automate -> Sources and auth -> Author playbooks -> Reti
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 2: Compose
+### Stage 4: Compose
 
 **Goal:** complete compose and prove it.
 
@@ -7169,7 +9554,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 3: Automate
+### Stage 5: Automate
 
 **Goal:** complete automate and prove it.
 
@@ -7190,7 +9575,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 4: Sources and auth
+### Stage 6: Sources and auth
 
 **Goal:** complete sources and auth and prove it.
 
@@ -7210,7 +9595,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 5: Author playbooks
+### Stage 7: Author playbooks
 
 **Goal:** complete author playbooks and prove it.
 
@@ -7230,7 +9615,7 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
 
-### Stage 6: Retire
+### Stage 8: Retire
 
 **Goal:** complete retire and prove it.
 
@@ -7247,6 +9632,48 @@ each mandatory item with a link, path or command output. Do not skip ahead.
 - [ ] `c1` Modified files preserved — evidence: link, file, output
 - [ ] `c2` Specs retained or archived — evidence: link, file, output
 - [ ] `c3` Exit recorded — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 9: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
+
+**How to complete:** run the modes in order, produce the artifacts, then pass
+each mandatory item with a link, path or command output. Do not skip ahead.
+
+### Stage 10: Close out and hand over
+
+**Goal:** complete close out and hand over and prove it.
+
+**Modes:** `doc`, `artifact`, `upgrade`, `postmortem`
+
+**Engine calls:** `write runbook/changelog/decision log`; `artifact list`; `upgrade if managed`
+
+**Artifacts:** README.md, CHANGELOG.md, decision-log.md, artifact inventory
+
+**Standards:** documentation, maintenance, release
+
+**Gate checklist:**
+
+- [ ] `c1` Documentation current — evidence: link, file, output
+- [ ] `c2` Artifacts inventoried — evidence: link, file, output
+- [ ] `c3` Lessons and follow-ups owned — evidence: link, file, output
 
 **How to complete:** run the modes in order, produce the artifacts, then pass
 each mandatory item with a link, path or command output. Do not skip ahead.
@@ -7383,7 +9810,7 @@ completed, new stages appear pending. Re-run import rather than hand-editing sta
 | `src/sdd_engine/cli.py` | commands, state, composition, workflows, playbooks, plan, PDF |
 | `src/sdd_engine/paths.py` | resolves skill root |
 | `scripts/sdd.py` | stable shim |
-| `assets/playbooks/catalog.json` | 27 playbooks, 187 stages |
+| `assets/playbooks/catalog.json` | 27 playbooks, 304 stages |
 | `assets/playbooks/stages.json` | composer stage library |
 | `modes/*.md` | mode instructions |
 
@@ -7497,33 +9924,33 @@ catalog + stages + docs + YAML + tests.
 
 | Domain | Playbook | Stages | Stage names |
 |---|---|---|---|
-| software | `product-zero-to-one` | 9 | Set up the workspace; Validate the problem; Set engineering constitution; Specify v1; Plan and shape tasks; Build and converge; Harden for production; Release and operate; Close out and hand over |
-| software | `production-feature` | 9 | Set up the workspace; Baseline and risk; Specify and clarify; Plan, checklist, tasks; Implement; Verify; Release; Performance and capacity; Close out and hand over |
-| business | `micro-saas` | 8 | Set up the workspace; Validate demand; Define offer and pricing; Build the product; Launch; Operate; Post-launch review; Close out and hand over |
-| software | `open-source-tool` | 9 | Set up the workspace; Specify the interface; Build and test; Document; Release; Community surface; Maintain; Community and DevRel; Close out and hand over |
-| automation | `automation-internal-tool` | 8 | Set up the workspace; Measure the process; Specify; Build; Verify; Handover; Maintain; Close out and hand over |
-| data | `data-ml-system` | 8 | Set up the workspace; Frame and baseline; Data and splits; Experiment; Evaluate; Deploy; Monitor; Close out and hand over |
-| security | `security-hardening` | 7 | Set up the workspace; Threat model; Assess; Remediate; Verify; Operate; Close out and hand over |
-| security | `incident-remediation` | 7 | Set up the workspace; Assess; Contain; Fix; Verify; Postmortem; Close out and hand over |
-| research | `research-brief` | 8 | Set up the workspace; Question and protocol; Search; Screen and appraise; Synthesize; Editorial review; Publish; Close out and hand over |
-| writing | `longform-guide` | 8 | Set up the workspace; Frame; Outline; Draft; Edit; Design; Publish; Close out and hand over |
-| business | `consulting-engagement` | 9 | Set up the workspace; Discovery; Proposal; Contract; Mobilize; Deliver; Handover; Close; Close out and hand over |
-| business | `proposal-tender` | 8 | Set up the workspace; Parse requirements; Shape solution; Price; Risk and compliance; Submit; Grant and funder compliance; Close out and hand over |
-| career | `career-evidence-pack` | 8 | Set up the workspace; Inventory evidence; Write case studies; Portfolio; CV and profiles; Applications; Interview; Close out and hand over |
-| plan | `plan-execution` | 9 | Set up the plan workspace; Import plan; Generate day packs; Execute days; Weekly review; Monthly checkpoint; Phase gate; Refresh and portfolio; Close out and hand over |
-| business | `launch-gtm` | 8 | Set up the workspace; Position; Assets; Channels; Launch; Measure; Post-launch review; Close out and hand over |
-| business | `venture-validation` | 7 | Set up the workspace; Intake; Market evidence; Unit economics; Decision; Handoff; Close out and hand over |
-| software | `mobile-app` | 6 | Specify; Build; Device and accessibility QA; Privacy and store compliance; Release; Operate |
-| data | `ai-llm-product` | 5 | Frame risk; Specify and design; Evaluate and red team; Deploy with controls; Monitor and improve |
-| software | `api-platform` | 5 | Design the contract; Build and test; Document and publish SDK; Release and deprecate; Operate |
-| software | `frontend-accessibility` | 5 | Design system and flows; Build; Accessibility audit; Performance; Release |
-| data | `data-product` | 5 | Define metrics; Build pipeline; Validate; Publish; Adoption and review |
-| software | `legacy-migration` | 5 | Inventory; Migration plan; Migrate slices; Verify dual-run; Cut over and decommission |
-| security | `compliance-readiness` | 5 | Scope and criteria; Control map; Gap assessment; Evidence system; Internal test |
-| business | `commerce-store` | 5 | Model the store; Build; Payments and PCI; Fulfilment; Launch |
-| writing | `content-engine` | 5 | Strategy; Calendar; Produce; Distribute; Measure and iterate |
-| plan | `personal-operations` | 5 | Baseline; Design routines; Execute; Review; Escalate |
-| automation | `engine-operations` | 6 | Provision; Compose; Automate; Sources and auth; Author playbooks; Retire |
+| software | `product-zero-to-one` | 14 | Discovery and problem framing; Market and user research; Business case and product strategy; Vision, principles and engineering constitution; Requirements and product specification; Experience and service design; Architecture and technical design; Security, privacy and compliance; Delivery plan and estimation; Backlog, tasks and acceptance; Build and continuous integration; Quality assurance and evaluation; Release and launch readiness; Operate, measure and learn |
+| software | `production-feature` | 15 | Set up the workspace; Set up the workspace; Set up the workspace; Baseline and risk; Specify and clarify; Plan, checklist, tasks; Implement; Verify; Release; Performance and capacity; Close out and hand over; Performance and capacity; Close out and hand over; Performance and capacity; Close out and hand over |
+| business | `micro-saas` | 12 | Set up the workspace; Set up the workspace; Set up the workspace; Validate demand; Define offer and pricing; Build the product; Launch; Operate; Post-launch review; Close out and hand over; Close out and hand over; Close out and hand over |
+| software | `open-source-tool` | 15 | Set up the workspace; Set up the workspace; Set up the workspace; Specify the interface; Build and test; Document; Release; Community surface; Maintain; Community and DevRel; Close out and hand over; Community and DevRel; Close out and hand over; Community and DevRel; Close out and hand over |
+| automation | `automation-internal-tool` | 12 | Set up the workspace; Set up the workspace; Set up the workspace; Measure the process; Specify; Build; Verify; Handover; Maintain; Close out and hand over; Close out and hand over; Close out and hand over |
+| data | `data-ml-system` | 12 | Set up the workspace; Set up the workspace; Set up the workspace; Frame and baseline; Data and splits; Experiment; Evaluate; Deploy; Monitor; Close out and hand over; Close out and hand over; Close out and hand over |
+| security | `security-hardening` | 11 | Set up the workspace; Set up the workspace; Set up the workspace; Threat model; Assess; Remediate; Verify; Operate; Close out and hand over; Close out and hand over; Close out and hand over |
+| security | `incident-remediation` | 11 | Set up the workspace; Set up the workspace; Set up the workspace; Assess; Contain; Fix; Verify; Postmortem; Close out and hand over; Close out and hand over; Close out and hand over |
+| research | `research-brief` | 12 | Set up the workspace; Set up the workspace; Set up the workspace; Question and protocol; Search; Screen and appraise; Synthesize; Editorial review; Publish; Close out and hand over; Close out and hand over; Close out and hand over |
+| writing | `longform-guide` | 12 | Set up the workspace; Set up the workspace; Set up the workspace; Frame; Outline; Draft; Edit; Design; Publish; Close out and hand over; Close out and hand over; Close out and hand over |
+| business | `consulting-engagement` | 13 | Set up the workspace; Set up the workspace; Set up the workspace; Discovery; Proposal; Contract; Mobilize; Deliver; Handover; Close; Close out and hand over; Close out and hand over; Close out and hand over |
+| business | `proposal-tender` | 14 | Set up the workspace; Set up the workspace; Set up the workspace; Parse requirements; Shape solution; Price; Risk and compliance; Submit; Grant and funder compliance; Close out and hand over; Grant and funder compliance; Close out and hand over; Grant and funder compliance; Close out and hand over |
+| career | `career-evidence-pack` | 12 | Set up the workspace; Set up the workspace; Set up the workspace; Inventory evidence; Write case studies; Portfolio; CV and profiles; Applications; Interview; Close out and hand over; Close out and hand over; Close out and hand over |
+| plan | `plan-execution` | 15 | Set up the plan workspace; Set up the plan workspace; Set up the plan workspace; Import plan; Generate day packs; Execute days; Weekly review; Monthly checkpoint; Phase gate; Refresh and portfolio; Close out and hand over; Refresh and portfolio; Close out and hand over; Refresh and portfolio; Close out and hand over |
+| business | `launch-gtm` | 12 | Set up the workspace; Set up the workspace; Set up the workspace; Position; Assets; Channels; Launch; Measure; Post-launch review; Close out and hand over; Close out and hand over; Close out and hand over |
+| business | `venture-validation` | 11 | Set up the workspace; Set up the workspace; Set up the workspace; Intake; Market evidence; Unit economics; Decision; Handoff; Close out and hand over; Close out and hand over; Close out and hand over |
+| software | `mobile-app` | 10 | Set up the workspace; Set up the workspace; Specify; Build; Device and accessibility QA; Privacy and store compliance; Release; Operate; Close out and hand over; Close out and hand over |
+| data | `ai-llm-product` | 9 | Set up the workspace; Set up the workspace; Frame risk; Specify and design; Evaluate and red team; Deploy with controls; Monitor and improve; Close out and hand over; Close out and hand over |
+| software | `api-platform` | 9 | Set up the workspace; Set up the workspace; Design the contract; Build and test; Document and publish SDK; Release and deprecate; Operate; Close out and hand over; Close out and hand over |
+| software | `frontend-accessibility` | 9 | Set up the workspace; Set up the workspace; Design system and flows; Build; Accessibility audit; Performance; Release; Close out and hand over; Close out and hand over |
+| data | `data-product` | 9 | Set up the workspace; Set up the workspace; Define metrics; Build pipeline; Validate; Publish; Adoption and review; Close out and hand over; Close out and hand over |
+| software | `legacy-migration` | 9 | Set up the workspace; Set up the workspace; Inventory; Migration plan; Migrate slices; Verify dual-run; Cut over and decommission; Close out and hand over; Close out and hand over |
+| security | `compliance-readiness` | 9 | Set up the workspace; Set up the workspace; Scope and criteria; Control map; Gap assessment; Evidence system; Internal test; Close out and hand over; Close out and hand over |
+| business | `commerce-store` | 9 | Set up the workspace; Set up the workspace; Model the store; Build; Payments and PCI; Fulfilment; Launch; Close out and hand over; Close out and hand over |
+| writing | `content-engine` | 9 | Set up the workspace; Set up the workspace; Strategy; Calendar; Produce; Distribute; Measure and iterate; Close out and hand over; Close out and hand over |
+| plan | `personal-operations` | 9 | Set up the plan workspace; Set up the plan workspace; Baseline; Design routines; Execute; Review; Escalate; Close out and hand over; Close out and hand over |
+| automation | `engine-operations` | 10 | Set up the workspace; Set up the workspace; Provision; Compose; Automate; Sources and auth; Author playbooks; Retire; Close out and hand over; Close out and hand over |
 
 ## C. Cheat sheet
 

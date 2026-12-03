@@ -15,6 +15,26 @@ steps:
     message: "Gate 1: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
     options: [approve, reject]
     on_reject: abort
+  - id: "setup"
+    command: "sdd.status"
+    input:
+      args: "complete stage Set up the workspace for Consulting Engagement"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "consulting_engagement_setup_verdict"
+    message: "Gate 2: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "setup"
+    command: "sdd.status"
+    input:
+      args: "complete stage Set up the workspace for Consulting Engagement"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "consulting_engagement_setup_verdict"
+    message: "Gate 3: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
+    options: [approve, reject]
+    on_reject: abort
   - id: "discovery"
     command: "sdd.assess-intake"
     input:
@@ -22,7 +42,7 @@ steps:
   - id: "gate-discovery"
     type: gate
     verdict_input: "consulting_engagement_discovery_verdict"
-    message: "Gate 2: Discovery. Evidence: Problem and success metric agreed; Decision-maker named"
+    message: "Gate 4: Discovery. Evidence: Problem and success metric agreed; Decision-maker named"
     options: [approve, reject]
     on_reject: abort
   - id: "proposal"
@@ -32,7 +52,7 @@ steps:
   - id: "gate-proposal"
     type: gate
     verdict_input: "consulting_engagement_proposal_verdict"
-    message: "Gate 3: Proposal. Evidence: Acceptance criteria per deliverable; Exclusions explicit"
+    message: "Gate 5: Proposal. Evidence: Acceptance criteria per deliverable; Exclusions explicit"
     options: [approve, reject]
     on_reject: abort
   - id: "contract"
@@ -42,7 +62,7 @@ steps:
   - id: "gate-contract"
     type: gate
     verdict_input: "consulting_engagement_contract_verdict"
-    message: "Gate 4: Contract. Evidence: Signed before work; Change and termination process"
+    message: "Gate 6: Contract. Evidence: Signed before work; Change and termination process"
     options: [approve, reject]
     on_reject: abort
   - id: "mobilize"
@@ -52,7 +72,7 @@ steps:
   - id: "gate-mobilize"
     type: gate
     verdict_input: "consulting_engagement_mobilize_verdict"
-    message: "Gate 5: Mobilize. Evidence: Roles and cadence agreed; Access and data rules"
+    message: "Gate 7: Mobilize. Evidence: Roles and cadence agreed; Access and data rules"
     options: [approve, reject]
     on_reject: abort
   - id: "deliver"
@@ -62,7 +82,7 @@ steps:
   - id: "gate-deliver"
     type: gate
     verdict_input: "consulting_engagement_deliver_verdict"
-    message: "Gate 6: Deliver. Evidence: Acceptance per deliverable; Risks current"
+    message: "Gate 8: Deliver. Evidence: Acceptance per deliverable; Risks current"
     options: [approve, reject]
     on_reject: abort
   - id: "handover"
@@ -72,7 +92,7 @@ steps:
   - id: "gate-handover"
     type: gate
     verdict_input: "consulting_engagement_handover_verdict"
-    message: "Gate 7: Handover. Evidence: Client can operate it; Open items owned"
+    message: "Gate 9: Handover. Evidence: Client can operate it; Open items owned"
     options: [approve, reject]
     on_reject: abort
   - id: "close"
@@ -82,7 +102,7 @@ steps:
   - id: "gate-close"
     type: gate
     verdict_input: "consulting_engagement_close_verdict"
-    message: "Gate 8: Close. Evidence: Final payment; Lessons recorded"
+    message: "Gate 10: Close. Evidence: Final payment; Lessons recorded"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -92,6 +112,26 @@ steps:
   - id: "gate-closeout"
     type: gate
     verdict_input: "consulting_engagement_closeout_verdict"
-    message: "Gate 9: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 11: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Consulting Engagement"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "consulting_engagement_closeout_verdict"
+    message: "Gate 12: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Consulting Engagement"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "consulting_engagement_closeout_verdict"
+    message: "Gate 13: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort

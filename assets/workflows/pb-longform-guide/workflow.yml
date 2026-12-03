@@ -15,6 +15,26 @@ steps:
     message: "Gate 1: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
     options: [approve, reject]
     on_reject: abort
+  - id: "setup"
+    command: "sdd.status"
+    input:
+      args: "complete stage Set up the workspace for Long-form Guide / Course"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "longform_guide_setup_verdict"
+    message: "Gate 2: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "setup"
+    command: "sdd.status"
+    input:
+      args: "complete stage Set up the workspace for Long-form Guide / Course"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "longform_guide_setup_verdict"
+    message: "Gate 3: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
+    options: [approve, reject]
+    on_reject: abort
   - id: "frame"
     command: "sdd.assess-define"
     input:
@@ -22,7 +42,7 @@ steps:
   - id: "gate-frame"
     type: gate
     verdict_input: "longform_guide_frame_verdict"
-    message: "Gate 2: Frame. Evidence: Outcome testable; Non-goals stated"
+    message: "Gate 4: Frame. Evidence: Outcome testable; Non-goals stated"
     options: [approve, reject]
     on_reject: abort
   - id: "outline"
@@ -32,7 +52,7 @@ steps:
   - id: "gate-outline"
     type: gate
     verdict_input: "longform_guide_outline_verdict"
-    message: "Gate 3: Outline. Evidence: One idea per section; Exercises mapped"
+    message: "Gate 5: Outline. Evidence: One idea per section; Exercises mapped"
     options: [approve, reject]
     on_reject: abort
   - id: "draft"
@@ -42,7 +62,7 @@ steps:
   - id: "gate-draft"
     type: gate
     verdict_input: "longform_guide_draft_verdict"
-    message: "Gate 4: Draft. Evidence: Every claim sourced or labelled; Examples run"
+    message: "Gate 6: Draft. Evidence: Every claim sourced or labelled; Examples run"
     options: [approve, reject]
     on_reject: abort
   - id: "edit"
@@ -52,7 +72,7 @@ steps:
   - id: "gate-edit"
     type: gate
     verdict_input: "longform_guide_edit_verdict"
-    message: "Gate 5: Edit. Evidence: Plain language pass; Two-source rule; Accessibility checked"
+    message: "Gate 7: Edit. Evidence: Plain language pass; Two-source rule; Accessibility checked"
     options: [approve, reject]
     on_reject: abort
   - id: "design"
@@ -62,7 +82,7 @@ steps:
   - id: "gate-design"
     type: gate
     verdict_input: "longform_guide_design_verdict"
-    message: "Gate 6: Design. Evidence: Renders correctly; Alt text present"
+    message: "Gate 8: Design. Evidence: Renders correctly; Alt text present"
     options: [approve, reject]
     on_reject: abort
   - id: "publish"
@@ -72,7 +92,7 @@ steps:
   - id: "gate-publish"
     type: gate
     verdict_input: "longform_guide_publish_verdict"
-    message: "Gate 7: Publish. Evidence: Version and changelog; Distribution links verified"
+    message: "Gate 9: Publish. Evidence: Version and changelog; Distribution links verified"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -82,6 +102,26 @@ steps:
   - id: "gate-closeout"
     type: gate
     verdict_input: "longform_guide_closeout_verdict"
-    message: "Gate 8: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 10: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Long-form Guide / Course"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "longform_guide_closeout_verdict"
+    message: "Gate 11: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Long-form Guide / Course"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "longform_guide_closeout_verdict"
+    message: "Gate 12: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort

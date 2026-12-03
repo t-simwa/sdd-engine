@@ -225,7 +225,7 @@ def concepts() -> str:
 | SDD | Spec-Driven Development: decide what and why before how. |
 | Mode | A focused operation such as `specify`, `gate` or `extension`. 62 exist. |
 | Playbook | An end-to-end, stage-gated workflow built from modes. 27 exist. |
-| Stage | One step in a playbook. 187 exist. |
+| Stage | One step in a playbook. 304 exist. |
 | Gate | A checkpoint that passes only with evidence. |
 | Evidence | A URL, path, screenshot, command output or attestation. |
 | Manifest | Describes a component (extension, preset, workflow, bundle, step, function). |
@@ -506,7 +506,7 @@ def playbooks_overview() -> str:
         """# 8. Playbooks overview
 
 A playbook is a start-to-finish workflow. Every stage ends with a gate; every gate needs evidence.
-27 playbooks cover 187 stages.
+27 playbooks cover 304 stages.
 
 ## 8.1 Shape
 
@@ -762,7 +762,7 @@ completed, new stages appear pending. Re-run import rather than hand-editing sta
 | `src/sdd_engine/cli.py` | commands, state, composition, workflows, playbooks, plan, PDF |
 | `src/sdd_engine/paths.py` | resolves skill root |
 | `scripts/sdd.py` | stable shim |
-| `assets/playbooks/catalog.json` | 27 playbooks, 187 stages |
+| `assets/playbooks/catalog.json` | 27 playbooks, 304 stages |
 | `assets/playbooks/stages.json` | composer stage library |
 | `modes/*.md` | mode instructions |
 

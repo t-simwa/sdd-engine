@@ -5,6 +5,26 @@ workflow:
   version: "2.0.0"
   description: "Replace a legacy system with controlled cutover and rollback."
 steps:
+  - id: "setup"
+    command: "sdd.init"
+    input:
+      args: "complete stage Set up the workspace for Legacy Migration"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "legacy_migration_setup_verdict"
+    message: "Gate 1: Set up the workspace. Evidence: Project initialized; Active feature recorded; Template stack resolves"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "setup"
+    command: "sdd.init"
+    input:
+      args: "complete stage Set up the workspace for Legacy Migration"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "legacy_migration_setup_verdict"
+    message: "Gate 2: Set up the workspace. Evidence: Project initialized; Active feature recorded; Template stack resolves"
+    options: [approve, reject]
+    on_reject: abort
   - id: "inventory"
     command: "sdd.analyze"
     input:
@@ -12,7 +32,7 @@ steps:
   - id: "gate-inventory"
     type: gate
     verdict_input: "legacy_migration_inventory_verdict"
-    message: "Gate 1: Inventory. Evidence: Consumers mapped; Unknowns owned"
+    message: "Gate 3: Inventory. Evidence: Consumers mapped; Unknowns owned"
     options: [approve, reject]
     on_reject: abort
   - id: "plan"
@@ -22,7 +42,7 @@ steps:
   - id: "gate-plan"
     type: gate
     verdict_input: "legacy_migration_plan_verdict"
-    message: "Gate 2: Migration plan. Evidence: Slice order; Rollback path; Success metrics"
+    message: "Gate 4: Migration plan. Evidence: Slice order; Rollback path; Success metrics"
     options: [approve, reject]
     on_reject: abort
   - id: "build"
@@ -32,7 +52,7 @@ steps:
   - id: "gate-build"
     type: gate
     verdict_input: "legacy_migration_build_verdict"
-    message: "Gate 3: Migrate slices. Evidence: Slice parity tests; No consumer breakage"
+    message: "Gate 5: Migrate slices. Evidence: Slice parity tests; No consumer breakage"
     options: [approve, reject]
     on_reject: abort
   - id: "dualmig"
@@ -42,7 +62,7 @@ steps:
   - id: "gate-dualmig"
     type: gate
     verdict_input: "legacy_migration_dualmig_verdict"
-    message: "Gate 4: Verify dual-run. Evidence: Reconciliation clean; Latency acceptable"
+    message: "Gate 6: Verify dual-run. Evidence: Reconciliation clean; Latency acceptable"
     options: [approve, reject]
     on_reject: abort
   - id: "cutover"
@@ -52,6 +72,26 @@ steps:
   - id: "gate-cutover"
     type: gate
     verdict_input: "legacy_migration_cutover_verdict"
-    message: "Gate 5: Cut over and decommission. Evidence: Cutover rehearsal; Decommission approved"
+    message: "Gate 7: Cut over and decommission. Evidence: Cutover rehearsal; Decommission approved"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Legacy Migration"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "legacy_migration_closeout_verdict"
+    message: "Gate 8: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Legacy Migration"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "legacy_migration_closeout_verdict"
+    message: "Gate 9: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort

@@ -69,33 +69,33 @@
 
 | Domain | Playbook | Stages | Stage names |
 |---|---|---|---|
-| software | `product-zero-to-one` | 9 | Set up the workspace; Validate the problem; Set engineering constitution; Specify v1; Plan and shape tasks; Build and converge; Harden for production; Release and operate; Close out and hand over |
-| software | `production-feature` | 9 | Set up the workspace; Baseline and risk; Specify and clarify; Plan, checklist, tasks; Implement; Verify; Release; Performance and capacity; Close out and hand over |
-| business | `micro-saas` | 8 | Set up the workspace; Validate demand; Define offer and pricing; Build the product; Launch; Operate; Post-launch review; Close out and hand over |
-| software | `open-source-tool` | 9 | Set up the workspace; Specify the interface; Build and test; Document; Release; Community surface; Maintain; Community and DevRel; Close out and hand over |
-| automation | `automation-internal-tool` | 8 | Set up the workspace; Measure the process; Specify; Build; Verify; Handover; Maintain; Close out and hand over |
-| data | `data-ml-system` | 8 | Set up the workspace; Frame and baseline; Data and splits; Experiment; Evaluate; Deploy; Monitor; Close out and hand over |
-| security | `security-hardening` | 7 | Set up the workspace; Threat model; Assess; Remediate; Verify; Operate; Close out and hand over |
-| security | `incident-remediation` | 7 | Set up the workspace; Assess; Contain; Fix; Verify; Postmortem; Close out and hand over |
-| research | `research-brief` | 8 | Set up the workspace; Question and protocol; Search; Screen and appraise; Synthesize; Editorial review; Publish; Close out and hand over |
-| writing | `longform-guide` | 8 | Set up the workspace; Frame; Outline; Draft; Edit; Design; Publish; Close out and hand over |
-| business | `consulting-engagement` | 9 | Set up the workspace; Discovery; Proposal; Contract; Mobilize; Deliver; Handover; Close; Close out and hand over |
-| business | `proposal-tender` | 8 | Set up the workspace; Parse requirements; Shape solution; Price; Risk and compliance; Submit; Grant and funder compliance; Close out and hand over |
-| career | `career-evidence-pack` | 8 | Set up the workspace; Inventory evidence; Write case studies; Portfolio; CV and profiles; Applications; Interview; Close out and hand over |
-| plan | `plan-execution` | 9 | Set up the plan workspace; Import plan; Generate day packs; Execute days; Weekly review; Monthly checkpoint; Phase gate; Refresh and portfolio; Close out and hand over |
-| business | `launch-gtm` | 8 | Set up the workspace; Position; Assets; Channels; Launch; Measure; Post-launch review; Close out and hand over |
-| business | `venture-validation` | 7 | Set up the workspace; Intake; Market evidence; Unit economics; Decision; Handoff; Close out and hand over |
-| software | `mobile-app` | 6 | Specify; Build; Device and accessibility QA; Privacy and store compliance; Release; Operate |
-| data | `ai-llm-product` | 5 | Frame risk; Specify and design; Evaluate and red team; Deploy with controls; Monitor and improve |
-| software | `api-platform` | 5 | Design the contract; Build and test; Document and publish SDK; Release and deprecate; Operate |
-| software | `frontend-accessibility` | 5 | Design system and flows; Build; Accessibility audit; Performance; Release |
-| data | `data-product` | 5 | Define metrics; Build pipeline; Validate; Publish; Adoption and review |
-| software | `legacy-migration` | 5 | Inventory; Migration plan; Migrate slices; Verify dual-run; Cut over and decommission |
-| security | `compliance-readiness` | 5 | Scope and criteria; Control map; Gap assessment; Evidence system; Internal test |
-| business | `commerce-store` | 5 | Model the store; Build; Payments and PCI; Fulfilment; Launch |
-| writing | `content-engine` | 5 | Strategy; Calendar; Produce; Distribute; Measure and iterate |
-| plan | `personal-operations` | 5 | Baseline; Design routines; Execute; Review; Escalate |
-| automation | `engine-operations` | 6 | Provision; Compose; Automate; Sources and auth; Author playbooks; Retire |
+| software | `product-zero-to-one` | 14 | Discovery and problem framing; Market and user research; Business case and product strategy; Vision, principles and engineering constitution; Requirements and product specification; Experience and service design; Architecture and technical design; Security, privacy and compliance; Delivery plan and estimation; Backlog, tasks and acceptance; Build and continuous integration; Quality assurance and evaluation; Release and launch readiness; Operate, measure and learn |
+| software | `production-feature` | 15 | Set up the workspace; Set up the workspace; Set up the workspace; Baseline and risk; Specify and clarify; Plan, checklist, tasks; Implement; Verify; Release; Performance and capacity; Close out and hand over; Performance and capacity; Close out and hand over; Performance and capacity; Close out and hand over |
+| business | `micro-saas` | 12 | Set up the workspace; Set up the workspace; Set up the workspace; Validate demand; Define offer and pricing; Build the product; Launch; Operate; Post-launch review; Close out and hand over; Close out and hand over; Close out and hand over |
+| software | `open-source-tool` | 15 | Set up the workspace; Set up the workspace; Set up the workspace; Specify the interface; Build and test; Document; Release; Community surface; Maintain; Community and DevRel; Close out and hand over; Community and DevRel; Close out and hand over; Community and DevRel; Close out and hand over |
+| automation | `automation-internal-tool` | 12 | Set up the workspace; Set up the workspace; Set up the workspace; Measure the process; Specify; Build; Verify; Handover; Maintain; Close out and hand over; Close out and hand over; Close out and hand over |
+| data | `data-ml-system` | 12 | Set up the workspace; Set up the workspace; Set up the workspace; Frame and baseline; Data and splits; Experiment; Evaluate; Deploy; Monitor; Close out and hand over; Close out and hand over; Close out and hand over |
+| security | `security-hardening` | 11 | Set up the workspace; Set up the workspace; Set up the workspace; Threat model; Assess; Remediate; Verify; Operate; Close out and hand over; Close out and hand over; Close out and hand over |
+| security | `incident-remediation` | 11 | Set up the workspace; Set up the workspace; Set up the workspace; Assess; Contain; Fix; Verify; Postmortem; Close out and hand over; Close out and hand over; Close out and hand over |
+| research | `research-brief` | 12 | Set up the workspace; Set up the workspace; Set up the workspace; Question and protocol; Search; Screen and appraise; Synthesize; Editorial review; Publish; Close out and hand over; Close out and hand over; Close out and hand over |
+| writing | `longform-guide` | 12 | Set up the workspace; Set up the workspace; Set up the workspace; Frame; Outline; Draft; Edit; Design; Publish; Close out and hand over; Close out and hand over; Close out and hand over |
+| business | `consulting-engagement` | 13 | Set up the workspace; Set up the workspace; Set up the workspace; Discovery; Proposal; Contract; Mobilize; Deliver; Handover; Close; Close out and hand over; Close out and hand over; Close out and hand over |
+| business | `proposal-tender` | 14 | Set up the workspace; Set up the workspace; Set up the workspace; Parse requirements; Shape solution; Price; Risk and compliance; Submit; Grant and funder compliance; Close out and hand over; Grant and funder compliance; Close out and hand over; Grant and funder compliance; Close out and hand over |
+| career | `career-evidence-pack` | 12 | Set up the workspace; Set up the workspace; Set up the workspace; Inventory evidence; Write case studies; Portfolio; CV and profiles; Applications; Interview; Close out and hand over; Close out and hand over; Close out and hand over |
+| plan | `plan-execution` | 15 | Set up the plan workspace; Set up the plan workspace; Set up the plan workspace; Import plan; Generate day packs; Execute days; Weekly review; Monthly checkpoint; Phase gate; Refresh and portfolio; Close out and hand over; Refresh and portfolio; Close out and hand over; Refresh and portfolio; Close out and hand over |
+| business | `launch-gtm` | 12 | Set up the workspace; Set up the workspace; Set up the workspace; Position; Assets; Channels; Launch; Measure; Post-launch review; Close out and hand over; Close out and hand over; Close out and hand over |
+| business | `venture-validation` | 11 | Set up the workspace; Set up the workspace; Set up the workspace; Intake; Market evidence; Unit economics; Decision; Handoff; Close out and hand over; Close out and hand over; Close out and hand over |
+| software | `mobile-app` | 10 | Set up the workspace; Set up the workspace; Specify; Build; Device and accessibility QA; Privacy and store compliance; Release; Operate; Close out and hand over; Close out and hand over |
+| data | `ai-llm-product` | 9 | Set up the workspace; Set up the workspace; Frame risk; Specify and design; Evaluate and red team; Deploy with controls; Monitor and improve; Close out and hand over; Close out and hand over |
+| software | `api-platform` | 9 | Set up the workspace; Set up the workspace; Design the contract; Build and test; Document and publish SDK; Release and deprecate; Operate; Close out and hand over; Close out and hand over |
+| software | `frontend-accessibility` | 9 | Set up the workspace; Set up the workspace; Design system and flows; Build; Accessibility audit; Performance; Release; Close out and hand over; Close out and hand over |
+| data | `data-product` | 9 | Set up the workspace; Set up the workspace; Define metrics; Build pipeline; Validate; Publish; Adoption and review; Close out and hand over; Close out and hand over |
+| software | `legacy-migration` | 9 | Set up the workspace; Set up the workspace; Inventory; Migration plan; Migrate slices; Verify dual-run; Cut over and decommission; Close out and hand over; Close out and hand over |
+| security | `compliance-readiness` | 9 | Set up the workspace; Set up the workspace; Scope and criteria; Control map; Gap assessment; Evidence system; Internal test; Close out and hand over; Close out and hand over |
+| business | `commerce-store` | 9 | Set up the workspace; Set up the workspace; Model the store; Build; Payments and PCI; Fulfilment; Launch; Close out and hand over; Close out and hand over |
+| writing | `content-engine` | 9 | Set up the workspace; Set up the workspace; Strategy; Calendar; Produce; Distribute; Measure and iterate; Close out and hand over; Close out and hand over |
+| plan | `personal-operations` | 9 | Set up the plan workspace; Set up the plan workspace; Baseline; Design routines; Execute; Review; Escalate; Close out and hand over; Close out and hand over |
+| automation | `engine-operations` | 10 | Set up the workspace; Set up the workspace; Provision; Compose; Automate; Sources and auth; Author playbooks; Retire; Close out and hand over; Close out and hand over |
 
 ## C. Cheat sheet
 

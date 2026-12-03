@@ -5,6 +5,26 @@ workflow:
   version: "2.0.0"
   description: "Ship an AI feature or agent with evaluations, red teaming, safety and cost controls."
 steps:
+  - id: "setup"
+    command: "sdd.status"
+    input:
+      args: "complete stage Set up the workspace for AI / LLM Product"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "ai_llm_product_setup_verdict"
+    message: "Gate 1: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "setup"
+    command: "sdd.status"
+    input:
+      args: "complete stage Set up the workspace for AI / LLM Product"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "ai_llm_product_setup_verdict"
+    message: "Gate 2: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
+    options: [approve, reject]
+    on_reject: abort
   - id: "frame"
     command: "sdd.assess-define"
     input:
@@ -12,7 +32,7 @@ steps:
   - id: "gate-frame"
     type: gate
     verdict_input: "ai_llm_product_frame_verdict"
-    message: "Gate 1: Frame risk. Evidence: Intended use and limits; Non-AI alternative considered"
+    message: "Gate 3: Frame risk. Evidence: Intended use and limits; Non-AI alternative considered"
     options: [approve, reject]
     on_reject: abort
   - id: "specify"
@@ -22,7 +42,7 @@ steps:
   - id: "gate-specify"
     type: gate
     verdict_input: "ai_llm_product_specify_verdict"
-    message: "Gate 2: Specify and design. Evidence: Evaluation criteria defined; Human override path"
+    message: "Gate 4: Specify and design. Evidence: Evaluation criteria defined; Human override path"
     options: [approve, reject]
     on_reject: abort
   - id: "evaluate"
@@ -32,7 +52,7 @@ steps:
   - id: "gate-evaluate"
     type: gate
     verdict_input: "ai_llm_product_evaluate_verdict"
-    message: "Gate 3: Evaluate and red team. Evidence: Quality thresholds met; Injection and data-leak tests pass; Safety failures triaged"
+    message: "Gate 5: Evaluate and red team. Evidence: Quality thresholds met; Injection and data-leak tests pass; Safety failures triaged"
     options: [approve, reject]
     on_reject: abort
   - id: "deploy"
@@ -42,7 +62,7 @@ steps:
   - id: "gate-deploy"
     type: gate
     verdict_input: "ai_llm_product_deploy_verdict"
-    message: "Gate 4: Deploy with controls. Evidence: Cost and latency budgets; Fallback and rollback"
+    message: "Gate 6: Deploy with controls. Evidence: Cost and latency budgets; Fallback and rollback"
     options: [approve, reject]
     on_reject: abort
   - id: "monitor"
@@ -52,6 +72,26 @@ steps:
   - id: "gate-monitor"
     type: gate
     verdict_input: "ai_llm_product_monitor_verdict"
-    message: "Gate 5: Monitor and improve. Evidence: Quality and drift alerts; Review cadence"
+    message: "Gate 7: Monitor and improve. Evidence: Quality and drift alerts; Review cadence"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for AI / LLM Product"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "ai_llm_product_closeout_verdict"
+    message: "Gate 8: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for AI / LLM Product"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "ai_llm_product_closeout_verdict"
+    message: "Gate 9: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort

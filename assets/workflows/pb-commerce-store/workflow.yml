@@ -5,6 +5,26 @@ workflow:
   version: "2.0.0"
   description: "Launch a store with payments, tax, fulfilment and refunds that survive real volume."
 steps:
+  - id: "setup"
+    command: "sdd.status"
+    input:
+      args: "complete stage Set up the workspace for E-commerce Store"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "commerce_store_setup_verdict"
+    message: "Gate 1: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "setup"
+    command: "sdd.status"
+    input:
+      args: "complete stage Set up the workspace for E-commerce Store"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "commerce_store_setup_verdict"
+    message: "Gate 2: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
+    options: [approve, reject]
+    on_reject: abort
   - id: "model"
     command: "sdd.specify"
     input:
@@ -12,7 +32,7 @@ steps:
   - id: "gate-model"
     type: gate
     verdict_input: "commerce_store_model_verdict"
-    message: "Gate 1: Model the store. Evidence: Tax and shipping rules; Refund policy"
+    message: "Gate 3: Model the store. Evidence: Tax and shipping rules; Refund policy"
     options: [approve, reject]
     on_reject: abort
   - id: "build"
@@ -22,7 +42,7 @@ steps:
   - id: "gate-build"
     type: gate
     verdict_input: "commerce_store_build_verdict"
-    message: "Gate 2: Build. Evidence: Checkout paths; Error and retry"
+    message: "Gate 4: Build. Evidence: Checkout paths; Error and retry"
     options: [approve, reject]
     on_reject: abort
   - id: "payments"
@@ -32,7 +52,7 @@ steps:
   - id: "gate-payments"
     type: gate
     verdict_input: "commerce_store_payments_verdict"
-    message: "Gate 3: Payments and PCI. Evidence: No card data touches servers; Refund path tested"
+    message: "Gate 5: Payments and PCI. Evidence: No card data touches servers; Refund path tested"
     options: [approve, reject]
     on_reject: abort
   - id: "fulfil"
@@ -42,7 +62,7 @@ steps:
   - id: "gate-fulfil"
     type: gate
     verdict_input: "commerce_store_fulfil_verdict"
-    message: "Gate 4: Fulfilment. Evidence: Exception queue; Customer notifications"
+    message: "Gate 6: Fulfilment. Evidence: Exception queue; Customer notifications"
     options: [approve, reject]
     on_reject: abort
   - id: "launch"
@@ -52,6 +72,26 @@ steps:
   - id: "gate-launch"
     type: gate
     verdict_input: "commerce_store_launch_verdict"
-    message: "Gate 5: Launch. Evidence: Test order end to end; Monitoring and rollback"
+    message: "Gate 7: Launch. Evidence: Test order end to end; Monitoring and rollback"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for E-commerce Store"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "commerce_store_closeout_verdict"
+    message: "Gate 8: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for E-commerce Store"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "commerce_store_closeout_verdict"
+    message: "Gate 9: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort
