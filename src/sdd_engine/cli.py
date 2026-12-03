@@ -3284,7 +3284,7 @@ def plan_doc_render(folder: Path, phase_no: int, pdf: bool = True) -> dict:
         m = re.match(r"^(#{1,4})\s+(.*)", line)
         if m:
             level = len(m.group(1))
-            style = styles["Heading%d" % min(level, 3)]
+            style = styles[f"Heading{min(level, 3)}"]
             story.append(Paragraph(_md_inline(m.group(2)), style))
             story.append(Spacer(1, 4))
             i += 1

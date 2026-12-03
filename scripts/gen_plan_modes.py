@@ -6,6 +6,10 @@ MODES = Path(__file__).resolve().parent.parent / "modes"
 MODES.mkdir(exist_ok=True)
 
 ENGINE = 'python "$env:USERPROFILE\\.config\\kilo\\skills\\sdd-engine\\scripts\\sdd.py"'
+RULES = """- Ask with the `question` tool for any missing folder, phase, task or evidence.
+- Hard evidence is required for completion: a URL, file path, screenshot path, or command output.
+- Never rewrite plan prose without the engine backup + `--yes` path.
+- Do not claim a gate passed without running the gate command."""
 ROOT = "C:\\Users\\Ted Simwa\\Desktop\\Vanity\\Education\\career-research"
 
 
