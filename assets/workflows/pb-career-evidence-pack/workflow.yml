@@ -1,0 +1,87 @@
+schema_version: "1.0"
+workflow:
+  id: "pb-career-evidence-pack"
+  name: "Playbook: Career Evidence Pack"
+  version: "2.0.0"
+  description: "Turn shipped work into a portfolio, case studies, CV and interview evidence."
+steps:
+  - id: "setup"
+    command: "sdd.status"
+    input:
+      args: "complete stage Set up the workspace for Career Evidence Pack"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "career_evidence_pack_setup_verdict"
+    message: "Gate 1: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "inventory"
+    command: "sdd.assess-intake"
+    input:
+      args: "complete stage Inventory evidence for Career Evidence Pack"
+  - id: "gate-inventory"
+    type: gate
+    verdict_input: "career_evidence_pack_inventory_verdict"
+    message: "Gate 2: Inventory evidence. Evidence: Every claim has proof; Gaps named"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "stories"
+    command: "sdd.case-study"
+    input:
+      args: "complete stage Write case studies for Career Evidence Pack"
+  - id: "gate-stories"
+    type: gate
+    verdict_input: "career_evidence_pack_stories_verdict"
+    message: "Gate 3: Write case studies. Evidence: Four signals present; Measured outcome"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "portfolio"
+    command: "sdd.publish"
+    input:
+      args: "complete stage Portfolio for Career Evidence Pack"
+  - id: "gate-portfolio"
+    type: gate
+    verdict_input: "career_evidence_pack_portfolio_verdict"
+    message: "Gate 4: Portfolio. Evidence: Loads on mobile; Links live"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "cv"
+    command: "sdd.doc"
+    input:
+      args: "complete stage CV and profiles for Career Evidence Pack"
+  - id: "gate-cv"
+    type: gate
+    verdict_input: "career_evidence_pack_cv_verdict"
+    message: "Gate 5: CV and profiles. Evidence: Tailored to target; Consistent dates"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "apply"
+    command: "sdd.research"
+    input:
+      args: "complete stage Applications for Career Evidence Pack"
+  - id: "gate-apply"
+    type: gate
+    verdict_input: "career_evidence_pack_apply_verdict"
+    message: "Gate 6: Applications. Evidence: Volume and quality targets; Conversion tracked"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "interview"
+    command: "sdd.case-study"
+    input:
+      args: "complete stage Interview for Career Evidence Pack"
+  - id: "gate-interview"
+    type: gate
+    verdict_input: "career_evidence_pack_interview_verdict"
+    message: "Gate 7: Interview. Evidence: Stories rehearsed; Evidence at hand"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Career Evidence Pack"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "career_evidence_pack_closeout_verdict"
+    message: "Gate 8: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort

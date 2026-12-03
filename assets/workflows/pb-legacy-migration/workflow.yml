@@ -1,0 +1,57 @@
+schema_version: "1.0"
+workflow:
+  id: "pb-legacy-migration"
+  name: "Playbook: Legacy Migration"
+  version: "2.0.0"
+  description: "Replace a legacy system with controlled cutover and rollback."
+steps:
+  - id: "inventory"
+    command: "sdd.analyze"
+    input:
+      args: "complete stage Inventory for Legacy Migration"
+  - id: "gate-inventory"
+    type: gate
+    verdict_input: "legacy_migration_inventory_verdict"
+    message: "Gate 1: Inventory. Evidence: Consumers mapped; Unknowns owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "plan"
+    command: "sdd.plan"
+    input:
+      args: "complete stage Migration plan for Legacy Migration"
+  - id: "gate-plan"
+    type: gate
+    verdict_input: "legacy_migration_plan_verdict"
+    message: "Gate 2: Migration plan. Evidence: Slice order; Rollback path; Success metrics"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "build"
+    command: "sdd.implement"
+    input:
+      args: "complete stage Migrate slices for Legacy Migration"
+  - id: "gate-build"
+    type: gate
+    verdict_input: "legacy_migration_build_verdict"
+    message: "Gate 3: Migrate slices. Evidence: Slice parity tests; No consumer breakage"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "dualmig"
+    command: "sdd.bug-test"
+    input:
+      args: "complete stage Verify dual-run for Legacy Migration"
+  - id: "gate-dualmig"
+    type: gate
+    verdict_input: "legacy_migration_dualmig_verdict"
+    message: "Gate 4: Verify dual-run. Evidence: Reconciliation clean; Latency acceptable"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "cutover"
+    command: "sdd.deploy"
+    input:
+      args: "complete stage Cut over and decommission for Legacy Migration"
+  - id: "gate-cutover"
+    type: gate
+    verdict_input: "legacy_migration_cutover_verdict"
+    message: "Gate 5: Cut over and decommission. Evidence: Cutover rehearsal; Decommission approved"
+    options: [approve, reject]
+    on_reject: abort

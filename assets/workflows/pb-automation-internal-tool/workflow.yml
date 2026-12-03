@@ -1,0 +1,87 @@
+schema_version: "1.0"
+workflow:
+  id: "pb-automation-internal-tool"
+  name: "Playbook: Automation / Internal Tool"
+  version: "2.0.0"
+  description: "Replace a manual process with a reliable, documented automation."
+steps:
+  - id: "setup"
+    command: "sdd.status"
+    input:
+      args: "complete stage Set up the workspace for Automation / Internal Tool"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "automation_internal_tool_setup_verdict"
+    message: "Gate 1: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "baseline"
+    command: "sdd.status"
+    input:
+      args: "complete stage Measure the process for Automation / Internal Tool"
+  - id: "gate-baseline"
+    type: gate
+    verdict_input: "automation_internal_tool_baseline_verdict"
+    message: "Gate 2: Measure the process. Evidence: Baseline measured; Success metric agreed"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "specify"
+    command: "sdd.specify"
+    input:
+      args: "complete stage Specify for Automation / Internal Tool"
+  - id: "gate-specify"
+    type: gate
+    verdict_input: "automation_internal_tool_specify_verdict"
+    message: "Gate 3: Specify. Evidence: Idempotency defined; Failure handling specified"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "build"
+    command: "sdd.implement"
+    input:
+      args: "complete stage Build for Automation / Internal Tool"
+  - id: "gate-build"
+    type: gate
+    verdict_input: "automation_internal_tool_build_verdict"
+    message: "Gate 4: Build. Evidence: Dry run works; Logs structured"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "verify"
+    command: "sdd.bug-test"
+    input:
+      args: "complete stage Verify for Automation / Internal Tool"
+  - id: "gate-verify"
+    type: gate
+    verdict_input: "automation_internal_tool_verify_verdict"
+    message: "Gate 5: Verify. Evidence: Real cases pass; Edge cases handled"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "handover"
+    command: "sdd.editorial-review"
+    input:
+      args: "complete stage Handover for Automation / Internal Tool"
+  - id: "gate-handover"
+    type: gate
+    verdict_input: "automation_internal_tool_handover_verdict"
+    message: "Gate 6: Handover. Evidence: Owner can run it without you; Restore/rollback steps"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "maintain"
+    command: "sdd.operate"
+    input:
+      args: "complete stage Maintain for Automation / Internal Tool"
+  - id: "gate-maintain"
+    type: gate
+    verdict_input: "automation_internal_tool_maintain_verdict"
+    message: "Gate 7: Maintain. Evidence: Review cadence; Deprecation path"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Automation / Internal Tool"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "automation_internal_tool_closeout_verdict"
+    message: "Gate 8: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort

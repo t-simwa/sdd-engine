@@ -1,0 +1,37 @@
+# state and caches
+.specify/
+.sdd/
+.playbooks/
+.sync.log
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# credentials
+auth.json
+.gitleaks-baseline.json
+
+# build
+build/
+dist/
+*.egg-info/
+*.whl
+
+# environments
+.venv/
+venv/
+
+# editors / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# never commit downloads
+.specify/extensions/.cache/
+**/.sdd/.cache/

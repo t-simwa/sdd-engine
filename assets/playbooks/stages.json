@@ -1,0 +1,4705 @@
+{
+  "stages": {
+    "setup": {
+      "id": "setup",
+      "name": "Set up the workspace",
+      "modes": [
+        "init",
+        "feature",
+        "status",
+        "template"
+      ],
+      "engine": [
+        "init . --script ps",
+        "feature new <name>",
+        "template resolve plan-template"
+      ],
+      "artifacts": [
+        ".specify/state.json",
+        ".specify/templates/",
+        "specs/"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Project initialized",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Active feature recorded",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Template stack resolves",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "engineering"
+      ],
+      "engine_features": [
+        "init",
+        "integration",
+        "template",
+        "artifact"
+      ],
+      "note": ""
+    },
+    "validate": {
+      "id": "validate",
+      "name": "Validate the problem",
+      "modes": [
+        "assess-intake",
+        "assess-research",
+        "assess-decide"
+      ],
+      "engine": [
+        "design research with citations",
+        "record go/kill"
+      ],
+      "artifacts": [
+        ".specify/assessments/<slug>/decision.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Problem is evidenced, not assumed",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "At least two independent sources",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Go/kill recorded",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "research"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "constitution": {
+      "id": "constitution",
+      "name": "Set engineering constitution",
+      "modes": [
+        "constitution"
+      ],
+      "engine": [
+        "write principles: quality, security, ops, docs"
+      ],
+      "artifacts": [
+        ".specify/memory/constitution.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "4-6 specific principles",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Governance stated",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "engineering",
+        "security"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "specify": {
+      "id": "specify",
+      "name": "Specify v1",
+      "modes": [
+        "specify",
+        "clarify"
+      ],
+      "engine": [
+        "feature new <product>",
+        "answer ambiguity questions"
+      ],
+      "artifacts": [
+        "specs/001-*/spec.md",
+        "checklists/requirements.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Acceptance criteria measurable",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Edge cases defined",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "No unresolved ambiguity",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "engineering"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "design": {
+      "id": "design",
+      "name": "Plan and shape tasks",
+      "modes": [
+        "plan",
+        "checklist",
+        "tasks",
+        "analyze"
+      ],
+      "engine": [
+        "plan template",
+        "custom checklists",
+        "task breakdown"
+      ],
+      "artifacts": [
+        "plan.md",
+        "data-model.md",
+        "contracts/",
+        "tasks.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Architecture and stack approved",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Constitution check passes",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "No orphan tasks",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "engineering",
+        "security"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "build": {
+      "id": "build",
+      "name": "Build and converge",
+      "modes": [
+        "implement",
+        "converge",
+        "bug"
+      ],
+      "engine": [
+        "phase-scoped implementation",
+        "convergence loop"
+      ],
+      "artifacts": [
+        "code",
+        "tests",
+        "tasks.md convergence block"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "All tasks complete",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Tests pass",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Converged with no appended tasks",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "engineering"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "harden": {
+      "id": "harden",
+      "name": "Harden for production",
+      "modes": [
+        "security-review",
+        "deploy"
+      ],
+      "engine": [
+        "ASVS/SLSA review",
+        "SBOM",
+        "deployment plan",
+        "rollback"
+      ],
+      "artifacts": [
+        "security-review.md",
+        "release-plan.md",
+        "runbook.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "No unresolved high findings",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Rollback rehearsed",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Secrets and deps reviewed",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "security",
+        "operability"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "release": {
+      "id": "release",
+      "name": "Release and operate",
+      "modes": [
+        "deploy",
+        "operate",
+        "postmortem"
+      ],
+      "engine": [
+        "release checklist",
+        "SLOs and alerts",
+        "post-launch review"
+      ],
+      "artifacts": [
+        "CHANGELOG.md",
+        "SLO.md",
+        "post-launch-review.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Smoke tests pass",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "SLOs and alerts live",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Rollback tested",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "release",
+        "operability",
+        "maintenance"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "closeout": {
+      "id": "closeout",
+      "name": "Close out and hand over",
+      "modes": [
+        "doc",
+        "artifact",
+        "upgrade",
+        "postmortem"
+      ],
+      "engine": [
+        "write runbook/changelog/decision log",
+        "artifact list",
+        "upgrade if managed"
+      ],
+      "artifacts": [
+        "README.md",
+        "CHANGELOG.md",
+        "decision-log.md",
+        "artifact inventory"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Documentation current",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Artifacts inventoried",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Lessons and follow-ups owned",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "documentation",
+        "maintenance",
+        "release"
+      ],
+      "engine_features": [
+        "doc",
+        "artifact",
+        "upgrade",
+        "uninstall",
+        "postmortem"
+      ],
+      "note": ""
+    },
+    "baseline": {
+      "id": "baseline",
+      "name": "Baseline and risk",
+      "modes": [
+        "status",
+        "analyze"
+      ],
+      "engine": [
+        "read repo state",
+        "risk note"
+      ],
+      "artifacts": [
+        "risk-note.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Affected paths identified",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Risk class recorded",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "engineering"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "plan": {
+      "id": "plan",
+      "name": "Plan, checklist, tasks",
+      "modes": [
+        "plan",
+        "checklist",
+        "tasks",
+        "analyze"
+      ],
+      "engine": [
+        "design",
+        "task breakdown",
+        "consistency pass"
+      ],
+      "artifacts": [
+        "plan.md",
+        "tasks.md",
+        "checklists/"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Constitution check",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Traceability complete",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "engineering",
+        "security"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "verify": {
+      "id": "verify",
+      "name": "Verify",
+      "modes": [
+        "bug-test",
+        "converge",
+        "security-review"
+      ],
+      "engine": [
+        "regression tests",
+        "convergence",
+        "focused security review"
+      ],
+      "artifacts": [
+        "test evidence",
+        "converge result"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Reproduction passes",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "No critical findings",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "engineering",
+        "security"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "performance": {
+      "id": "performance",
+      "name": "Performance and capacity",
+      "modes": [
+        "deploy",
+        "operate"
+      ],
+      "engine": [
+        "define latency/throughput budgets",
+        "load test",
+        "capacity plan"
+      ],
+      "artifacts": [
+        "perf-budget.md",
+        "load-test-report.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Budgets met under peak",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Capacity headroom recorded",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "operability"
+      ],
+      "engine_features": [
+        "deploy",
+        "operate"
+      ],
+      "note": ""
+    },
+    "offer": {
+      "id": "offer",
+      "name": "Define offer and pricing",
+      "modes": [
+        "assess-shape",
+        "assess-decide"
+      ],
+      "engine": [
+        "positioning, tiers, guarantees, costs"
+      ],
+      "artifacts": [
+        "offer.md",
+        "pricing.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Unit economics positive",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Offer testable in one sentence",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "consulting"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "launch": {
+      "id": "launch",
+      "name": "Launch",
+      "modes": [
+        "publish",
+        "deploy"
+      ],
+      "engine": [
+        "landing page, demo, onboarding, terms"
+      ],
+      "artifacts": [
+        "launch-pack.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Payment works end to end",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Support channel live",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "release"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "operate": {
+      "id": "operate",
+      "name": "Operate",
+      "modes": [
+        "operate",
+        "metrics"
+      ],
+      "engine": [
+        "SLOs, alerts, support, churn metrics"
+      ],
+      "artifacts": [
+        "runbook.md",
+        "metrics ledger"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Incident path defined",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Metrics reviewed weekly",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "operability",
+        "maintenance"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "review": {
+      "id": "review",
+      "name": "Post-launch review",
+      "modes": [
+        "postmortem",
+        "assess-decide"
+      ],
+      "engine": [
+        "retro, pricing review, roadmap"
+      ],
+      "artifacts": [
+        "review.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Churn and conversion analyzed",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Next bet chosen",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "maintenance"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "docs": {
+      "id": "docs",
+      "name": "Document",
+      "modes": [
+        "editorial-review",
+        "doc"
+      ],
+      "engine": [
+        "README, usage, examples, ADR"
+      ],
+      "artifacts": [
+        "README.md",
+        "docs/"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Stranger can install and run",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Examples tested",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "documentation",
+        "editorial"
+      ],
+      "note": "",
+      "engine_features": [
+        "doc"
+      ]
+    },
+    "community": {
+      "id": "community",
+      "name": "Community surface",
+      "modes": [
+        "publish",
+        "case-study"
+      ],
+      "engine": [
+        "issue templates, contributing, security policy"
+      ],
+      "artifacts": [
+        "CONTRIBUTING.md",
+        "SECURITY.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Contribution path documented",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Triage policy",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "maintenance"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "maintain": {
+      "id": "maintain",
+      "name": "Maintain",
+      "modes": [
+        "operate",
+        "postmortem"
+      ],
+      "engine": [
+        "release cadence, deprecation, upgrade notes"
+      ],
+      "artifacts": [
+        "MAINTENANCE.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Owner named",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Upgrade policy written",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "maintenance"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "community-growth": {
+      "id": "community-growth",
+      "name": "Community and DevRel",
+      "modes": [
+        "publish",
+        "case-study"
+      ],
+      "engine": [
+        "contribution funnel, events, advocacy"
+      ],
+      "artifacts": [
+        "COMMUNITY.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Contribution path tested",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Response commitments stated",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "maintenance"
+      ],
+      "engine_features": [
+        "publish"
+      ],
+      "note": ""
+    },
+    "handover": {
+      "id": "handover",
+      "name": "Handover",
+      "modes": [
+        "editorial-review",
+        "doc"
+      ],
+      "engine": [
+        "runbook, ownership, alerts"
+      ],
+      "artifacts": [
+        "runbook.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Owner can run it without you",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Restore/rollback steps",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "documentation",
+        "operability"
+      ],
+      "note": "",
+      "engine_features": [
+        "doc"
+      ]
+    },
+    "frame": {
+      "id": "frame",
+      "name": "Frame and baseline",
+      "modes": [
+        "assess-define",
+        "specify"
+      ],
+      "engine": [
+        "decision, metric, baseline"
+      ],
+      "artifacts": [
+        "problem.md",
+        "spec.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Metric and threshold fixed",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Baseline exists",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "data"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "data": {
+      "id": "data",
+      "name": "Data and splits",
+      "modes": [
+        "plan",
+        "implement"
+      ],
+      "engine": [
+        "provenance, schema, train/val/test"
+      ],
+      "artifacts": [
+        "data-card.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Leakage checked",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Splits reproducible",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "data"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "experiment": {
+      "id": "experiment",
+      "name": "Experiment",
+      "modes": [
+        "implement"
+      ],
+      "engine": [
+        "tracked runs, evaluation routine"
+      ],
+      "artifacts": [
+        "experiments.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Every run tracked",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Eval routine fixed",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "data"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "evaluate": {
+      "id": "evaluate",
+      "name": "Evaluate",
+      "modes": [
+        "checklist",
+        "analyze",
+        "bug-test"
+      ],
+      "engine": [
+        "holdout, slices, bias, robustness"
+      ],
+      "artifacts": [
+        "evaluation.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Thresholds met on holdout",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Slice analysis done",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "data",
+        "security"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "deploy": {
+      "id": "deploy",
+      "name": "Deploy",
+      "modes": [
+        "deploy",
+        "security-review"
+      ],
+      "engine": [
+        "serving, latency, rollback, model card"
+      ],
+      "artifacts": [
+        "model-card.md",
+        "release-plan.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Staging parity",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Rollback ready",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "release",
+        "security"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "monitor": {
+      "id": "monitor",
+      "name": "Monitor",
+      "modes": [
+        "operate",
+        "postmortem"
+      ],
+      "engine": [
+        "drift, quality, alerts, retraining"
+      ],
+      "artifacts": [
+        "monitoring.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Drift alerts",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Retraining path",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "operability",
+        "maintenance"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "model": {
+      "id": "model",
+      "name": "Threat model",
+      "modes": [
+        "security-review"
+      ],
+      "engine": [
+        "assets, actors, trust boundaries, abuse cases"
+      ],
+      "artifacts": [
+        "threat-model.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Assets and actors listed",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Top risks ranked",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "security"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "assess": {
+      "id": "assess",
+      "name": "Assess",
+      "modes": [
+        "security-review"
+      ],
+      "engine": [
+        "ASVS, secrets, deps, SBOM, scorecard"
+      ],
+      "artifacts": [
+        "security-review.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Baseline controls checked",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Findings severity-rated",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "security"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "remediate": {
+      "id": "remediate",
+      "name": "Remediate",
+      "modes": [
+        "implement",
+        "bug"
+      ],
+      "engine": [
+        "fixes with tests"
+      ],
+      "artifacts": [
+        "code",
+        "tests"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Critical/high fixed or accepted",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Tests added",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "engineering",
+        "security"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "contain": {
+      "id": "contain",
+      "name": "Contain",
+      "modes": [
+        "deploy"
+      ],
+      "engine": [
+        "feature flag, rollback or mitigation"
+      ],
+      "artifacts": [
+        "containment.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Impact stopped or bounded",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Decision recorded",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "operability"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "fix": {
+      "id": "fix",
+      "name": "Fix",
+      "modes": [
+        "bug-fix"
+      ],
+      "engine": [
+        "minimal change, regression test"
+      ],
+      "artifacts": [
+        "fix.md",
+        "code"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Scope matches assessment",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Regression test added",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "engineering"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "postmortem": {
+      "id": "postmortem",
+      "name": "Postmortem",
+      "modes": [
+        "postmortem"
+      ],
+      "engine": [
+        "timeline, causes, actions"
+      ],
+      "artifacts": [
+        "postmortem.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Contributing causes named",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Actions owned and dated",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "maintenance"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "protocol": {
+      "id": "protocol",
+      "name": "Question and protocol",
+      "modes": [
+        "assess-define"
+      ],
+      "engine": [
+        "PICO-style question, scope, inclusion"
+      ],
+      "artifacts": [
+        "protocol.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Question testable",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Inclusion criteria fixed",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "research"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "search": {
+      "id": "search",
+      "name": "Search",
+      "modes": [
+        "research"
+      ],
+      "engine": [
+        "queries, sources, dates, counts"
+      ],
+      "artifacts": [
+        "search-log.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Search reproducible",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "At least two source types",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "research"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "screen": {
+      "id": "screen",
+      "name": "Screen and appraise",
+      "modes": [
+        "assess-research"
+      ],
+      "engine": [
+        "include/exclude, quality"
+      ],
+      "artifacts": [
+        "evidence-table.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Exclusion reasons recorded",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Quality appraised",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "research"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "synthesize": {
+      "id": "synthesize",
+      "name": "Synthesize",
+      "modes": [
+        "assess-shape",
+        "assess-decide"
+      ],
+      "engine": [
+        "findings, conflicts, confidence"
+      ],
+      "artifacts": [
+        "brief.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Claims cited",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Conflicts and gaps stated",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "research",
+        "editorial"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "publish": {
+      "id": "publish",
+      "name": "Publish",
+      "modes": [
+        "publish",
+        "doc"
+      ],
+      "engine": [
+        "formatted deliverable and archive"
+      ],
+      "artifacts": [
+        "final.md",
+        "final.pdf"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Version and date recorded",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Sources archived",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "editorial"
+      ],
+      "note": "",
+      "engine_features": [
+        "doc"
+      ]
+    },
+    "outline": {
+      "id": "outline",
+      "name": "Outline",
+      "modes": [
+        "plan"
+      ],
+      "engine": [
+        "sections, exercises, examples"
+      ],
+      "artifacts": [
+        "outline.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "One idea per section",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Exercises mapped",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "editorial"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "draft": {
+      "id": "draft",
+      "name": "Draft",
+      "modes": [
+        "implement"
+      ],
+      "engine": [
+        "sections with examples"
+      ],
+      "artifacts": [
+        "draft.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Every claim sourced or labelled",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Examples run",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "editorial",
+        "research"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "edit": {
+      "id": "edit",
+      "name": "Edit",
+      "modes": [
+        "editorial-review"
+      ],
+      "engine": [
+        "structure, clarity, consistency"
+      ],
+      "artifacts": [
+        "review.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Plain language pass",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Two-source rule",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Accessibility checked",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "editorial"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "discovery": {
+      "id": "discovery",
+      "name": "Discovery",
+      "modes": [
+        "assess-intake",
+        "assess-research"
+      ],
+      "engine": [
+        "stakeholders, baseline, constraints"
+      ],
+      "artifacts": [
+        "discovery.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Problem and success metric agreed",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Decision-maker named",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "consulting"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "proposal": {
+      "id": "proposal",
+      "name": "Proposal",
+      "modes": [
+        "proposal"
+      ],
+      "engine": [
+        "scope, exclusions, deliverables, price, risks"
+      ],
+      "artifacts": [
+        "proposal.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Acceptance criteria per deliverable",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Exclusions explicit",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "consulting"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "contract": {
+      "id": "contract",
+      "name": "Contract",
+      "modes": [
+        "proposal"
+      ],
+      "engine": [
+        "SOW, payment terms, change process"
+      ],
+      "artifacts": [
+        "sow.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Signed before work",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Change and termination process",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "consulting"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "mobilize": {
+      "id": "mobilize",
+      "name": "Mobilize",
+      "modes": [
+        "doc"
+      ],
+      "engine": [
+        "charter, RAID, cadence, access"
+      ],
+      "artifacts": [
+        "charter.md",
+        "raid.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Roles and cadence agreed",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Access and data rules",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "consulting"
+      ],
+      "note": "",
+      "engine_features": [
+        "doc"
+      ]
+    },
+    "deliver": {
+      "id": "deliver",
+      "name": "Deliver",
+      "modes": [
+        "implement",
+        "checklist"
+      ],
+      "engine": [
+        "work products, reviews, status"
+      ],
+      "artifacts": [
+        "deliverables/",
+        "status-reports/"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Acceptance per deliverable",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Risks current",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "consulting"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "close": {
+      "id": "close",
+      "name": "Close",
+      "modes": [
+        "postmortem",
+        "case-study"
+      ],
+      "engine": [
+        "retro, invoice, case study"
+      ],
+      "artifacts": [
+        "closure.md",
+        "case-study.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Final payment",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Lessons recorded",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "consulting"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "parse": {
+      "id": "parse",
+      "name": "Parse requirements",
+      "modes": [
+        "assess-intake"
+      ],
+      "engine": [
+        "requirement matrix, evaluation criteria"
+      ],
+      "artifacts": [
+        "matrix.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Every requirement mapped",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Scoring criteria known",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "consulting"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "solution": {
+      "id": "solution",
+      "name": "Shape solution",
+      "modes": [
+        "assess-shape"
+      ],
+      "engine": [
+        "approach, team, timeline"
+      ],
+      "artifacts": [
+        "solution.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Approach answers criteria",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Assumptions listed",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "consulting"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "price": {
+      "id": "price",
+      "name": "Price",
+      "modes": [
+        "proposal"
+      ],
+      "engine": [
+        "cost model, margin, options"
+      ],
+      "artifacts": [
+        "pricing.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Margin acceptable",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Options priced",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "consulting"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "risk": {
+      "id": "risk",
+      "name": "Risk and compliance",
+      "modes": [
+        "security-review",
+        "checklist"
+      ],
+      "engine": [
+        "risks, dependencies, compliance"
+      ],
+      "artifacts": [
+        "risk.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Knock-out risks addressed",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Compliance evidence",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "consulting",
+        "security"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "submit": {
+      "id": "submit",
+      "name": "Submit",
+      "modes": [
+        "editorial-review",
+        "doc"
+      ],
+      "engine": [
+        "final proposal and appendix"
+      ],
+      "artifacts": [
+        "proposal.pdf"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Requirement coverage complete",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Editorial pass",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "editorial"
+      ],
+      "note": "",
+      "engine_features": [
+        "doc"
+      ]
+    },
+    "funder": {
+      "id": "funder",
+      "name": "Grant and funder compliance",
+      "modes": [
+        "checklist",
+        "proposal"
+      ],
+      "engine": [
+        "map funder criteria to evidence",
+        "eligibility and co-funding"
+      ],
+      "artifacts": [
+        "funder-matrix.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Eligibility proven",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Every criterion mapped",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "consulting"
+      ],
+      "engine_features": [
+        "checklist"
+      ],
+      "note": ""
+    },
+    "inventory": {
+      "id": "inventory",
+      "name": "Inventory evidence",
+      "modes": [
+        "assess-intake"
+      ],
+      "engine": [
+        "projects, metrics, references"
+      ],
+      "artifacts": [
+        "inventory.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Every claim has proof",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Gaps named",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "career"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "stories": {
+      "id": "stories",
+      "name": "Write case studies",
+      "modes": [
+        "case-study"
+      ],
+      "engine": [
+        "problem, decision, build, outcome"
+      ],
+      "artifacts": [
+        "case-studies/"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Four signals present",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Measured outcome",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "career",
+        "editorial"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "portfolio": {
+      "id": "portfolio",
+      "name": "Portfolio",
+      "modes": [
+        "publish",
+        "doc"
+      ],
+      "engine": [
+        "site or PDF, 3-5 projects"
+      ],
+      "artifacts": [
+        "portfolio.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Loads on mobile",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Links live",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "career",
+        "editorial"
+      ],
+      "note": "",
+      "engine_features": [
+        "doc"
+      ]
+    },
+    "cv": {
+      "id": "cv",
+      "name": "CV and profiles",
+      "modes": [
+        "doc"
+      ],
+      "engine": [
+        "CV, LinkedIn, GitHub README"
+      ],
+      "artifacts": [
+        "cv.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Tailored to target",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Consistent dates",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "career"
+      ],
+      "note": "",
+      "engine_features": [
+        "doc"
+      ]
+    },
+    "apply": {
+      "id": "apply",
+      "name": "Applications",
+      "modes": [
+        "research",
+        "doc"
+      ],
+      "engine": [
+        "pipeline, tailored letters"
+      ],
+      "artifacts": [
+        "pipeline.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Volume and quality targets",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Conversion tracked",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "career"
+      ],
+      "note": "",
+      "engine_features": [
+        "doc"
+      ]
+    },
+    "interview": {
+      "id": "interview",
+      "name": "Interview",
+      "modes": [
+        "case-study"
+      ],
+      "engine": [
+        "STAR stories, questions, drills"
+      ],
+      "artifacts": [
+        "interview-prep.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Stories rehearsed",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Evidence at hand",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "career"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "import": {
+      "id": "import",
+      "name": "Import plan",
+      "modes": [
+        "plan-init"
+      ],
+      "engine": [
+        "plan init <folder> --vault <path>"
+      ],
+      "artifacts": [
+        ".sdd/plan.json",
+        ".sdd/state.json"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Phases/weeks/tasks parsed",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Checkboxes and projects found",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "career"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "days": {
+      "id": "days",
+      "name": "Generate day packs",
+      "modes": [
+        "today"
+      ],
+      "engine": [
+        "plan days --phase 1"
+      ],
+      "artifacts": [
+        ".sdd/days/",
+        ".sdd/context/current.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Day packs exist",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Context under 2 KB",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "career"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "execute": {
+      "id": "execute",
+      "name": "Execute days",
+      "modes": [
+        "today",
+        "close"
+      ],
+      "engine": [
+        "plan today",
+        "tick with evidence",
+        "close"
+      ],
+      "artifacts": [
+        ".sdd/daily/"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Every tick has evidence",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Daily log written",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "career"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "week": {
+      "id": "week",
+      "name": "Weekly review",
+      "modes": [
+        "week",
+        "metrics"
+      ],
+      "engine": [
+        "plan week",
+        "metrics set"
+      ],
+      "artifacts": [
+        ".sdd/weeks/"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Metrics recorded",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Next week set",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "career"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "month": {
+      "id": "month",
+      "name": "Monthly checkpoint",
+      "modes": [
+        "month"
+      ],
+      "engine": [
+        "plan month"
+      ],
+      "artifacts": [
+        ".sdd/months/"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Progress and decisions reviewed",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Constraints named",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "career"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "gate": {
+      "id": "gate",
+      "name": "Phase gate",
+      "modes": [
+        "gate"
+      ],
+      "engine": [
+        "plan gate <n> with evidence"
+      ],
+      "artifacts": [
+        ".sdd/gates/"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Criteria evidenced",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Decision recorded",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "career"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "refresh": {
+      "id": "refresh",
+      "name": "Refresh and portfolio",
+      "modes": [
+        "plan-import",
+        "plan-status",
+        "portfolio",
+        "vault"
+      ],
+      "engine": [
+        "plan import",
+        "plan status",
+        "portfolio list",
+        "vault export"
+      ],
+      "artifacts": [
+        ".sdd/plan.json",
+        "career/"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Model refreshed",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Progress preserved",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Vault exported",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "career"
+      ],
+      "engine_features": [
+        "plan-import",
+        "plan-status",
+        "portfolio",
+        "vault"
+      ],
+      "note": ""
+    },
+    "position": {
+      "id": "position",
+      "name": "Position",
+      "modes": [
+        "assess-define",
+        "assess-shape"
+      ],
+      "engine": [
+        "audience, promise, proof, objections"
+      ],
+      "artifacts": [
+        "positioning.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "One-sentence promise",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Proof assets named",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "consulting"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "assets": {
+      "id": "assets",
+      "name": "Assets",
+      "modes": [
+        "publish",
+        "doc"
+      ],
+      "engine": [
+        "landing page, demo, posts, emails"
+      ],
+      "artifacts": [
+        "launch-pack.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Claims evidence-backed",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Links tested",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "editorial"
+      ],
+      "note": "",
+      "engine_features": [
+        "doc"
+      ]
+    },
+    "channels": {
+      "id": "channels",
+      "name": "Channels",
+      "modes": [
+        "plan"
+      ],
+      "engine": [
+        "channel plan, cadence, owners"
+      ],
+      "artifacts": [
+        "channel-plan.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Channel-specific asset per channel",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Effort budget",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "consulting"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "measure": {
+      "id": "measure",
+      "name": "Measure",
+      "modes": [
+        "metrics",
+        "operate"
+      ],
+      "engine": [
+        "traffic, conversion, revenue, churn"
+      ],
+      "artifacts": [
+        "metrics.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Baseline and target",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Instrumentation working",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "operability"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "intake": {
+      "id": "intake",
+      "name": "Intake",
+      "modes": [
+        "assess-intake"
+      ],
+      "engine": [
+        "claim, audience, success test"
+      ],
+      "artifacts": [
+        "intake.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Claim falsifiable",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Audience named",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "research"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "market": {
+      "id": "market",
+      "name": "Market evidence",
+      "modes": [
+        "assess-research",
+        "research"
+      ],
+      "engine": [
+        "demand, competitors, pricing"
+      ],
+      "artifacts": [
+        "research.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Two independent sources per claim",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Against-case included",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "research"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "economics": {
+      "id": "economics",
+      "name": "Unit economics",
+      "modes": [
+        "assess-shape"
+      ],
+      "engine": [
+        "CAC, price, margin, payback"
+      ],
+      "artifacts": [
+        "economics.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Assumptions explicit",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Sensitivity checked",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "consulting"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "decision": {
+      "id": "decision",
+      "name": "Decision",
+      "modes": [
+        "assess-decide"
+      ],
+      "engine": [
+        "scorecard and verdict"
+      ],
+      "artifacts": [
+        "decision.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Go/kill with reasons",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Kill criteria pre-written",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "consulting"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "handoff": {
+      "id": "handoff",
+      "name": "Handoff",
+      "modes": [
+        "plan"
+      ],
+      "engine": [
+        "next playbook and first milestone"
+      ],
+      "artifacts": [
+        "handoff.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Chosen playbook",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "First gate criteria",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "consulting"
+      ],
+      "note": "",
+      "engine_features": []
+    },
+    "quality": {
+      "id": "quality",
+      "name": "Device and accessibility QA",
+      "modes": [
+        "bug-test",
+        "editorial-review"
+      ],
+      "engine": [
+        "device matrix, VoiceOver/TalkBack, text scaling"
+      ],
+      "artifacts": [
+        "device-matrix.md",
+        "a11y-report.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Oldest and newest OS tested",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Screen reader journeys pass",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Touch targets and contrast pass",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "engineering",
+        "editorial"
+      ],
+      "engine_features": [],
+      "note": ""
+    },
+    "privacy": {
+      "id": "privacy",
+      "name": "Privacy and store compliance",
+      "modes": [
+        "security-review"
+      ],
+      "engine": [
+        "privacy manifest, data safety, account deletion"
+      ],
+      "artifacts": [
+        "privacy-review.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Declarations match collection",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Deletion path exists",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "security"
+      ],
+      "engine_features": [],
+      "note": ""
+    },
+    "a11y": {
+      "id": "a11y",
+      "name": "Accessibility audit",
+      "modes": [
+        "editorial-review",
+        "bug-test"
+      ],
+      "engine": [
+        "WCAG 2.2 AA checks, screen reader, zoom"
+      ],
+      "artifacts": [
+        "a11y-report.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "No critical violations",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Screen reader flows pass",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Focus and target size pass",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "editorial",
+        "engineering"
+      ],
+      "engine_features": [],
+      "note": ""
+    },
+    "define": {
+      "id": "define",
+      "name": "Define metrics",
+      "modes": [
+        "assess-define",
+        "specify"
+      ],
+      "engine": [
+        "metric contracts, grain, ownership"
+      ],
+      "artifacts": [
+        "metrics-spec.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Definitions unambiguous",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Owners named",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "data"
+      ],
+      "engine_features": [],
+      "note": ""
+    },
+    "pipeline": {
+      "id": "pipeline",
+      "name": "Build pipeline",
+      "modes": [
+        "implement",
+        "converge"
+      ],
+      "engine": [
+        "ingestion, transforms, tests"
+      ],
+      "artifacts": [
+        "code",
+        "tests"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Freshness and schema tests",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Idempotent loads",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "engineering",
+        "data"
+      ],
+      "engine_features": [],
+      "note": ""
+    },
+    "adopt": {
+      "id": "adopt",
+      "name": "Adoption and review",
+      "modes": [
+        "metrics",
+        "operate"
+      ],
+      "engine": [
+        "usage, trust feedback, iteration"
+      ],
+      "artifacts": [
+        "adoption.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Usage measured",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Feedback loop",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "operability"
+      ],
+      "engine_features": [],
+      "note": ""
+    },
+    "dualmig": {
+      "id": "dualmig",
+      "name": "Verify dual-run",
+      "modes": [
+        "bug-test",
+        "deploy"
+      ],
+      "engine": [
+        "shadow traffic, reconciliation"
+      ],
+      "artifacts": [
+        "dual-run-report.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Reconciliation clean",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Latency acceptable",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "operability"
+      ],
+      "engine_features": [],
+      "note": ""
+    },
+    "cutover": {
+      "id": "cutover",
+      "name": "Cut over and decommission",
+      "modes": [
+        "deploy",
+        "postmortem"
+      ],
+      "engine": [
+        "cutover runbook, rollback, retire"
+      ],
+      "artifacts": [
+        "cutover.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Cutover rehearsal",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Decommission approved",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "release",
+        "maintenance"
+      ],
+      "engine_features": [],
+      "note": ""
+    },
+    "scope": {
+      "id": "scope",
+      "name": "Scope and criteria",
+      "modes": [
+        "security-review",
+        "checklist"
+      ],
+      "engine": [
+        "boundary, systems, criteria selection"
+      ],
+      "artifacts": [
+        "scope.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Boundary written",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Criteria justified",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "security"
+      ],
+      "engine_features": [],
+      "note": ""
+    },
+    "controls": {
+      "id": "controls",
+      "name": "Control map",
+      "modes": [
+        "security-review"
+      ],
+      "engine": [
+        "map controls to criteria, owners, evidence"
+      ],
+      "artifacts": [
+        "control-map.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Every criterion mapped",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Owners named",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "security"
+      ],
+      "engine_features": [],
+      "note": ""
+    },
+    "gaps": {
+      "id": "gaps",
+      "name": "Gap assessment",
+      "modes": [
+        "checklist",
+        "analyze"
+      ],
+      "engine": [
+        "gaps, severity, remediation"
+      ],
+      "artifacts": [
+        "gap-plan.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Gaps prioritized",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Remediation dated",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "security"
+      ],
+      "engine_features": [],
+      "note": ""
+    },
+    "evidence": {
+      "id": "evidence",
+      "name": "Evidence system",
+      "modes": [
+        "operate",
+        "doc"
+      ],
+      "engine": [
+        "automated evidence, retention, sampling"
+      ],
+      "artifacts": [
+        "evidence-register.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Evidence reproducible",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Retention policy",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "operability"
+      ],
+      "engine_features": [],
+      "note": ""
+    },
+    "internal": {
+      "id": "internal",
+      "name": "Internal test",
+      "modes": [
+        "bug-test",
+        "postmortem"
+      ],
+      "engine": [
+        "dry-run sampling, findings"
+      ],
+      "artifacts": [
+        "internal-audit.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Sample passes",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Findings closed or accepted",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "security"
+      ],
+      "engine_features": [],
+      "note": ""
+    },
+    "payments": {
+      "id": "payments",
+      "name": "Payments and PCI",
+      "modes": [
+        "security-review",
+        "checklist"
+      ],
+      "engine": [
+        "provider integration, scope reduction, 3DS"
+      ],
+      "artifacts": [
+        "pci-scope.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "No card data touches servers",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Refund path tested",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "security"
+      ],
+      "engine_features": [],
+      "note": ""
+    },
+    "fulfil": {
+      "id": "fulfil",
+      "name": "Fulfilment",
+      "modes": [
+        "operate",
+        "doc"
+      ],
+      "engine": [
+        "orders, exceptions, notifications"
+      ],
+      "artifacts": [
+        "fulfilment.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Exception queue",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Customer notifications",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "operability"
+      ],
+      "engine_features": [],
+      "note": ""
+    },
+    "strategy": {
+      "id": "strategy",
+      "name": "Strategy",
+      "modes": [
+        "assess-define",
+        "assess-research"
+      ],
+      "engine": [
+        "audience, pillars, cadence, measurement"
+      ],
+      "artifacts": [
+        "content-strategy.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Audience and goal",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Cadence realistic",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "editorial"
+      ],
+      "engine_features": [],
+      "note": ""
+    },
+    "calendar": {
+      "id": "calendar",
+      "name": "Calendar",
+      "modes": [
+        "plan"
+      ],
+      "engine": [
+        "themes, formats, owners"
+      ],
+      "artifacts": [
+        "calendar.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Pipeline coverage",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Repurposing plan",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "editorial"
+      ],
+      "engine_features": [],
+      "note": ""
+    },
+    "produce": {
+      "id": "produce",
+      "name": "Produce",
+      "modes": [
+        "implement",
+        "editorial-review"
+      ],
+      "engine": [
+        "drafts, fact-check, accessibility"
+      ],
+      "artifacts": [
+        "drafts/",
+        "review.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Two-source rule",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Edited and accessible",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "editorial"
+      ],
+      "engine_features": [],
+      "note": ""
+    },
+    "distribute": {
+      "id": "distribute",
+      "name": "Distribute",
+      "modes": [
+        "publish"
+      ],
+      "engine": [
+        "channels, metadata, scheduling"
+      ],
+      "artifacts": [
+        "distribution.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Links and metadata verified",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Tracking",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "release"
+      ],
+      "engine_features": [],
+      "note": ""
+    },
+    "escalate": {
+      "id": "escalate",
+      "name": "Escalate",
+      "modes": [
+        "bug-assess",
+        "proposal"
+      ],
+      "engine": [
+        "professional referrals for health/legal/financial issues"
+      ],
+      "artifacts": [
+        "escalation.md"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Professional path named",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "No advice substituted",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "consulting"
+      ],
+      "engine_features": [],
+      "note": ""
+    },
+    "provision": {
+      "id": "provision",
+      "name": "Provision",
+      "modes": [
+        "init",
+        "feature",
+        "integration",
+        "doctor"
+      ],
+      "engine": [
+        "init, feature new/switch, integration status, doctor"
+      ],
+      "artifacts": [
+        ".specify/state.json",
+        ".specify/integration.json"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Init clean",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Integration recorded",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Doctor passes",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "engineering"
+      ],
+      "engine_features": [
+        "init",
+        "feature",
+        "integration",
+        "doctor"
+      ],
+      "note": ""
+    },
+    "compose": {
+      "id": "compose",
+      "name": "Compose",
+      "modes": [
+        "extension",
+        "preset",
+        "bundle",
+        "template",
+        "artifact"
+      ],
+      "engine": [
+        "install components, resolve templates, inspect provenance"
+      ],
+      "artifacts": [
+        ".specify/extensions.yml",
+        "manifests/",
+        "artifact list"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Components reviewed",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Composition resolves",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "No unread hooks",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "engineering"
+      ],
+      "engine_features": [
+        "extension",
+        "preset",
+        "bundle",
+        "template",
+        "artifact"
+      ],
+      "note": ""
+    },
+    "automate": {
+      "id": "automate",
+      "name": "Automate",
+      "modes": [
+        "workflow",
+        "overlay",
+        "step",
+        "function",
+        "hooks"
+      ],
+      "engine": [
+        "install workflows/overlays/steps/functions; inspect hooks"
+      ],
+      "artifacts": [
+        ".specify/workflows/",
+        ".specify/steps/",
+        ".specify/functions/"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Shell steps approved",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Custom code trusted explicitly",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Hooks surfaced",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "operability"
+      ],
+      "engine_features": [
+        "workflow",
+        "overlay",
+        "step",
+        "function",
+        "hooks"
+      ],
+      "note": ""
+    },
+    "sources": {
+      "id": "sources",
+      "name": "Sources and auth",
+      "modes": [
+        "catalog",
+        "auth"
+      ],
+      "engine": [
+        "manage catalogs, test host credentials"
+      ],
+      "artifacts": [
+        ".specify/state.json catalogs"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Only trusted catalogs",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Credentials host-scoped",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "security"
+      ],
+      "engine_features": [
+        "catalog",
+        "auth"
+      ],
+      "note": ""
+    },
+    "author": {
+      "id": "author",
+      "name": "Author playbooks",
+      "modes": [
+        "playbook-start",
+        "playbook-resume",
+        "playbook-compose"
+      ],
+      "engine": [
+        "start/resume/compose playbooks"
+      ],
+      "artifacts": [
+        ".specify/playbooks/"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Stages and gates valid",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "No duplicate ids",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "maintenance"
+      ],
+      "engine_features": [
+        "playbook-start",
+        "playbook-resume",
+        "playbook-compose"
+      ],
+      "note": ""
+    },
+    "retire": {
+      "id": "retire",
+      "name": "Retire",
+      "modes": [
+        "upgrade",
+        "uninstall",
+        "postmortem",
+        "vault"
+      ],
+      "engine": [
+        "upgrade, export, uninstall, lessons"
+      ],
+      "artifacts": [
+        "upgrade-report.md",
+        "vault/"
+      ],
+      "gate": {
+        "items": [
+          {
+            "id": "c1",
+            "criterion": "Modified files preserved",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c2",
+            "criterion": "Specs retained or archived",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "c3",
+            "criterion": "Exit recorded",
+            "evidence": [
+              "link",
+              "file",
+              "output"
+            ],
+            "mandatory": true
+          }
+        ]
+      },
+      "standards": [
+        "maintenance"
+      ],
+      "engine_features": [
+        "upgrade",
+        "uninstall",
+        "vault"
+      ],
+      "note": ""
+    }
+  }
+}

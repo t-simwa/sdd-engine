@@ -1,0 +1,87 @@
+schema_version: "1.0"
+workflow:
+  id: "pb-data-ml-system"
+  name: "Playbook: Data / ML System"
+  version: "2.0.0"
+  description: "Move a model or analysis pipeline from experiment to monitored production."
+steps:
+  - id: "setup"
+    command: "sdd.status"
+    input:
+      args: "complete stage Set up the workspace for Data / ML System"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "data_ml_system_setup_verdict"
+    message: "Gate 1: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "frame"
+    command: "sdd.assess-define"
+    input:
+      args: "complete stage Frame and baseline for Data / ML System"
+  - id: "gate-frame"
+    type: gate
+    verdict_input: "data_ml_system_frame_verdict"
+    message: "Gate 2: Frame and baseline. Evidence: Metric and threshold fixed; Baseline exists"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "data"
+    command: "sdd.plan"
+    input:
+      args: "complete stage Data and splits for Data / ML System"
+  - id: "gate-data"
+    type: gate
+    verdict_input: "data_ml_system_data_verdict"
+    message: "Gate 3: Data and splits. Evidence: Leakage checked; Splits reproducible"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "experiment"
+    command: "sdd.implement"
+    input:
+      args: "complete stage Experiment for Data / ML System"
+  - id: "gate-experiment"
+    type: gate
+    verdict_input: "data_ml_system_experiment_verdict"
+    message: "Gate 4: Experiment. Evidence: Every run tracked; Eval routine fixed"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "evaluate"
+    command: "sdd.checklist"
+    input:
+      args: "complete stage Evaluate for Data / ML System"
+  - id: "gate-evaluate"
+    type: gate
+    verdict_input: "data_ml_system_evaluate_verdict"
+    message: "Gate 5: Evaluate. Evidence: Thresholds met on holdout; Slice analysis done"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "deploy"
+    command: "sdd.deploy"
+    input:
+      args: "complete stage Deploy for Data / ML System"
+  - id: "gate-deploy"
+    type: gate
+    verdict_input: "data_ml_system_deploy_verdict"
+    message: "Gate 6: Deploy. Evidence: Staging parity; Rollback ready"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "monitor"
+    command: "sdd.operate"
+    input:
+      args: "complete stage Monitor for Data / ML System"
+  - id: "gate-monitor"
+    type: gate
+    verdict_input: "data_ml_system_monitor_verdict"
+    message: "Gate 7: Monitor. Evidence: Drift alerts; Retraining path"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Data / ML System"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "data_ml_system_closeout_verdict"
+    message: "Gate 8: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort

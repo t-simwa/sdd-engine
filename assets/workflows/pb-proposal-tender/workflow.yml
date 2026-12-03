@@ -1,0 +1,87 @@
+schema_version: "1.0"
+workflow:
+  id: "pb-proposal-tender"
+  name: "Playbook: Proposal / Tender Response"
+  version: "2.0.0"
+  description: "Respond to an RFP or write a high-win proposal with pricing and risk."
+steps:
+  - id: "setup"
+    command: "sdd.status"
+    input:
+      args: "complete stage Set up the workspace for Proposal / Tender Response"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "proposal_tender_setup_verdict"
+    message: "Gate 1: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "parse"
+    command: "sdd.assess-intake"
+    input:
+      args: "complete stage Parse requirements for Proposal / Tender Response"
+  - id: "gate-parse"
+    type: gate
+    verdict_input: "proposal_tender_parse_verdict"
+    message: "Gate 2: Parse requirements. Evidence: Every requirement mapped; Scoring criteria known"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "solution"
+    command: "sdd.assess-shape"
+    input:
+      args: "complete stage Shape solution for Proposal / Tender Response"
+  - id: "gate-solution"
+    type: gate
+    verdict_input: "proposal_tender_solution_verdict"
+    message: "Gate 3: Shape solution. Evidence: Approach answers criteria; Assumptions listed"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "price"
+    command: "sdd.proposal"
+    input:
+      args: "complete stage Price for Proposal / Tender Response"
+  - id: "gate-price"
+    type: gate
+    verdict_input: "proposal_tender_price_verdict"
+    message: "Gate 4: Price. Evidence: Margin acceptable; Options priced"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "risk"
+    command: "sdd.security-review"
+    input:
+      args: "complete stage Risk and compliance for Proposal / Tender Response"
+  - id: "gate-risk"
+    type: gate
+    verdict_input: "proposal_tender_risk_verdict"
+    message: "Gate 5: Risk and compliance. Evidence: Knock-out risks addressed; Compliance evidence"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "submit"
+    command: "sdd.editorial-review"
+    input:
+      args: "complete stage Submit for Proposal / Tender Response"
+  - id: "gate-submit"
+    type: gate
+    verdict_input: "proposal_tender_submit_verdict"
+    message: "Gate 6: Submit. Evidence: Requirement coverage complete; Editorial pass"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "funder"
+    command: "sdd.checklist"
+    input:
+      args: "complete stage Grant and funder compliance for Proposal / Tender Response"
+  - id: "gate-funder"
+    type: gate
+    verdict_input: "proposal_tender_funder_verdict"
+    message: "Gate 7: Grant and funder compliance. Evidence: Eligibility proven; Every criterion mapped"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Proposal / Tender Response"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "proposal_tender_closeout_verdict"
+    message: "Gate 8: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort

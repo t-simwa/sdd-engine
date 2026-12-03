@@ -1,0 +1,30 @@
+name: Feature request
+description: Propose a mode, playbook, stage or engine capability.
+labels: ["enhancement", "triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What can you not do today, and for whom?
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [new mode, new playbook, new stage, engine command, extension/preset, docs, tooling]
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Stages, gates, evidence and which existing features it composes.
+    validations:
+      required: true
+  - type: textarea
+    id: standards
+    attributes:
+      label: Standards and proof
+      description: Which production-grade standards apply and what evidence proves completion?

@@ -1,0 +1,57 @@
+schema_version: "1.0"
+workflow:
+  id: "pb-content-engine"
+  name: "Playbook: Content Engine"
+  version: "2.0.0"
+  description: "Run a repeatable newsletter, podcast, video or social content pipeline."
+steps:
+  - id: "strategy"
+    command: "sdd.assess-define"
+    input:
+      args: "complete stage Strategy for Content Engine"
+  - id: "gate-strategy"
+    type: gate
+    verdict_input: "content_engine_strategy_verdict"
+    message: "Gate 1: Strategy. Evidence: Audience and goal; Cadence realistic"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "calendar"
+    command: "sdd.plan"
+    input:
+      args: "complete stage Calendar for Content Engine"
+  - id: "gate-calendar"
+    type: gate
+    verdict_input: "content_engine_calendar_verdict"
+    message: "Gate 2: Calendar. Evidence: Pipeline coverage; Repurposing plan"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "produce"
+    command: "sdd.implement"
+    input:
+      args: "complete stage Produce for Content Engine"
+  - id: "gate-produce"
+    type: gate
+    verdict_input: "content_engine_produce_verdict"
+    message: "Gate 3: Produce. Evidence: Two-source rule; Edited and accessible"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "distribute"
+    command: "sdd.publish"
+    input:
+      args: "complete stage Distribute for Content Engine"
+  - id: "gate-distribute"
+    type: gate
+    verdict_input: "content_engine_distribute_verdict"
+    message: "Gate 4: Distribute. Evidence: Links and metadata verified; Tracking"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "measure"
+    command: "sdd.metrics"
+    input:
+      args: "complete stage Measure and iterate for Content Engine"
+  - id: "gate-measure"
+    type: gate
+    verdict_input: "content_engine_measure_verdict"
+    message: "Gate 5: Measure and iterate. Evidence: Metrics reviewed; Next cycle decisions"
+    options: [approve, reject]
+    on_reject: abort

@@ -1,0 +1,14 @@
+site_name: SDD Engine
+site_description: Stage-gated spec-driven delivery for Kilo
+repo_url: https://github.com/t-simwa/sdd-engine
+theme:
+  name: material
+nav:
+  - Home: index.md
+  - Architecture: architecture.md
+  - Threat model: threat-model.md
+  - Releasing: RELEASING.md
+  - ADRs:
+      - Repository standards: adr/0001-repository-standards.md
+      - Guarded auto-sync: adr/0002-guarded-auto-sync.md
+  - Playbooks: playbooks.md

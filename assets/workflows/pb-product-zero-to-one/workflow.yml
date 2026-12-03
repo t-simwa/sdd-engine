@@ -1,0 +1,97 @@
+schema_version: "1.0"
+workflow:
+  id: "pb-product-zero-to-one"
+  name: "Playbook: Product Zero-to-One"
+  version: "2.0.0"
+  description: "Take a new product from validated problem to a released, operable v1."
+steps:
+  - id: "setup"
+    command: "sdd.init"
+    input:
+      args: "complete stage Set up the workspace for Product Zero-to-One"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "product_zero_to_one_setup_verdict"
+    message: "Gate 1: Set up the workspace. Evidence: Project initialized; Active feature recorded; Template stack resolves"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "validate"
+    command: "sdd.assess-intake"
+    input:
+      args: "complete stage Validate the problem for Product Zero-to-One"
+  - id: "gate-validate"
+    type: gate
+    verdict_input: "product_zero_to_one_validate_verdict"
+    message: "Gate 2: Validate the problem. Evidence: Problem is evidenced, not assumed; At least two independent sources; Go/kill recorded"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "constitution"
+    command: "sdd.constitution"
+    input:
+      args: "complete stage Set engineering constitution for Product Zero-to-One"
+  - id: "gate-constitution"
+    type: gate
+    verdict_input: "product_zero_to_one_constitution_verdict"
+    message: "Gate 3: Set engineering constitution. Evidence: 4-6 specific principles; Governance stated"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "specify"
+    command: "sdd.specify"
+    input:
+      args: "complete stage Specify v1 for Product Zero-to-One"
+  - id: "gate-specify"
+    type: gate
+    verdict_input: "product_zero_to_one_specify_verdict"
+    message: "Gate 4: Specify v1. Evidence: Acceptance criteria measurable; Edge cases defined; No unresolved ambiguity"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "design"
+    command: "sdd.plan"
+    input:
+      args: "complete stage Plan and shape tasks for Product Zero-to-One"
+  - id: "gate-design"
+    type: gate
+    verdict_input: "product_zero_to_one_design_verdict"
+    message: "Gate 5: Plan and shape tasks. Evidence: Architecture and stack approved; Constitution check passes; No orphan tasks"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "build"
+    command: "sdd.implement"
+    input:
+      args: "complete stage Build and converge for Product Zero-to-One"
+  - id: "gate-build"
+    type: gate
+    verdict_input: "product_zero_to_one_build_verdict"
+    message: "Gate 6: Build and converge. Evidence: All tasks complete; Tests pass; Converged with no appended tasks"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "harden"
+    command: "sdd.security-review"
+    input:
+      args: "complete stage Harden for production for Product Zero-to-One"
+  - id: "gate-harden"
+    type: gate
+    verdict_input: "product_zero_to_one_harden_verdict"
+    message: "Gate 7: Harden for production. Evidence: No unresolved high findings; Rollback rehearsed; Secrets and deps reviewed"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "release"
+    command: "sdd.deploy"
+    input:
+      args: "complete stage Release and operate for Product Zero-to-One"
+  - id: "gate-release"
+    type: gate
+    verdict_input: "product_zero_to_one_release_verdict"
+    message: "Gate 8: Release and operate. Evidence: Smoke tests pass; SLOs and alerts live; Rollback tested"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Product Zero-to-One"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "product_zero_to_one_closeout_verdict"
+    message: "Gate 9: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort

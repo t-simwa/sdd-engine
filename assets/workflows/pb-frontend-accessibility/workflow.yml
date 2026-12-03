@@ -1,0 +1,57 @@
+schema_version: "1.0"
+workflow:
+  id: "pb-frontend-accessibility"
+  name: "Playbook: Frontend & Accessibility"
+  version: "2.0.0"
+  description: "Deliver an accessible, fast web frontend or design system to WCAG 2.2 AA."
+steps:
+  - id: "design"
+    command: "sdd.specify"
+    input:
+      args: "complete stage Design system and flows for Frontend & Accessibility"
+  - id: "gate-design"
+    type: gate
+    verdict_input: "frontend_accessibility_design_verdict"
+    message: "Gate 1: Design system and flows. Evidence: States defined; Responsive rules"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "build"
+    command: "sdd.implement"
+    input:
+      args: "complete stage Build for Frontend & Accessibility"
+  - id: "gate-build"
+    type: gate
+    verdict_input: "frontend_accessibility_build_verdict"
+    message: "Gate 2: Build. Evidence: Keyboard paths work; Semantics correct"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "a11y"
+    command: "sdd.editorial-review"
+    input:
+      args: "complete stage Accessibility audit for Frontend & Accessibility"
+  - id: "gate-a11y"
+    type: gate
+    verdict_input: "frontend_accessibility_a11y_verdict"
+    message: "Gate 3: Accessibility audit. Evidence: No critical violations; Screen reader flows pass; Focus and target size pass"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "performance"
+    command: "sdd.deploy"
+    input:
+      args: "complete stage Performance for Frontend & Accessibility"
+  - id: "gate-performance"
+    type: gate
+    verdict_input: "frontend_accessibility_performance_verdict"
+    message: "Gate 4: Performance. Evidence: Core Web Vitals budgets; Bundle budget"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "release"
+    command: "sdd.deploy"
+    input:
+      args: "complete stage Release for Frontend & Accessibility"
+  - id: "gate-release"
+    type: gate
+    verdict_input: "frontend_accessibility_release_verdict"
+    message: "Gate 5: Release. Evidence: Smoke and rollback; RUM enabled"
+    options: [approve, reject]
+    on_reject: abort

@@ -1,0 +1,57 @@
+schema_version: "1.0"
+workflow:
+  id: "pb-api-platform"
+  name: "Playbook: API / SDK Platform"
+  version: "2.0.0"
+  description: "Design, document and release a public API or SDK with versioning and deprecation."
+steps:
+  - id: "design"
+    command: "sdd.specify"
+    input:
+      args: "complete stage Design the contract for API / SDK Platform"
+  - id: "gate-design"
+    type: gate
+    verdict_input: "api_platform_design_verdict"
+    message: "Gate 1: Design the contract. Evidence: Contract reviewed; Error model defined; Versioning chosen"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "build"
+    command: "sdd.implement"
+    input:
+      args: "complete stage Build and test for API / SDK Platform"
+  - id: "gate-build"
+    type: gate
+    verdict_input: "api_platform_build_verdict"
+    message: "Gate 2: Build and test. Evidence: Contract tests pass; Backward compatibility checked"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "docs"
+    command: "sdd.editorial-review"
+    input:
+      args: "complete stage Document and publish SDK for API / SDK Platform"
+  - id: "gate-docs"
+    type: gate
+    verdict_input: "api_platform_docs_verdict"
+    message: "Gate 3: Document and publish SDK. Evidence: Every endpoint documented; Examples tested"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "release"
+    command: "sdd.deploy"
+    input:
+      args: "complete stage Release and deprecate for API / SDK Platform"
+  - id: "gate-release"
+    type: gate
+    verdict_input: "api_platform_release_verdict"
+    message: "Gate 4: Release and deprecate. Evidence: Migration guide; Deprecation timeline; Rollback"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "operate"
+    command: "sdd.operate"
+    input:
+      args: "complete stage Operate for API / SDK Platform"
+  - id: "gate-operate"
+    type: gate
+    verdict_input: "api_platform_operate_verdict"
+    message: "Gate 5: Operate. Evidence: Usage and error budgets; Support path"
+    options: [approve, reject]
+    on_reject: abort

@@ -1,0 +1,97 @@
+schema_version: "1.0"
+workflow:
+  id: "pb-plan-execution"
+  name: "Playbook: Long-Horizon Plan Execution"
+  version: "2.0.0"
+  description: "Execute a phased plan (Route A / Pathway / Wealth) day by day with gates and reviews."
+steps:
+  - id: "setup"
+    command: "sdd.plan-init"
+    input:
+      args: "complete stage Set up the plan workspace for Long-Horizon Plan Execution"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "plan_execution_setup_verdict"
+    message: "Gate 1: Set up the plan workspace. Evidence: Plan imported; Cursor and projects recorded"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "import"
+    command: "sdd.plan-init"
+    input:
+      args: "complete stage Import plan for Long-Horizon Plan Execution"
+  - id: "gate-import"
+    type: gate
+    verdict_input: "plan_execution_import_verdict"
+    message: "Gate 2: Import plan. Evidence: Phases/weeks/tasks parsed; Checkboxes and projects found"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "days"
+    command: "sdd.today"
+    input:
+      args: "complete stage Generate day packs for Long-Horizon Plan Execution"
+  - id: "gate-days"
+    type: gate
+    verdict_input: "plan_execution_days_verdict"
+    message: "Gate 3: Generate day packs. Evidence: Day packs exist; Context under 2 KB"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "execute"
+    command: "sdd.today"
+    input:
+      args: "complete stage Execute days for Long-Horizon Plan Execution"
+  - id: "gate-execute"
+    type: gate
+    verdict_input: "plan_execution_execute_verdict"
+    message: "Gate 4: Execute days. Evidence: Every tick has evidence; Daily log written"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "week"
+    command: "sdd.week"
+    input:
+      args: "complete stage Weekly review for Long-Horizon Plan Execution"
+  - id: "gate-week"
+    type: gate
+    verdict_input: "plan_execution_week_verdict"
+    message: "Gate 5: Weekly review. Evidence: Metrics recorded; Next week set"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "month"
+    command: "sdd.month"
+    input:
+      args: "complete stage Monthly checkpoint for Long-Horizon Plan Execution"
+  - id: "gate-month"
+    type: gate
+    verdict_input: "plan_execution_month_verdict"
+    message: "Gate 6: Monthly checkpoint. Evidence: Progress and decisions reviewed; Constraints named"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "gate"
+    command: "sdd.gate"
+    input:
+      args: "complete stage Phase gate for Long-Horizon Plan Execution"
+  - id: "gate-gate"
+    type: gate
+    verdict_input: "plan_execution_gate_verdict"
+    message: "Gate 7: Phase gate. Evidence: Criteria evidenced; Decision recorded"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "refresh"
+    command: "sdd.plan-import"
+    input:
+      args: "complete stage Refresh and portfolio for Long-Horizon Plan Execution"
+  - id: "gate-refresh"
+    type: gate
+    verdict_input: "plan_execution_refresh_verdict"
+    message: "Gate 8: Refresh and portfolio. Evidence: Model refreshed; Progress preserved; Vault exported"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Long-Horizon Plan Execution"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "plan_execution_closeout_verdict"
+    message: "Gate 9: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort

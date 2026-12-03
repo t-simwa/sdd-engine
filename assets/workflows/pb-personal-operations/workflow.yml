@@ -1,0 +1,57 @@
+schema_version: "1.0"
+workflow:
+  id: "pb-personal-operations"
+  name: "Playbook: Personal Operations"
+  version: "2.0.0"
+  description: "Run a personal operating system for health, finances admin and relationships without medical or financial advice."
+steps:
+  - id: "baseline"
+    command: "sdd.assess-intake"
+    input:
+      args: "complete stage Baseline for Personal Operations"
+  - id: "gate-baseline"
+    type: gate
+    verdict_input: "personal_operations_baseline_verdict"
+    message: "Gate 1: Baseline. Evidence: Baseline recorded; Out-of-scope flagged"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "design"
+    command: "sdd.plan"
+    input:
+      args: "complete stage Design routines for Personal Operations"
+  - id: "gate-design"
+    type: gate
+    verdict_input: "personal_operations_design_verdict"
+    message: "Gate 2: Design routines. Evidence: Routines sustainable; Owners and times"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "execute"
+    command: "sdd.today"
+    input:
+      args: "complete stage Execute for Personal Operations"
+  - id: "gate-execute"
+    type: gate
+    verdict_input: "personal_operations_execute_verdict"
+    message: "Gate 3: Execute. Evidence: Actions recorded; Evidence per action"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "review"
+    command: "sdd.week"
+    input:
+      args: "complete stage Review for Personal Operations"
+  - id: "gate-review"
+    type: gate
+    verdict_input: "personal_operations_review_verdict"
+    message: "Gate 4: Review. Evidence: Trends reviewed; Adjustments made"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "escalate"
+    command: "sdd.bug-assess"
+    input:
+      args: "complete stage Escalate for Personal Operations"
+  - id: "gate-escalate"
+    type: gate
+    verdict_input: "personal_operations_escalate_verdict"
+    message: "Gate 5: Escalate. Evidence: Professional path named; No advice substituted"
+    options: [approve, reject]
+    on_reject: abort

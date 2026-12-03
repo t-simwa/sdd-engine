@@ -1,0 +1,57 @@
+schema_version: "1.0"
+workflow:
+  id: "pb-ai-llm-product"
+  name: "Playbook: AI / LLM Product"
+  version: "2.0.0"
+  description: "Ship an AI feature or agent with evaluations, red teaming, safety and cost controls."
+steps:
+  - id: "frame"
+    command: "sdd.assess-define"
+    input:
+      args: "complete stage Frame risk for AI / LLM Product"
+  - id: "gate-frame"
+    type: gate
+    verdict_input: "ai_llm_product_frame_verdict"
+    message: "Gate 1: Frame risk. Evidence: Intended use and limits; Non-AI alternative considered"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "specify"
+    command: "sdd.specify"
+    input:
+      args: "complete stage Specify and design for AI / LLM Product"
+  - id: "gate-specify"
+    type: gate
+    verdict_input: "ai_llm_product_specify_verdict"
+    message: "Gate 2: Specify and design. Evidence: Evaluation criteria defined; Human override path"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "evaluate"
+    command: "sdd.implement"
+    input:
+      args: "complete stage Evaluate and red team for AI / LLM Product"
+  - id: "gate-evaluate"
+    type: gate
+    verdict_input: "ai_llm_product_evaluate_verdict"
+    message: "Gate 3: Evaluate and red team. Evidence: Quality thresholds met; Injection and data-leak tests pass; Safety failures triaged"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "deploy"
+    command: "sdd.deploy"
+    input:
+      args: "complete stage Deploy with controls for AI / LLM Product"
+  - id: "gate-deploy"
+    type: gate
+    verdict_input: "ai_llm_product_deploy_verdict"
+    message: "Gate 4: Deploy with controls. Evidence: Cost and latency budgets; Fallback and rollback"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "monitor"
+    command: "sdd.operate"
+    input:
+      args: "complete stage Monitor and improve for AI / LLM Product"
+  - id: "gate-monitor"
+    type: gate
+    verdict_input: "ai_llm_product_monitor_verdict"
+    message: "Gate 5: Monitor and improve. Evidence: Quality and drift alerts; Review cadence"
+    options: [approve, reject]
+    on_reject: abort

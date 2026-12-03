@@ -1,0 +1,77 @@
+schema_version: "1.0"
+workflow:
+  id: "pb-incident-remediation"
+  name: "Playbook: Incident / Bug Remediation"
+  version: "2.0.0"
+  description: "Resolve a production incident or serious bug with evidence and a postmortem."
+steps:
+  - id: "setup"
+    command: "sdd.status"
+    input:
+      args: "complete stage Set up the workspace for Incident / Bug Remediation"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "incident_remediation_setup_verdict"
+    message: "Gate 1: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "assess"
+    command: "sdd.bug-assess"
+    input:
+      args: "complete stage Assess for Incident / Bug Remediation"
+  - id: "gate-assess"
+    type: gate
+    verdict_input: "incident_remediation_assess_verdict"
+    message: "Gate 2: Assess. Evidence: Reproduction recorded; Severity assigned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "contain"
+    command: "sdd.deploy"
+    input:
+      args: "complete stage Contain for Incident / Bug Remediation"
+  - id: "gate-contain"
+    type: gate
+    verdict_input: "incident_remediation_contain_verdict"
+    message: "Gate 3: Contain. Evidence: Impact stopped or bounded; Decision recorded"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "fix"
+    command: "sdd.bug-fix"
+    input:
+      args: "complete stage Fix for Incident / Bug Remediation"
+  - id: "gate-fix"
+    type: gate
+    verdict_input: "incident_remediation_fix_verdict"
+    message: "Gate 4: Fix. Evidence: Scope matches assessment; Regression test added"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "verify"
+    command: "sdd.bug-test"
+    input:
+      args: "complete stage Verify for Incident / Bug Remediation"
+  - id: "gate-verify"
+    type: gate
+    verdict_input: "incident_remediation_verify_verdict"
+    message: "Gate 5: Verify. Evidence: Reproduction passes; No new failures"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "postmortem"
+    command: "sdd.postmortem"
+    input:
+      args: "complete stage Postmortem for Incident / Bug Remediation"
+  - id: "gate-postmortem"
+    type: gate
+    verdict_input: "incident_remediation_postmortem_verdict"
+    message: "Gate 6: Postmortem. Evidence: Contributing causes named; Actions owned and dated"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Incident / Bug Remediation"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "incident_remediation_closeout_verdict"
+    message: "Gate 7: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort

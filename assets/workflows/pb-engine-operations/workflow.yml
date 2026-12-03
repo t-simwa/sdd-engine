@@ -1,0 +1,67 @@
+schema_version: "1.0"
+workflow:
+  id: "pb-engine-operations"
+  name: "Playbook: Engine Operations"
+  version: "2.0.0"
+  description: "Set up, customize, extend and retire the SDD engine itself; the meta playbook for full feature reachability."
+steps:
+  - id: "provision"
+    command: "sdd.init"
+    input:
+      args: "complete stage Provision for Engine Operations"
+  - id: "gate-provision"
+    type: gate
+    verdict_input: "engine_operations_provision_verdict"
+    message: "Gate 1: Provision. Evidence: Init clean; Integration recorded; Doctor passes"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "compose"
+    command: "sdd.extension"
+    input:
+      args: "complete stage Compose for Engine Operations"
+  - id: "gate-compose"
+    type: gate
+    verdict_input: "engine_operations_compose_verdict"
+    message: "Gate 2: Compose. Evidence: Components reviewed; Composition resolves; No unread hooks"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "automate"
+    command: "sdd.workflow"
+    input:
+      args: "complete stage Automate for Engine Operations"
+  - id: "gate-automate"
+    type: gate
+    verdict_input: "engine_operations_automate_verdict"
+    message: "Gate 3: Automate. Evidence: Shell steps approved; Custom code trusted explicitly; Hooks surfaced"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "sources"
+    command: "sdd.catalog"
+    input:
+      args: "complete stage Sources and auth for Engine Operations"
+  - id: "gate-sources"
+    type: gate
+    verdict_input: "engine_operations_sources_verdict"
+    message: "Gate 4: Sources and auth. Evidence: Only trusted catalogs; Credentials host-scoped"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "author"
+    command: "sdd.playbook-start"
+    input:
+      args: "complete stage Author playbooks for Engine Operations"
+  - id: "gate-author"
+    type: gate
+    verdict_input: "engine_operations_author_verdict"
+    message: "Gate 5: Author playbooks. Evidence: Stages and gates valid; No duplicate ids"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "retire"
+    command: "sdd.upgrade"
+    input:
+      args: "complete stage Retire for Engine Operations"
+  - id: "gate-retire"
+    type: gate
+    verdict_input: "engine_operations_retire_verdict"
+    message: "Gate 6: Retire. Evidence: Modified files preserved; Specs retained or archived; Exit recorded"
+    options: [approve, reject]
+    on_reject: abort

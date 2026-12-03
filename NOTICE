@@ -1,0 +1,14 @@
+SDD Engine
+Copyright (c) 2026 Ted Simwa
+
+This project vendors templates, command prompts, scripts, extensions, presets,
+workflows, bundles and catalog listings from GitHub Spec Kit
+(https://github.com/github/spec-kit) at commit
+f61648db96b5ac5eb65a54577865dafc2c830a7c, which is licensed under the MIT
+License, Copyright GitHub, Inc.
+
+Vendored files retain their original MIT terms. Local engine code under
+src/sdd_engine, tests and tooling is original to this project.
+
+Catalog listings are pointers, not audits. Third-party components execute code
+and hooks; review before installing.

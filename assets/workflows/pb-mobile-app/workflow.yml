@@ -1,0 +1,67 @@
+schema_version: "1.0"
+workflow:
+  id: "pb-mobile-app"
+  name: "Playbook: Mobile App Delivery"
+  version: "2.0.0"
+  description: "Ship a mobile app through store review with privacy, accessibility and release discipline."
+steps:
+  - id: "specify"
+    command: "sdd.specify"
+    input:
+      args: "complete stage Specify for Mobile App Delivery"
+  - id: "gate-specify"
+    type: gate
+    verdict_input: "mobile_app_specify_verdict"
+    message: "Gate 1: Specify. Evidence: Platform scope fixed; Permissions justified"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "build"
+    command: "sdd.implement"
+    input:
+      args: "complete stage Build for Mobile App Delivery"
+  - id: "gate-build"
+    type: gate
+    verdict_input: "mobile_app_build_verdict"
+    message: "Gate 2: Build. Evidence: Core journeys work offline; Tests pass"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "quality"
+    command: "sdd.bug-test"
+    input:
+      args: "complete stage Device and accessibility QA for Mobile App Delivery"
+  - id: "gate-quality"
+    type: gate
+    verdict_input: "mobile_app_quality_verdict"
+    message: "Gate 3: Device and accessibility QA. Evidence: Oldest and newest OS tested; Screen reader journeys pass; Touch targets and contrast pass"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "privacy"
+    command: "sdd.security-review"
+    input:
+      args: "complete stage Privacy and store compliance for Mobile App Delivery"
+  - id: "gate-privacy"
+    type: gate
+    verdict_input: "mobile_app_privacy_verdict"
+    message: "Gate 4: Privacy and store compliance. Evidence: Declarations match collection; Deletion path exists"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "release"
+    command: "sdd.deploy"
+    input:
+      args: "complete stage Release for Mobile App Delivery"
+  - id: "gate-release"
+    type: gate
+    verdict_input: "mobile_app_release_verdict"
+    message: "Gate 5: Release. Evidence: Signed and versioned; Staged rollout set; Crash reporting symbols uploaded"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "operate"
+    command: "sdd.operate"
+    input:
+      args: "complete stage Operate for Mobile App Delivery"
+  - id: "gate-operate"
+    type: gate
+    verdict_input: "mobile_app_operate_verdict"
+    message: "Gate 6: Operate. Evidence: Crash/ANR thresholds; Update cadence owned"
+    options: [approve, reject]
+    on_reject: abort
