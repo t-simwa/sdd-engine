@@ -5,6 +5,11 @@ project adheres to Semantic Versioning.
 
 ## [Unreleased]
 
+### Added
+
+- Complete handbook in Markdown and PDF: 23 chapters covering every mode, playbook and stage, with worked examples, security, troubleshooting, migration and internals. See `docs/guide/` and `guide/sdd-engine-handbook.pdf`.
+- `doc pdf --text <md> --output <pdf>` command.
+
 ## [1.0.0] - 2026-12-03
 
 ### Added

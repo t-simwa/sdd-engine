@@ -3150,6 +3150,96 @@ def plan_metrics_set(folder: Path, name: str, value: float, note: str | None = N
     return entry
 
 
+def markdown_to_pdf(src: Path, out: Path) -> dict:
+    """Render a single markdown file to PDF with reportlab."""
+    try:
+        from reportlab.lib import colors
+        from reportlab.lib.pagesizes import A4
+        from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+        from reportlab.lib.units import mm
+        from reportlab.platypus import (
+            Paragraph,
+            Preformatted,
+            SimpleDocTemplate,
+            Spacer,
+            Table,
+            TableStyle,
+        )
+    except ImportError:
+        die("reportlab is required for PDF rendering")
+    styles = getSampleStyleSheet()
+    body = ParagraphStyle("body", parent=styles["BodyText"], fontSize=9.5, leading=13)
+    small = ParagraphStyle("small", parent=body, fontSize=8, leading=10)
+    doc = SimpleDocTemplate(
+        str(out),
+        pagesize=A4,
+        leftMargin=18 * mm,
+        rightMargin=18 * mm,
+        topMargin=18 * mm,
+        bottomMargin=18 * mm,
+        title=src.stem,
+    )
+    story = []
+    lines = read_text(src).splitlines()
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        if line.startswith("```"):
+            buf = []
+            i += 1
+            while i < len(lines) and not lines[i].startswith("```"):
+                buf.append(lines[i])
+                i += 1
+            story.append(Preformatted("\n".join(buf), body))
+            story.append(Spacer(1, 4))
+            i += 1
+            continue
+        if (
+            line.startswith("|")
+            and i + 1 < len(lines)
+            and set(lines[i + 1].replace("|", "").replace(" ", "")) <= {"-", ":"}
+        ):
+            rows, i = _table_rows(lines, i)
+            if rows:
+                data = [[Paragraph(_md_inline(c), small) for c in row] for row in rows]
+                table = Table(data, repeatRows=1)
+                table.setStyle(
+                    TableStyle(
+                        [
+                            ("GRID", (0, 0), (-1, -1), 0.25, colors.grey),
+                            ("BACKGROUND", (0, 0), (-1, 0), colors.whitesmoke),
+                            ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                        ]
+                    )
+                )
+                story.append(table)
+                story.append(Spacer(1, 6))
+            continue
+        m = re.match(r"^(#{1,4})\s+(.*)", line)
+        if m:
+            level = len(m.group(1))
+            story.append(Paragraph(_md_inline(m.group(2)), styles[f"Heading{min(level, 3)}"]))
+            story.append(Spacer(1, 4))
+            i += 1
+            continue
+        if re.match(r"^\s*[-*]\s+", line):
+            text_ = re.sub(r"^\s*[-*]\s+", "", line)
+            story.append(Paragraph("• " + _md_inline(text_), body))
+            i += 1
+            continue
+        if line.strip().startswith(">"):
+            story.append(Paragraph("<i>" + _md_inline(line.strip()[1:].strip()) + "</i>", body))
+            i += 1
+            continue
+        if line.strip():
+            story.append(Paragraph(_md_inline(line), body))
+        else:
+            story.append(Spacer(1, 5))
+        i += 1
+    doc.build(story)
+    return {"pdf": str(out), "bytes": out.stat().st_size}
+
+
 def _backup(folder: Path, path: Path) -> Path:
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     dest = _sdd_dir(folder) / "backups" / stamp / path.name
@@ -3626,6 +3716,13 @@ def build_parser():
     x = ps.add_parser("stages")
     x.add_argument("--path", default=".")
 
+    p = sub.add_parser("doc")
+    add_common(p)
+    ds = p.add_subparsers(dest="doc_action")
+    x = ds.add_parser("pdf")
+    x.add_argument("--text", required=True)
+    x.add_argument("--output")
+
     p = sub.add_parser("plan")
     add_common(p)
     p.add_argument("folder", nargs="?", default=".")
@@ -3811,6 +3908,14 @@ def main(argv=None) -> int:
             return EXIT_OK
         die(f"unknown playbook action: {action}")
 
+    if args.cmd == "doc" and args.doc_action == "pdf":
+        src = Path(args.text).expanduser().resolve()
+        if not src.is_file():
+            die(f"markdown file not found: {src}")
+        out = Path(args.output).expanduser().resolve() if args.output else src.with_suffix(".pdf")
+        emit(markdown_to_pdf(src, out), True)
+        return EXIT_OK
+
     if args.cmd == "plan":
         folder = Path(getattr(args, "folder", ".")).expanduser().resolve()
         action = args.action
@@ -3878,6 +3983,18 @@ def main(argv=None) -> int:
                 emit(plan_doc_sync(folder, args.phase, args.yes), True)
             elif args.doc_action == "render":
                 emit(plan_doc_render(folder, args.phase, not args.no_pdf), True)
+            elif args.doc_action == "pdf":
+                if not args.text:
+                    die("doc pdf requires --text <markdown-file>")
+                src = Path(args.text).expanduser().resolve()
+                if not src.is_file():
+                    die(f"markdown file not found: {src}")
+                out = (
+                    Path(args.output).expanduser().resolve()
+                    if args.output
+                    else src.with_suffix(".pdf")
+                )
+                emit(markdown_to_pdf(src, out), True)
             else:
                 st = plan_load(folder)
                 entry = {"text": args.text or "", "at": now()}

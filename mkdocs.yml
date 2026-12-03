@@ -5,10 +5,33 @@ theme:
   name: material
 nav:
   - Home: index.md
+  - Handbook:
+      - Contents: guide/00-index.md
+      - Getting started: guide/01-getting-started.md
+      - Concepts: guide/02-concepts.md
+      - Launcher: guide/03-launcher.md
+      - CLI reference: guide/04-cli-reference.md
+      - Process modes: guide/05-process-modes.md
+      - Project and customization: guide/06-project-and-customization.md
+      - Plan execution: guide/07-plan-execution.md
+      - Playbooks overview: guide/08-playbooks-overview.md
+      - Software playbooks: guide/09-software-playbooks.md
+      - Business playbooks: guide/10-business-playbooks.md
+      - Plan playbooks: guide/11-plan-playbooks.md
+      - Research playbook: guide/12-research-playbooks.md
+      - Writing playbooks: guide/13-writing-playbooks.md
+      - Data playbooks: guide/14-data-playbooks.md
+      - Security playbooks: guide/15-security-playbooks.md
+      - Career and automation: guide/16-career-automation-playbooks.md
+      - Worked examples: guide/17-worked-examples.md
+      - Security model: guide/18-security-model.md
+      - Troubleshooting: guide/19-troubleshooting-faq.md
+      - Migration: guide/20-migration-upgrade.md
+      - Engine internals: guide/21-engine-internals.md
+      - Appendices: guide/22-appendices.md
   - Architecture: architecture.md
   - Threat model: threat-model.md
   - Releasing: RELEASING.md
   - ADRs:
       - Repository standards: adr/0001-repository-standards.md
       - Guarded auto-sync: adr/0002-guarded-auto-sync.md
-  - Playbooks: playbooks.md
