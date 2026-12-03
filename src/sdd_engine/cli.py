@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """SDD Engine - a Kilo-native, dependency-free reimplementation of GitHub Spec Kit.
 
 Stdlib only. Manages project scaffolds, template composition, extensions,
@@ -2223,9 +2223,7 @@ def _sync_state(pb: dict, st: dict) -> bool:
     }
     old_stages = st.get("stages") or []
     old_current = int(st.get("current", 0))
-    current_id = (
-        old_stages[old_current]["id"] if old_current < len(old_stages) else None
-    )
+    current_id = old_stages[old_current]["id"] if old_current < len(old_stages) else None
     by_id = {}
     for old in old_stages:
         sid = aliases.get(old.get("id"), old.get("id"))
@@ -2334,7 +2332,9 @@ def _save_research(path: Path, pid: str, sid: str, data: dict) -> None:
         lines.append("- None recorded")
     lines += ["", "## Findings", ""]
     lines += [f"- {f}" for f in data.get("findings", [])] or ["- None recorded"]
-    (_stage_dir(path, pid, sid) / "research.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (_stage_dir(path, pid, sid) / "research.md").write_text(
+        "\n".join(lines) + "\n", encoding="utf-8"
+    )
 
 
 def _stage_progress(stage: dict, answers: dict, research: dict | None = None) -> dict:
@@ -2503,7 +2503,9 @@ def playbook_answer(
     idx = int(st.get("current", 0))
     if idx == index:
         stage_state = st["stages"][idx]
-        stage_state["inputs"] = _stage_progress(stage, answers, _load_research(path, pid, stage["id"]))
+        stage_state["inputs"] = _stage_progress(
+            stage, answers, _load_research(path, pid, stage["id"])
+        )
         stage_state["last_activity"] = now()
         st["updated_at"] = now()
         write_json(_pb_state(path, pid), st)
@@ -4203,9 +4205,7 @@ def build_parser():
     x = ps.add_parser("research")
     x.add_argument("id")
     x.add_argument("--stage", required=True)
-    x.add_argument(
-        "--status", choices=["not-started", "in-progress", "complete"], default=None
-    )
+    x.add_argument("--status", choices=["not-started", "in-progress", "complete"], default=None)
     x.add_argument("--query", action="append", default=[])
     x.add_argument("--source", action="append", default=[])
     x.add_argument("--title")

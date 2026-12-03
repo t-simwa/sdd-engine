@@ -97,12 +97,13 @@ def test_answer_is_resumable_after_partial_capture(project: Path):
     )
     resumed = run_sdd("playbook", "resume", "product-zero-to-one", root=project)
     assert resumed["progress"]["answered"] == 2
-    assert first["id"] in resumed["progress"]["deferred"] + [
-        q for q in resumed["questions"] if q["id"] == first["id"]
-    ] or resumed["progress"]["answered"] == 2
-    answers = json.loads(
-        (Path(resumed["resume_with"])).read_text(encoding="utf-8")
-    )["answers"]
+    assert (
+        first["id"]
+        in resumed["progress"]["deferred"]
+        + [q for q in resumed["questions"] if q["id"] == first["id"]]
+        or resumed["progress"]["answered"] == 2
+    )
+    answers = json.loads((Path(resumed["resume_with"])).read_text(encoding="utf-8"))["answers"]
     assert answers[first["id"]]["values"] == ["Reduce reconciliation time by 50%"]
     assert answers[second["id"]]["choice"] == "deferred"
     assert answers[second["id"]]["note"] == "Validate with three more interviews."
