@@ -25,6 +25,16 @@ steps:
     message: "Gate 2: Set up the workspace. Evidence: Project initialized; Active feature recorded; Template stack resolves"
     options: [approve, reject]
     on_reject: abort
+  - id: "setup"
+    command: "sdd.init"
+    input:
+      args: "complete stage Set up the workspace for Mobile App Delivery"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "mobile_app_setup_verdict"
+    message: "Gate 3: Set up the workspace. Evidence: Project initialized; Active feature recorded; Template stack resolves"
+    options: [approve, reject]
+    on_reject: abort
   - id: "specify"
     command: "sdd.specify"
     input:
@@ -32,7 +42,7 @@ steps:
   - id: "gate-specify"
     type: gate
     verdict_input: "mobile_app_specify_verdict"
-    message: "Gate 3: Specify. Evidence: Platform scope fixed; Permissions justified"
+    message: "Gate 4: Specify. Evidence: Platform scope fixed; Permissions justified"
     options: [approve, reject]
     on_reject: abort
   - id: "build"
@@ -42,7 +52,7 @@ steps:
   - id: "gate-build"
     type: gate
     verdict_input: "mobile_app_build_verdict"
-    message: "Gate 4: Build. Evidence: Core journeys work offline; Tests pass"
+    message: "Gate 5: Build. Evidence: Core journeys work offline; Tests pass"
     options: [approve, reject]
     on_reject: abort
   - id: "quality"
@@ -52,7 +62,7 @@ steps:
   - id: "gate-quality"
     type: gate
     verdict_input: "mobile_app_quality_verdict"
-    message: "Gate 5: Device and accessibility QA. Evidence: Oldest and newest OS tested; Screen reader journeys pass; Touch targets and contrast pass"
+    message: "Gate 6: Device and accessibility QA. Evidence: Oldest and newest OS tested; Screen reader journeys pass; Touch targets and contrast pass"
     options: [approve, reject]
     on_reject: abort
   - id: "privacy"
@@ -62,7 +72,7 @@ steps:
   - id: "gate-privacy"
     type: gate
     verdict_input: "mobile_app_privacy_verdict"
-    message: "Gate 6: Privacy and store compliance. Evidence: Declarations match collection; Deletion path exists"
+    message: "Gate 7: Privacy and store compliance. Evidence: Declarations match collection; Deletion path exists"
     options: [approve, reject]
     on_reject: abort
   - id: "release"
@@ -72,7 +82,7 @@ steps:
   - id: "gate-release"
     type: gate
     verdict_input: "mobile_app_release_verdict"
-    message: "Gate 7: Release. Evidence: Signed and versioned; Staged rollout set; Crash reporting symbols uploaded"
+    message: "Gate 8: Release. Evidence: Signed and versioned; Staged rollout set; Crash reporting symbols uploaded"
     options: [approve, reject]
     on_reject: abort
   - id: "operate"
@@ -82,17 +92,7 @@ steps:
   - id: "gate-operate"
     type: gate
     verdict_input: "mobile_app_operate_verdict"
-    message: "Gate 8: Operate. Evidence: Crash/ANR thresholds; Update cadence owned"
-    options: [approve, reject]
-    on_reject: abort
-  - id: "closeout"
-    command: "sdd.doc"
-    input:
-      args: "complete stage Close out and hand over for Mobile App Delivery"
-  - id: "gate-closeout"
-    type: gate
-    verdict_input: "mobile_app_closeout_verdict"
-    message: "Gate 9: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 9: Operate. Evidence: Crash/ANR thresholds; Update cadence owned"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -103,5 +103,25 @@ steps:
     type: gate
     verdict_input: "mobile_app_closeout_verdict"
     message: "Gate 10: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Mobile App Delivery"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "mobile_app_closeout_verdict"
+    message: "Gate 11: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Mobile App Delivery"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "mobile_app_closeout_verdict"
+    message: "Gate 12: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort

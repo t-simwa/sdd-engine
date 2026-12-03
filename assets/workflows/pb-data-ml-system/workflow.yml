@@ -35,6 +35,16 @@ steps:
     message: "Gate 3: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
     options: [approve, reject]
     on_reject: abort
+  - id: "setup"
+    command: "sdd.status"
+    input:
+      args: "complete stage Set up the workspace for Data / ML System"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "data_ml_system_setup_verdict"
+    message: "Gate 4: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
+    options: [approve, reject]
+    on_reject: abort
   - id: "frame"
     command: "sdd.assess-define"
     input:
@@ -42,7 +52,7 @@ steps:
   - id: "gate-frame"
     type: gate
     verdict_input: "data_ml_system_frame_verdict"
-    message: "Gate 4: Frame and baseline. Evidence: Metric and threshold fixed; Baseline exists"
+    message: "Gate 5: Frame and baseline. Evidence: Metric and threshold fixed; Baseline exists"
     options: [approve, reject]
     on_reject: abort
   - id: "data"
@@ -52,7 +62,7 @@ steps:
   - id: "gate-data"
     type: gate
     verdict_input: "data_ml_system_data_verdict"
-    message: "Gate 5: Data and splits. Evidence: Leakage checked; Splits reproducible"
+    message: "Gate 6: Data and splits. Evidence: Leakage checked; Splits reproducible"
     options: [approve, reject]
     on_reject: abort
   - id: "experiment"
@@ -62,7 +72,7 @@ steps:
   - id: "gate-experiment"
     type: gate
     verdict_input: "data_ml_system_experiment_verdict"
-    message: "Gate 6: Experiment. Evidence: Every run tracked; Eval routine fixed"
+    message: "Gate 7: Experiment. Evidence: Every run tracked; Eval routine fixed"
     options: [approve, reject]
     on_reject: abort
   - id: "evaluate"
@@ -72,7 +82,7 @@ steps:
   - id: "gate-evaluate"
     type: gate
     verdict_input: "data_ml_system_evaluate_verdict"
-    message: "Gate 7: Evaluate. Evidence: Thresholds met on holdout; Slice analysis done"
+    message: "Gate 8: Evaluate. Evidence: Thresholds met on holdout; Slice analysis done"
     options: [approve, reject]
     on_reject: abort
   - id: "deploy"
@@ -82,7 +92,7 @@ steps:
   - id: "gate-deploy"
     type: gate
     verdict_input: "data_ml_system_deploy_verdict"
-    message: "Gate 8: Deploy. Evidence: Staging parity; Rollback ready"
+    message: "Gate 9: Deploy. Evidence: Staging parity; Rollback ready"
     options: [approve, reject]
     on_reject: abort
   - id: "monitor"
@@ -92,17 +102,7 @@ steps:
   - id: "gate-monitor"
     type: gate
     verdict_input: "data_ml_system_monitor_verdict"
-    message: "Gate 9: Monitor. Evidence: Drift alerts; Retraining path"
-    options: [approve, reject]
-    on_reject: abort
-  - id: "closeout"
-    command: "sdd.doc"
-    input:
-      args: "complete stage Close out and hand over for Data / ML System"
-  - id: "gate-closeout"
-    type: gate
-    verdict_input: "data_ml_system_closeout_verdict"
-    message: "Gate 10: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 10: Monitor. Evidence: Drift alerts; Retraining path"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -123,5 +123,25 @@ steps:
     type: gate
     verdict_input: "data_ml_system_closeout_verdict"
     message: "Gate 12: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Data / ML System"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "data_ml_system_closeout_verdict"
+    message: "Gate 13: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Data / ML System"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "data_ml_system_closeout_verdict"
+    message: "Gate 14: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort

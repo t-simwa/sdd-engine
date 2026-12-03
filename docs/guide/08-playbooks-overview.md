@@ -1,7 +1,7 @@
 # 8. Playbooks overview
 
 A playbook is a start-to-finish workflow. Every stage ends with a gate; every gate needs evidence.
-27 playbooks cover 304 stages.
+27 playbooks cover 360 stages.
 
 ## 8.1 Shape
 

@@ -2298,6 +2298,7 @@ def _load_research(path: Path, pid: str, sid: str) -> dict:
     data.setdefault("sources", [])
     data.setdefault("findings", [])
     data.setdefault("brief", "")
+    data.setdefault("questions", {})
     return data
 
 
@@ -2330,6 +2331,27 @@ def _save_research(path: Path, pid: str, sid: str, data: dict) -> None:
             lines.append(f"- [{title}]({url}){suffix}" if url else f"- {title}{suffix}")
     else:
         lines.append("- None recorded")
+    lines += ["", "## Question research", ""]
+    question_research = data.get("questions", {})
+    if question_research:
+        for qid, entry in question_research.items():
+            lines.append(f"### {qid}")
+            lines.append("")
+            lines.append(f"Status: {entry.get('status', 'not-started')}")
+            if entry.get("brief"):
+                lines.append("")
+                lines.append(entry["brief"])
+            if entry.get("options"):
+                lines += ["", "Options:"]
+                for option in entry["options"]:
+                    rec = " (Recommended)" if option.get("recommended") else ""
+                    lines.append(f"- {option['label']}{rec}: {option.get('description', '')}")
+            if entry.get("sources"):
+                lines += ["", "Sources:"]
+                lines += [f"- {url}" for url in entry["sources"]]
+            lines.append("")
+    else:
+        lines.append("- None recorded")
     lines += ["", "## Findings", ""]
     lines += [f"- {f}" for f in data.get("findings", [])] or ["- None recorded"]
     (_stage_dir(path, pid, sid) / "research.md").write_text(
@@ -2344,12 +2366,17 @@ def _stage_progress(stage: dict, answers: dict, research: dict | None = None) ->
     missing = []
     for q in required:
         entry = recorded.get(q["id"])
-        if not entry or entry.get("choice") == "unknown":
+        if not entry or entry.get("choice") in ("unknown", "research"):
             missing.append(q["id"])
-    answered = sum(1 for q in questions if q["id"] in recorded)
+    answered = sum(
+        1
+        for q in questions
+        if q["id"] in recorded and recorded[q["id"]].get("choice") != "research"
+    )
     deferred = [qid for qid, a in recorded.items() if a.get("choice") == "deferred"]
     unknown = [qid for qid, a in recorded.items() if a.get("choice") == "unknown"]
     decisions = [qid for qid, a in recorded.items() if a.get("choice") == "decide"]
+    research_pending = [qid for qid, a in recorded.items() if a.get("choice") == "research"]
     return {
         "total": len(questions),
         "answered": answered,
@@ -2359,6 +2386,7 @@ def _stage_progress(stage: dict, answers: dict, research: dict | None = None) ->
         "deferred": deferred,
         "unknown": unknown,
         "needs_decision": decisions,
+        "research_pending": research_pending,
         "complete": not missing,
     }
 
@@ -2428,6 +2456,123 @@ def _next_step_prompt(pb: dict, index: int, stage: dict, progress: dict, researc
     }
 
 
+def _question_tool_option(option: dict) -> dict:
+    label = option.get("label") or option.get("value", "")
+    if option.get("recommended"):
+        label += " (Recommended)"
+    return {
+        "label": label,
+        "description": option.get("description")
+        or "Choose this when it matches the evidence for this question.",
+    }
+
+
+def _question_tool_question(question: dict) -> dict:
+    return {
+        "question": question["prompt"],
+        "header": (question.get("section") or "Stage input")[:30],
+        "options": [_question_tool_option(o) for o in question.get("options", [])],
+        "multiple": bool(question.get("multiple", False)),
+    }
+
+
+def _research_request(stage: dict, question: dict) -> dict:
+    spec = question.get("research") or {}
+    queries = list(spec.get("queries", []))
+    if question["id"].replace("-", " ") not in queries:
+        queries.append(question["id"].replace("-", " "))
+    return {
+        "stage": stage["id"],
+        "question": question["id"],
+        "objective": spec.get("objective") or question["prompt"],
+        "queries": queries,
+        "source_types": spec.get("source_types", []),
+        "deliverable": spec.get("deliverable")
+        or "Cited findings and recommended options with plain-language descriptions.",
+        "record_with": (
+            f"sdd playbook research {stage['id']} --stage {stage['id']} "
+            f"--question {question['id']} --status complete "
+            f'--option "Label|Plain-language description" --finding "..." --source "..."'
+        ),
+        "then": "Present cited recommendations, include the researched options, and ask this question with the question tool.",
+    }
+
+
+def _researched_question(stage: dict, research: dict) -> dict | None:
+    entries = research.get("questions") or {}
+    for question in stage.get("questions", []):
+        if not entries.get(question["id"], {}).get("status") == "complete":
+            return question
+        if entries[question["id"]].get("options"):
+            continue
+        return question
+    return None
+
+
+def _apply_researched_options(stage: dict, research: dict) -> None:
+    entries = research.get("questions") or {}
+    for question in stage.get("questions", []):
+        entry = entries.get(question["id"]) or {}
+        if entry.get("status") != "complete" or not entry.get("options"):
+            continue
+        current = {o["value"]: o for o in question.get("options", [])}
+        merged = []
+        for option in entry["options"]:
+            question_option = {
+                "value": option.get("value") or option["label"].lower().replace(" ", "-"),
+                "label": option["label"],
+                "description": option.get("description", ""),
+                "recommended": bool(option.get("recommended")),
+            }
+            current[question_option["value"]] = question_option
+        for option in current.values():
+            merged.append(option)
+        question["options"] = merged
+        question["researched"] = True
+
+
+def _question_batches(stage: dict, answers: dict, batch_size: int = 3) -> list:
+    recorded = answers.get("answers", {})
+    pending = [q for q in stage.get("questions", []) if q["id"] not in recorded]
+    batches = []
+    for i in range(0, len(pending), batch_size):
+        chunk = pending[i : i + batch_size]
+        batches.append(
+            {
+                "stage": stage["id"],
+                "batch": i // batch_size + 1,
+                "question_count": len(chunk),
+                "question_tool": {"questions": [_question_tool_question(q) for q in chunk]},
+            }
+        )
+    return batches
+
+
+def _next_interview_question(stage: dict, answers: dict, research: dict) -> dict | None:
+    recorded = answers.get("answers", {})
+    entries = research.get("questions") or {}
+    for question in stage.get("questions", []):
+        if question["id"] in recorded:
+            continue
+        entry = entries.get(question["id"]) or {}
+        if question.get("research_before_ask") and entry.get("status") != "complete":
+            return {
+                "research_required": True,
+                "question": question["id"],
+                "prompt": question["prompt"],
+                "research_request": _research_request(stage, question),
+                "question_tool": None,
+            }
+        return {
+            "research_required": False,
+            "question": question["id"],
+            "prompt": question["prompt"],
+            "research_request": None,
+            "question_tool": _question_tool_question(question),
+        }
+    return None
+
+
 def playbook_interview(path: Path, pid: str, stage_ref: str | None = None) -> dict:
     pb = playbook_show(pid, path)
     st = playbook_load(path, pid)
@@ -2437,7 +2582,17 @@ def playbook_interview(path: Path, pid: str, stage_ref: str | None = None) -> di
     stage = pb["stages"][index]
     answers = _load_answers(path, pid, stage["id"])
     research = _load_research(path, pid, stage["id"])
+    _apply_researched_options(stage, research)
     progress = _stage_progress(stage, answers, research)
+    batches = _question_batches(stage, answers)
+    next_interview = _next_interview_question(stage, answers, research)
+    research_requests = [
+        _research_request(stage, question)
+        for question in stage.get("questions", [])
+        if question["id"] not in answers.get("answers", {})
+        and question.get("research_before_ask")
+        and (research.get("questions") or {}).get(question["id"], {}).get("status") != "complete"
+    ]
     return {
         "playbook": pid,
         "stage": {
@@ -2460,6 +2615,9 @@ def playbook_interview(path: Path, pid: str, stage_ref: str | None = None) -> di
             "path": str(_stage_dir(path, pid, stage["id"]) / "research.md"),
         },
         "questions": stage.get("questions", []),
+        "question_batches": batches,
+        "next_interview_question": next_interview,
+        "research_requests": research_requests,
         "brainstorm": stage.get("brainstorm", []),
         "next_question": _next_step_prompt(pb, index, stage, progress, research),
     }
@@ -2517,6 +2675,7 @@ def playbook_answer(
         "choice": choice,
         "progress": progress,
         "status_update": _stage_status_update(pb, index, stage, progress, research),
+        "research_request": _research_request(stage, q) if choice == "research" else None,
         "next_question": _next_step_prompt(pb, index, stage, progress, research),
     }
 
@@ -2532,6 +2691,8 @@ def playbook_research(
     published: str | None,
     findings: list,
     brief: str | None,
+    question_id: str | None = None,
+    options: list | None = None,
 ) -> dict:
     pb = playbook_show(pid, path)
     index = _stage_ref(pb, stage_ref)
@@ -2555,6 +2716,33 @@ def playbook_research(
             research["findings"].append(finding)
     if brief is not None:
         research["brief"] = brief
+    if question_id:
+        entry = research["questions"].setdefault(
+            question_id,
+            {"status": "not-started", "queries": [], "sources": [], "findings": [], "options": []},
+        )
+        entry["status"] = status or "complete"
+        for query in queries:
+            if query not in entry["queries"]:
+                entry["queries"].append(query)
+        for url in sources:
+            if url not in entry["sources"]:
+                entry["sources"].append(url)
+        for finding in findings:
+            if finding not in entry["findings"]:
+                entry["findings"].append(finding)
+        if brief is not None:
+            entry["brief"] = brief
+        for raw in options:
+            label, _, desc = raw.partition("|")
+            option = {
+                "value": re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-"),
+                "label": label,
+                "description": desc or f"{label}. Chosen from cited research for this question.",
+                "recommended": False,
+            }
+            if not any(o["value"] == option["value"] for o in entry["options"]):
+                entry["options"].append(option)
     if research["status"] == "not-started" and (queries or sources or findings or brief):
         research["status"] = "in-progress"
     _save_research(path, pid, stage["id"], research)
@@ -2574,6 +2762,7 @@ def playbook_research(
             "queries": len(research["queries"]),
             "sources": len(research["sources"]),
             "findings": len(research["findings"]),
+            "questions": len(research.get("questions", {})),
             "path": str(_stage_dir(path, pid, stage["id"]) / "research.md"),
         },
         "progress": progress,
@@ -2599,6 +2788,7 @@ def playbook_resume(path: Path, pid: str, stage_ref: str | None = None) -> dict:
     stage = pb["stages"][index]
     answers = _load_answers(path, pid, stage["id"])
     research = _load_research(path, pid, stage["id"])
+    _apply_researched_options(stage, research)
     progress = _stage_progress(stage, answers, research)
     return {
         "playbook": pid,
@@ -2615,6 +2805,16 @@ def playbook_resume(path: Path, pid: str, stage_ref: str | None = None) -> dict:
         "status_update": _stage_status_update(pb, index, stage, progress, research),
         "resume_with": str(_stage_dir(path, pid, stage["id"]) / "answers.json"),
         "questions": stage.get("questions", []),
+        "question_batches": _question_batches(stage, answers),
+        "next_interview_question": _next_interview_question(stage, answers, research),
+        "research_requests": [
+            _research_request(stage, question)
+            for question in stage.get("questions", [])
+            if question["id"] not in answers.get("answers", {})
+            and question.get("research_before_ask")
+            and (research.get("questions") or {}).get(question["id"], {}).get("status")
+            != "complete"
+        ],
         "brainstorm": stage.get("brainstorm", []),
         "next_question": _next_step_prompt(pb, index, stage, progress, research),
     }
@@ -2660,6 +2860,9 @@ def playbook_start(pid: str, path: Path, params: dict) -> dict:
         "status_update": view["status_update"],
         "research": view["research"],
         "question_count": len(view["questions"]),
+        "question_batches": view["question_batches"],
+        "next_interview_question": view["next_interview_question"],
+        "research_requests": view["research_requests"],
         "next_question": view["next_question"],
     }
 
@@ -2967,7 +3170,7 @@ def parse_phase_doc(path: Path) -> dict:
             continue
         if line.startswith("### "):
             subsection = line[4:].strip()
-            wm = re.match(r"Week\s+(\d+)\s*[—–-]\s*(.*)", subsection)
+            wm = re.match(r"Week\s+(\d+)\s*[^\w\s]+\s*(.*)", subsection)
             if wm:
                 week_no = int(wm.group(1))
                 rows, i2 = _find_table(lines, i + 1)
@@ -3073,7 +3276,7 @@ def parse_projects(path: Path) -> list:
     projects = []
     current = None
     for i, line in enumerate(lines):
-        m = re.match(r"^##\s+\d+\.\s+(F\d+)\s*[—-]\s*(.+)", line)
+        m = re.match(r"^##\s+\d+\.\s+(F\d+)\s*[^\w\s]+\s*(.+)", line)
         if m:
             current = {
                 "id": m.group(1),
@@ -3295,7 +3498,7 @@ def plan_today(
         "context_file": str(_sdd_dir(folder) / "context" / "current.md"),
         "progress": {"done": sum(1 for t in tasks if t["done"]), "total": len(tasks)},
     }
-    context = [f"# {phase['title']} — Week {cur['week']}, Day {cur['day']}", ""]
+    context = [f"# {phase['title']} â€” Week {cur['week']}, Day {cur['day']}", ""]
     if week.get("title"):
         context.append(f"**Week theme:** {week['title']}")
     context.append("")
@@ -3391,7 +3594,7 @@ def plan_month(folder: Path) -> dict:
     cur = st["cursor"]
     phase = _phase_by_number(model, cur["phase"])
     lines = [
-        f"# Phase {phase['number']} — monthly checkpoint",
+        f"# Phase {phase['number']} â€” monthly checkpoint",
         "",
         f"**Phase:** {phase['title']}",
         f"**Cursor:** week {cur['week']}, day {cur['day']}",
@@ -3402,7 +3605,7 @@ def plan_month(folder: Path) -> dict:
         wdone = sum(1 for t in week["tasks"] if st["tasks"].get(t["id"], {}).get("done"))
         total += len(week["tasks"])
         done += wdone
-        lines.append(f"- Week {week['number']}: {wdone}/{len(week['tasks'])} — {week['title']}")
+        lines.append(f"- Week {week['number']}: {wdone}/{len(week['tasks'])} â€” {week['title']}")
     lines += ["", f"**Phase progress:** {done}/{total} scheduled tasks", "", "## Gate", ""]
     lines += [f"- {g}" for g in phase.get("gate_criteria", [])]
     lines += ["", "## Metrics", ""]
@@ -3433,7 +3636,7 @@ def plan_close(
     lines = [
         f"# {date}",
         "",
-        f"**Phase:** {pack['phase']} — {pack['phase_title']}",
+        f"**Phase:** {pack['phase']} â€” {pack['phase_title']}",
         f"**Week {pack['week']}, Day {pack['day']}**",
         "",
         "## Shipped",
@@ -3701,7 +3904,7 @@ def markdown_to_pdf(src: Path, out: Path) -> dict:
             continue
         if re.match(r"^\s*[-*]\s+", line):
             text_ = re.sub(r"^\s*[-*]\s+", "", line)
-            story.append(Paragraph("• " + _md_inline(text_), body))
+            story.append(Paragraph("â€¢ " + _md_inline(text_), body))
             i += 1
             continue
         if line.strip().startswith(">"):
@@ -3858,7 +4061,7 @@ def plan_doc_render(folder: Path, phase_no: int, pdf: bool = True) -> dict:
             continue
         if re.match(r"^\s*[-*]\s+", line):
             text_ = re.sub(r"^\s*[-*]\s+", "", line)
-            story.append(Paragraph("• " + _md_inline(text_), body))
+            story.append(Paragraph("â€¢ " + _md_inline(text_), body))
             i += 1
             continue
         if line.strip().startswith(">"):
@@ -4201,6 +4404,7 @@ def build_parser():
     x.add_argument("--defer", action="store_true")
     x.add_argument("--unknown", action="store_true")
     x.add_argument("--decide", action="store_true")
+    x.add_argument("--research-request", action="store_true")
     x.add_argument("--path", default=".")
     x = ps.add_parser("research")
     x.add_argument("id")
@@ -4212,6 +4416,8 @@ def build_parser():
     x.add_argument("--published")
     x.add_argument("--finding", action="append", default=[])
     x.add_argument("--brief")
+    x.add_argument("--question")
+    x.add_argument("--option", action="append", default=[])
     x.add_argument("--path", default=".")
     x = ps.add_parser("resume")
     x.add_argument("id")
@@ -4425,6 +4631,8 @@ def main(argv=None) -> int:
                 choice = "unknown"
             if getattr(args, "decide", False):
                 choice = "decide"
+            if getattr(args, "research_request", False):
+                choice = "research"
             emit(
                 playbook_answer(
                     base,
@@ -4456,6 +4664,8 @@ def main(argv=None) -> int:
                     args.published,
                     args.finding,
                     args.brief,
+                    args.question,
+                    args.option,
                 ),
                 True,
             )

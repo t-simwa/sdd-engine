@@ -218,6 +218,35 @@ needs an input that was not supplied, ask with the `question` tool before Step 2
 
 Offer concrete options where possible, and let free-text carry pasted content.
 
+### Playbook question protocol (mandatory)
+
+Every playbook question is a structured interview, not a blank text box. Follow this protocol exactly.
+
+1. Run `$sdd playbook interview <id> --stage <stage> --path "<PROJECT>"` before asking anything.
+2. Read `next_interview_question`. If `research_required` is true, perform deep research **before**
+   presenting options:
+   - use `parallel_web_search` with the request's `queries` and `source_types`;
+   - fetch the highest-value sources with `parallel_web_fetch` and a focused objective;
+   - record the cited findings and researched options with
+     `$sdd playbook research <id> --stage <stage> --question <question> --status complete --option "Label|Description" --finding "..." --source "URL" --title "..." --path "<PROJECT>"`.
+3. Never ask a question with free text only. Ask with the `question` tool using the
+   `question_tool` object from the interview response, or the matching batch in `question_batches`.
+4. Include every option returned by the engine, including `Research and recommend options`.
+   Never silently drop options or collapse them into "Other".
+5. Set `multiple: true` when the engine marks the question multiple; allow several selections.
+   Questions marked single choice must remain single.
+6. Every option label must be accompanied by its description. If a description is missing, do not
+   ask the question; research first and add the missing description.
+7. If none of the options fit, the user may supply a custom answer or choose
+   `Research and recommend options`. If they choose research, perform the research, show the cited
+   recommendations, rebuild the options, and ask again.
+8. After every gate pass, gate failure, stage completion, or resume, present the `next_question` menu.
+   Never stop after a stage and never advance silently.
+
+**Resume** an existing playbook with `playbook status` (choose an id if several) and continue from
+the active stage. `playbook resume <id> --stage <stage>` can jump to any stage and preserves all
+captured answers and research.
+
 ## Step 2 — Preflight
 
 **Plan modes first.** If the chosen mode is one of: `plan-init`, `plan-import`, `plan-status`,

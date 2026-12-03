@@ -5,7 +5,7 @@
 | SDD | Spec-Driven Development: decide what and why before how. |
 | Mode | A focused operation such as `specify`, `gate` or `extension`. 62 exist. |
 | Playbook | An end-to-end, stage-gated workflow built from modes. 27 exist. |
-| Stage | One step in a playbook. 304 exist. |
+| Stage | One step in a playbook. 360 exist. |
 | Gate | A checkpoint that passes only with evidence. |
 | Evidence | A URL, path, screenshot, command output or attestation. |
 | Manifest | Describes a component (extension, preset, workflow, bundle, step, function). |
