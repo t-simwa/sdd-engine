@@ -38,3 +38,12 @@
 ## Reporting
 
 See `SECURITY.md`.
+
+## Repository security features
+
+- Dependabot alerts: enabled.
+- gitleaks: pre-commit and CI (server-side gate).
+- CodeQL: runs on public repos, or on private repos when GitHub Advanced Security is available
+  (set the repository variable `ENABLE_CODEQL=true`).
+- Native secret scanning/push protection: requires GitHub Advanced Security on private repos; the
+  gitleaks CI job is the enforced substitute.
