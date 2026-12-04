@@ -55,6 +55,16 @@ steps:
     message: "Gate 5: Set up the plan workspace. Evidence: Plan imported; Cursor and projects recorded"
     options: [approve, reject]
     on_reject: abort
+  - id: "setup"
+    command: "sdd.plan-init"
+    input:
+      args: "complete stage Set up the plan workspace for Long-Horizon Plan Execution"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "plan_execution_setup_verdict"
+    message: "Gate 6: Set up the plan workspace. Evidence: Plan imported; Cursor and projects recorded"
+    options: [approve, reject]
+    on_reject: abort
   - id: "import"
     command: "sdd.plan-init"
     input:
@@ -62,7 +72,7 @@ steps:
   - id: "gate-import"
     type: gate
     verdict_input: "plan_execution_import_verdict"
-    message: "Gate 6: Import plan. Evidence: Phases/weeks/tasks parsed; Checkboxes and projects found"
+    message: "Gate 7: Import plan. Evidence: Phases/weeks/tasks parsed; Checkboxes and projects found"
     options: [approve, reject]
     on_reject: abort
   - id: "days"
@@ -72,7 +82,7 @@ steps:
   - id: "gate-days"
     type: gate
     verdict_input: "plan_execution_days_verdict"
-    message: "Gate 7: Generate day packs. Evidence: Day packs exist; Context under 2 KB"
+    message: "Gate 8: Generate day packs. Evidence: Day packs exist; Context under 2 KB"
     options: [approve, reject]
     on_reject: abort
   - id: "execute"
@@ -82,7 +92,7 @@ steps:
   - id: "gate-execute"
     type: gate
     verdict_input: "plan_execution_execute_verdict"
-    message: "Gate 8: Execute days. Evidence: Every tick has evidence; Daily log written"
+    message: "Gate 9: Execute days. Evidence: Every tick has evidence; Daily log written"
     options: [approve, reject]
     on_reject: abort
   - id: "week"
@@ -92,7 +102,7 @@ steps:
   - id: "gate-week"
     type: gate
     verdict_input: "plan_execution_week_verdict"
-    message: "Gate 9: Weekly review. Evidence: Metrics recorded; Next week set"
+    message: "Gate 10: Weekly review. Evidence: Metrics recorded; Next week set"
     options: [approve, reject]
     on_reject: abort
   - id: "month"
@@ -102,7 +112,7 @@ steps:
   - id: "gate-month"
     type: gate
     verdict_input: "plan_execution_month_verdict"
-    message: "Gate 10: Monthly checkpoint. Evidence: Progress and decisions reviewed; Constraints named"
+    message: "Gate 11: Monthly checkpoint. Evidence: Progress and decisions reviewed; Constraints named"
     options: [approve, reject]
     on_reject: abort
   - id: "gate"
@@ -112,7 +122,7 @@ steps:
   - id: "gate-gate"
     type: gate
     verdict_input: "plan_execution_gate_verdict"
-    message: "Gate 11: Phase gate. Evidence: Criteria evidenced; Decision recorded"
+    message: "Gate 12: Phase gate. Evidence: Criteria evidenced; Decision recorded"
     options: [approve, reject]
     on_reject: abort
   - id: "refresh"
@@ -122,7 +132,7 @@ steps:
   - id: "gate-refresh"
     type: gate
     verdict_input: "plan_execution_refresh_verdict"
-    message: "Gate 12: Refresh and portfolio. Evidence: Model refreshed; Progress preserved; Vault exported"
+    message: "Gate 13: Refresh and portfolio. Evidence: Model refreshed; Progress preserved; Vault exported"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -132,7 +142,7 @@ steps:
   - id: "gate-closeout"
     type: gate
     verdict_input: "plan_execution_closeout_verdict"
-    message: "Gate 13: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 14: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort
   - id: "refresh"
@@ -142,7 +152,7 @@ steps:
   - id: "gate-refresh"
     type: gate
     verdict_input: "plan_execution_refresh_verdict"
-    message: "Gate 14: Refresh and portfolio. Evidence: Model refreshed; Progress preserved; Vault exported"
+    message: "Gate 15: Refresh and portfolio. Evidence: Model refreshed; Progress preserved; Vault exported"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -152,7 +162,7 @@ steps:
   - id: "gate-closeout"
     type: gate
     verdict_input: "plan_execution_closeout_verdict"
-    message: "Gate 15: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 16: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort
   - id: "refresh"
@@ -162,7 +172,7 @@ steps:
   - id: "gate-refresh"
     type: gate
     verdict_input: "plan_execution_refresh_verdict"
-    message: "Gate 16: Refresh and portfolio. Evidence: Model refreshed; Progress preserved; Vault exported"
+    message: "Gate 17: Refresh and portfolio. Evidence: Model refreshed; Progress preserved; Vault exported"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -172,7 +182,7 @@ steps:
   - id: "gate-closeout"
     type: gate
     verdict_input: "plan_execution_closeout_verdict"
-    message: "Gate 17: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 18: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort
   - id: "refresh"
@@ -182,7 +192,7 @@ steps:
   - id: "gate-refresh"
     type: gate
     verdict_input: "plan_execution_refresh_verdict"
-    message: "Gate 18: Refresh and portfolio. Evidence: Model refreshed; Progress preserved; Vault exported"
+    message: "Gate 19: Refresh and portfolio. Evidence: Model refreshed; Progress preserved; Vault exported"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -192,7 +202,7 @@ steps:
   - id: "gate-closeout"
     type: gate
     verdict_input: "plan_execution_closeout_verdict"
-    message: "Gate 19: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 20: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort
   - id: "refresh"
@@ -202,7 +212,7 @@ steps:
   - id: "gate-refresh"
     type: gate
     verdict_input: "plan_execution_refresh_verdict"
-    message: "Gate 20: Refresh and portfolio. Evidence: Model refreshed; Progress preserved; Vault exported"
+    message: "Gate 21: Refresh and portfolio. Evidence: Model refreshed; Progress preserved; Vault exported"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -212,6 +222,26 @@ steps:
   - id: "gate-closeout"
     type: gate
     verdict_input: "plan_execution_closeout_verdict"
-    message: "Gate 21: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 22: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "refresh"
+    command: "sdd.plan-import"
+    input:
+      args: "complete stage Refresh and portfolio for Long-Horizon Plan Execution"
+  - id: "gate-refresh"
+    type: gate
+    verdict_input: "plan_execution_refresh_verdict"
+    message: "Gate 23: Refresh and portfolio. Evidence: Model refreshed; Progress preserved; Vault exported"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Long-Horizon Plan Execution"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "plan_execution_closeout_verdict"
+    message: "Gate 24: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort

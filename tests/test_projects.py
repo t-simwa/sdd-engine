@@ -12,6 +12,7 @@ from conftest import run_sdd
 def _isolate_registry(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setenv("SDD_PROJECTS_REGISTRY", str(tmp_path / "projects.json"))
     monkeypatch.setenv("SDD_PROJECTS_ROOT", str(tmp_path / "projects"))
+    (tmp_path / "projects").mkdir(parents=True, exist_ok=True)
 
 
 def _new(project: Path, name: str = "Demo Product") -> dict:
@@ -180,3 +181,78 @@ def test_start_and_answer_write_event_history(tmp_path: Path):
     assert "start" in kinds
     assert "answer" in kinds
     assert any(line["detail"].get("question") == "outcome" for line in lines)
+
+
+def test_default_projects_root_is_d_projects(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    from sdd_engine.cli import _projects_root
+
+    monkeypatch.delenv("SDD_PROJECTS_ROOT", raising=False)
+    assert _projects_root() == Path("D:/Projects").resolve()
+
+
+def test_new_project_without_path_uses_default_root(tmp_path: Path):
+    result = run_sdd(
+        "playbook",
+        "new",
+        "product-zero-to-one",
+        "--name",
+        "Default Root Demo",
+        "--param",
+        "product=Default Root Demo",
+        "--param",
+        "stack=Python",
+        root=tmp_path,
+    )
+    expected = Path(os.environ["SDD_PROJECTS_ROOT"])
+    assert Path(result["state"]).is_relative_to(expected.resolve())
+    assert Path(result["state"]).is_file()
+    assert result["intake_required"] is True
+    assert result["intake_question"]["options"]
+
+
+def test_every_question_has_recommended_options(tmp_path: Path):
+    book = run_sdd("playbook", "show", "product-zero-to-one")
+    for stage in book["stages"]:
+        for question in stage["questions"]:
+            assert any(o.get("recommended") for o in question["options"])
+            assert question["select_all_recommended"] is True
+            assert all(o.get("rationale") for o in question["options"])
+            assert all(o.get("confidence") for o in question["options"])
+
+
+def test_intake_ingests_plan_and_records_conflicts(tmp_path: Path):
+    project = tmp_path / "demo"
+    _new(project)
+    result = run_sdd(
+        "playbook",
+        "intake",
+        "product-zero-to-one",
+        "--stage",
+        "discovery",
+        "--source",
+        "both",
+        "--plan-text",
+        "Outcome: reduce reconciliation time. Customer: finance teams. Job: close the books.",
+        "--source-url",
+        "https://example.com/plan",
+        "--finding",
+        "Plan states the baseline.",
+        "--title",
+        "Plan",
+        "--conflict",
+        "Plan says weekly; research says daily.",
+        "--path",
+        project,
+    )
+    summary = result["intake_summary"]
+    assert summary["source"] == "both"
+    assert summary["files"] >= 1
+    assert summary["words"] > 5
+    assert summary["review_required"] is True
+    assert summary["conflicts"] == ["Plan says weekly; research says daily."]
+    assert result["input_source"] == "both"
+    assert result["stage_research_required"] is True
+    assert any(
+        o["label"] == "Use both and show conflicts" and o["recommended"]
+        for o in result["input_source_prompt"]["options"]
+    )

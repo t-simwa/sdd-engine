@@ -55,6 +55,16 @@ steps:
     message: "Gate 5: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
     options: [approve, reject]
     on_reject: abort
+  - id: "setup"
+    command: "sdd.status"
+    input:
+      args: "complete stage Set up the workspace for Career Evidence Pack"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "career_evidence_pack_setup_verdict"
+    message: "Gate 6: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
+    options: [approve, reject]
+    on_reject: abort
   - id: "inventory"
     command: "sdd.assess-intake"
     input:
@@ -62,7 +72,7 @@ steps:
   - id: "gate-inventory"
     type: gate
     verdict_input: "career_evidence_pack_inventory_verdict"
-    message: "Gate 6: Inventory evidence. Evidence: Every claim has proof; Gaps named"
+    message: "Gate 7: Inventory evidence. Evidence: Every claim has proof; Gaps named"
     options: [approve, reject]
     on_reject: abort
   - id: "stories"
@@ -72,7 +82,7 @@ steps:
   - id: "gate-stories"
     type: gate
     verdict_input: "career_evidence_pack_stories_verdict"
-    message: "Gate 7: Write case studies. Evidence: Four signals present; Measured outcome"
+    message: "Gate 8: Write case studies. Evidence: Four signals present; Measured outcome"
     options: [approve, reject]
     on_reject: abort
   - id: "portfolio"
@@ -82,7 +92,7 @@ steps:
   - id: "gate-portfolio"
     type: gate
     verdict_input: "career_evidence_pack_portfolio_verdict"
-    message: "Gate 8: Portfolio. Evidence: Loads on mobile; Links live"
+    message: "Gate 9: Portfolio. Evidence: Loads on mobile; Links live"
     options: [approve, reject]
     on_reject: abort
   - id: "cv"
@@ -92,7 +102,7 @@ steps:
   - id: "gate-cv"
     type: gate
     verdict_input: "career_evidence_pack_cv_verdict"
-    message: "Gate 9: CV and profiles. Evidence: Tailored to target; Consistent dates"
+    message: "Gate 10: CV and profiles. Evidence: Tailored to target; Consistent dates"
     options: [approve, reject]
     on_reject: abort
   - id: "apply"
@@ -102,7 +112,7 @@ steps:
   - id: "gate-apply"
     type: gate
     verdict_input: "career_evidence_pack_apply_verdict"
-    message: "Gate 10: Applications. Evidence: Volume and quality targets; Conversion tracked"
+    message: "Gate 11: Applications. Evidence: Volume and quality targets; Conversion tracked"
     options: [approve, reject]
     on_reject: abort
   - id: "interview"
@@ -112,17 +122,7 @@ steps:
   - id: "gate-interview"
     type: gate
     verdict_input: "career_evidence_pack_interview_verdict"
-    message: "Gate 11: Interview. Evidence: Stories rehearsed; Evidence at hand"
-    options: [approve, reject]
-    on_reject: abort
-  - id: "closeout"
-    command: "sdd.doc"
-    input:
-      args: "complete stage Close out and hand over for Career Evidence Pack"
-  - id: "gate-closeout"
-    type: gate
-    verdict_input: "career_evidence_pack_closeout_verdict"
-    message: "Gate 12: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 12: Interview. Evidence: Stories rehearsed; Evidence at hand"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -163,5 +163,25 @@ steps:
     type: gate
     verdict_input: "career_evidence_pack_closeout_verdict"
     message: "Gate 16: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Career Evidence Pack"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "career_evidence_pack_closeout_verdict"
+    message: "Gate 17: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Career Evidence Pack"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "career_evidence_pack_closeout_verdict"
+    message: "Gate 18: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort

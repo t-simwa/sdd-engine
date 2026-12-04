@@ -64,7 +64,7 @@ Playbooks are end-to-end workflows where **every stage ends with a gate**. The c
    - resume a known project from the returned list;
    - open another existing SDD project with `$sdd playbook open <id> --project "<PATH>"`;
    - start a new project with `$sdd playbook new <id> --name "<NAME>" --param key="value"`.
-   New projects default to `<USERPROFILE>\sdd-projects\<slug>` unless the user supplies `--path`.
+   New projects default to `D:\Projects\<slug>` unless the user supplies `--path`. If `D:\Projects` is missing or unavailable, stop and ask for another path.
    The project is registered globally and mirrored in `.specify/sdd-project.json` immediately.
 4. If the user chose an existing project, run:
    `$sdd playbook resume <id> --path "<PROJECT>"` (or the `--stage` they name).
@@ -113,7 +113,24 @@ Use the engine-backed catalog from `$sdd menu`; never invent features or descrip
    - Otherwise continue to Step 1c with the selected mode and its required inputs.
 6. Always include Back and Exit; never trap the user in a submenu.
 
-## Step 1c — Ask for missing inputs
+## Step 1c — Ask for the input source, then missing inputs
+
+For every stage, including stage 1, ask the engine-backed input-source prompt **before** any stage
+question:
+
+```powershell
+# Use an existing plan, engine research, or both
+$sdd playbook intake <id> --stage <stage> --source both --plan "<FILE>" --source-url "<URL>" --plan-text "<TEXT>" --plan-folder "<FOLDER>" --repo "<URL>" --path "<PROJECT>"
+```
+
+Present `intake_question` / `input_source_prompt` with every option and description. Every option must
+show its recommendation, rationale and confidence. If the user selects `Select all recommended`, pass
+`--select-all-recommended` to `playbook answer`.
+
+If the source is `existing` or `both`, ingest the plan with `playbook intake`. If the source is
+`research` or `both`, perform cited Parallel research for that stage before asking any question. If
+the existing plan and research disagree, show the conflict and ask the user to choose with evidence.
+Record the source on every answer with `--provenance plan|user|research|brainstorm`.
 
 Never invent a description, path, URL, slug, bug report, idea, stack or file name. If the chosen mode
 needs an input that was not supplied, ask with the `question` tool before Step 2.

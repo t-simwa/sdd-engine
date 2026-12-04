@@ -19,7 +19,7 @@ Setup -> Stage -> Gate -> Stage -> Gate -> ... -> Closeout
 ## 8.2 Choose or resume a project
 
 Every started project is recorded in a machine-wide registry and mirrored in
-`.specify/sdd-project.json`. New projects default to `<USERPROFILE>/sdd-projects/<slug>`.
+`.specify/sdd-project.json`. New projects default to `D:\Projects\<slug>`; if unavailable, stop and ask for another path.
 
 ```powershell
 $sdd playbook open product-zero-to-one

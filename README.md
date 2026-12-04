@@ -30,7 +30,7 @@ sdd playbook dashboard
 ```
 
 Started projects are recorded globally in `~/.config/kilo/sdd-engine/projects.json` and mirrored in
-each project at `.specify/sdd-project.json`. New projects default to `~/sdd-projects/<slug>`.
+each project at `.specify/sdd-project.json`. New projects default to `D:\Projects\<slug>`; if that path is unavailable, ask for another path.
 Answers, research, gates, brainstorms, deferrals and Git checkpoints are recorded so resume returns
 to the exact stage and next question.
 
