@@ -184,10 +184,11 @@ def test_start_and_answer_write_event_history(tmp_path: Path):
 
 
 def test_default_projects_root_is_d_projects(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    from sdd_engine.cli import _projects_root
+    from sdd_engine.cli import _projects_root, _projects_root_health
 
     monkeypatch.delenv("SDD_PROJECTS_ROOT", raising=False)
     assert _projects_root() == Path("D:/Projects").resolve()
+    assert _projects_root_health()["drive_available"] is True
 
 
 def test_new_project_without_path_uses_default_root(tmp_path: Path):

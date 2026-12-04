@@ -2406,7 +2406,7 @@ def _projects_root_health() -> dict:
         "path": str(root),
         "drive": drive,
         "exists": root.is_dir(),
-        "drive_available": Path(drive + "\\").is_dir() if drive and len(drive) <= 3 else True,
+        "drive_available": Path(root.anchor).is_dir() if root.anchor else True,
     }
 
 
