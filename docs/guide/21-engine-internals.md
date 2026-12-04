@@ -5,7 +5,7 @@
 | `src/sdd_engine/cli.py` | commands, state, composition, workflows, playbooks, plan, PDF |
 | `src/sdd_engine/paths.py` | resolves skill root |
 | `scripts/sdd.py` | stable shim |
-| `assets/playbooks/catalog.json` | 27 playbooks, 360 stages |
+| `assets/playbooks/catalog.json` | 27 playbooks, 416 stages |
 | `assets/playbooks/stages.json` | composer stage library |
 | `modes/*.md` | mode instructions |
 

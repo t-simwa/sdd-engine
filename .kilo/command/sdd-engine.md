@@ -231,17 +231,24 @@ Every playbook question is a structured interview, not a blank text box. Follow 
      `$sdd playbook research <id> --stage <stage> --question <question> --status complete --option "Label|Description" --finding "..." --source "URL" --title "..." --path "<PROJECT>"`.
 3. Never ask a question with free text only. Ask with the `question` tool using the
    `question_tool` object from the interview response, or the matching batch in `question_batches`.
-4. Include every option returned by the engine, including `Research and recommend options`.
-   Never silently drop options or collapse them into "Other".
+4. Include every option returned by the engine, including `Research and recommend options`,
+   `Brainstorm with me`, and `Defer to discovery`. Never silently drop options or collapse them
+   into "Other". These three are separate actions, not normal answer values.
 5. Set `multiple: true` when the engine marks the question multiple; allow several selections.
-   Questions marked single choice must remain single.
+   Questions marked single choice must remain single. Action options are exclusive: selecting one
+   overrides normal values for that answer.
 6. Every option label must be accompanied by its description. If a description is missing, do not
    ask the question; research first and add the missing description.
-7. If none of the options fit, the user may supply a custom answer or choose
-   `Research and recommend options`. If they choose research, perform the research, show the cited
+7. If the user chooses `Research and recommend options`, perform the research, show the cited
    recommendations, rebuild the options, and ask again.
-8. After every gate pass, gate failure, stage completion, or resume, present the `next_question` menu.
-   Never stop after a stage and never advance silently.
+8. If the user chooses `Brainstorm with me`, pause the question and ask the returned
+   `brainstorm_request.question_tool` questions. Return a shortlist of 4–8 options with
+   descriptions, offer optional Parallel research, then ask the original question again.
+9. If the user chooses `Defer to discovery`, record it with
+   `--defer-to-discovery --note "<assumption>"`. It becomes an open discovery item, and the stage
+   gate stays blocked until it is resolved or explicitly overridden with `--override --reason`.
+10. After every gate pass, gate failure, stage completion, or resume, present the `next_question` menu.
+    Never stop after a stage and never advance silently.
 
 **Resume** an existing playbook with `playbook status` (choose an id if several) and continue from
 the active stage. `playbook resume <id> --stage <stage>` can jump to any stage and preserves all

@@ -51,6 +51,8 @@ def test_product_zero_to_one_has_fourteen_evidence_stages(project: Path):
             assert question["allow_research"] is True
             assert len(question["options"]) >= 4
             assert any(o["value"] == "research" for o in question["options"])
+            assert any(o["label"] == "Brainstorm with me" for o in question["options"])
+            assert any(o["label"] == "Defer to discovery" for o in question["options"])
             assert all(o["description"] for o in question["options"])
             assert question["help"]
             assert question["why"]
@@ -312,3 +314,69 @@ def test_research_request_options_are_persisted_and_reused(project: Path):
     assert "Increase revenue" in labels
     assert "Reduce operating cost" in labels
     assert interview["next_interview_question"]["question"] != "outcome"
+
+
+def test_first_question_has_brainstorm_and_defer_actions(project: Path):
+    book = run_sdd("playbook", "show", "product-zero-to-one")
+    options = book["stages"][0]["questions"][0]["options"]
+    assert any(o["label"] == "Brainstorm with me" for o in options)
+    assert any(o["label"] == "Defer to discovery" for o in options)
+
+
+def test_brainstorm_returns_focused_question_tool(project: Path):
+    _start(project)
+    result = run_sdd(
+        "playbook",
+        "answer",
+        "product-zero-to-one",
+        "--stage",
+        "discovery",
+        "--question",
+        "outcome",
+        "--brainstorm",
+        "--path",
+        project,
+    )
+    assert result["choice"] == "brainstorm"
+    assert "outcome" in result["progress"]["brainstorm_pending"]
+    request = result["brainstorm_request"]
+    questions = request["question_tool"]["questions"]
+    assert 3 <= len(questions) <= 5
+    assert all(q["multiple"] is True for q in questions)
+    assert all(len(q["options"]) >= 4 for q in questions)
+    assert all(o["description"] for q in questions for o in q["options"])
+
+
+def test_defer_to_discovery_blocks_gate_until_override(project: Path):
+    _start(project)
+    deferred = run_sdd(
+        "playbook",
+        "answer",
+        "product-zero-to-one",
+        "--stage",
+        "discovery",
+        "--question",
+        "outcome",
+        "--defer-to-discovery",
+        "--note",
+        "Assume finance teams reconcile weekly; validate with interviews.",
+        "--path",
+        project,
+    )
+    assert deferred["choice"] == "discovery"
+    assert deferred["progress"]["open_discovery"] == ["outcome"]
+    book = run_sdd("playbook", "show", "product-zero-to-one")
+    args = ["playbook", "gate", "product-zero-to-one"]
+    for item in book["stages"][0]["gate"]["items"]:
+        args += ["--item", f"{item['id']}=evidence"]
+    blocked = run_sdd(*args, root=project, expect=1)
+    assert blocked["__exit__"] == 1
+    assert "deferred discovery" in blocked["error"]
+    overridden = run_sdd(
+        *args,
+        "--override",
+        "--reason",
+        "User accepts the discovery risk for this gate.",
+        root=project,
+    )
+    assert overridden["status"] == "passed"

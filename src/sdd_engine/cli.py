@@ -2366,17 +2366,20 @@ def _stage_progress(stage: dict, answers: dict, research: dict | None = None) ->
     missing = []
     for q in required:
         entry = recorded.get(q["id"])
-        if not entry or entry.get("choice") in ("unknown", "research"):
+        if not entry or entry.get("choice") in ("unknown", "research", "brainstorm", "discovery"):
             missing.append(q["id"])
     answered = sum(
         1
         for q in questions
-        if q["id"] in recorded and recorded[q["id"]].get("choice") != "research"
+        if q["id"] in recorded
+        and recorded[q["id"]].get("choice") not in ("research", "brainstorm", "discovery")
     )
     deferred = [qid for qid, a in recorded.items() if a.get("choice") == "deferred"]
     unknown = [qid for qid, a in recorded.items() if a.get("choice") == "unknown"]
     decisions = [qid for qid, a in recorded.items() if a.get("choice") == "decide"]
     research_pending = [qid for qid, a in recorded.items() if a.get("choice") == "research"]
+    brainstorm_pending = [qid for qid, a in recorded.items() if a.get("choice") == "brainstorm"]
+    open_discovery = [qid for qid, a in recorded.items() if a.get("choice") == "discovery"]
     return {
         "total": len(questions),
         "answered": answered,
@@ -2387,6 +2390,8 @@ def _stage_progress(stage: dict, answers: dict, research: dict | None = None) ->
         "unknown": unknown,
         "needs_decision": decisions,
         "research_pending": research_pending,
+        "brainstorm_pending": brainstorm_pending,
+        "open_discovery": open_discovery,
         "complete": not missing,
     }
 
@@ -2404,6 +2409,10 @@ def _stage_status_update(pb: dict, index: int, stage: dict, progress: dict, rese
         lines.append("Still needed: " + ", ".join(progress["missing_required"]) + ".")
     if progress["needs_decision"]:
         lines.append("Decision prompts: " + ", ".join(progress["needs_decision"]) + ".")
+    if progress.get("brainstorm_pending"):
+        lines.append("Brainstorm pending: " + ", ".join(progress["brainstorm_pending"]) + ".")
+    if progress.get("open_discovery"):
+        lines.append("Deferred to discovery: " + ", ".join(progress["open_discovery"]) + ".")
     return " ".join(lines)
 
 
@@ -2573,6 +2582,57 @@ def _next_interview_question(stage: dict, answers: dict, research: dict) -> dict
     return None
 
 
+def _brainstorm_request(stage: dict, question: dict) -> dict:
+    prompts = list(stage.get("brainstorm") or [])
+    if len(prompts) < 3:
+        prompts += [
+            "Which user or customer assumption should we challenge first?",
+            "Which option would be cheapest to test, and what would prove it wrong?",
+            "What would a senior engineer or product leader ask that we have not answered?",
+        ]
+    prompts = prompts[:4]
+    option_bank = [
+        {
+            "label": "Explore user value",
+            "description": "Focus on whether the user truly needs this and what evidence would prove it.",
+        },
+        {
+            "label": "Explore feasibility",
+            "description": "Focus on whether the team can build and operate it within real constraints.",
+        },
+        {
+            "label": "Explore risk",
+            "description": "Focus on what could cause harm, failure or an irreversible decision.",
+        },
+        {
+            "label": "Explore alternatives",
+            "description": "Compare credible alternatives, including doing nothing or buying instead of building.",
+        },
+        {
+            "label": "Research this direction",
+            "description": "Use Parallel web search and fetch to validate this direction with cited evidence before shortlisting options.",
+        },
+    ]
+    return {
+        "stage": stage["id"],
+        "question": question["id"],
+        "objective": f"Brainstorm credible options for: {question['prompt']}",
+        "question_tool": {
+            "questions": [
+                {
+                    "question": prompt,
+                    "header": "Brainstorm",
+                    "options": option_bank,
+                    "multiple": True,
+                }
+                for prompt in prompts
+            ]
+        },
+        "then": "Return a shortlist of 4Ã¢â‚¬â€œ8 options with descriptions. Offer optional Parallel research, then ask the original question again.",
+        "original_question_tool": _question_tool_question(question),
+    }
+
+
 def playbook_interview(path: Path, pid: str, stage_ref: str | None = None) -> dict:
     pb = playbook_show(pid, path)
     st = playbook_load(path, pid)
@@ -2647,6 +2707,10 @@ def playbook_answer(
         note = "Deferred with an explicit assumption; revisit before release."
     if choice == "decide" and not note:
         note = "User requested a joint decision; capture the options and recommendation."
+    if choice == "discovery" and not note:
+        note = "Recorded as an open discovery item; validate the assumption before the gate."
+    if choice == "brainstorm" and not note:
+        note = "User requested a brainstorming pass before selecting an option."
     answers = _load_answers(path, pid, stage["id"])
     answers["answers"][question_id] = {
         "values": values,
@@ -2676,6 +2740,7 @@ def playbook_answer(
         "progress": progress,
         "status_update": _stage_status_update(pb, index, stage, progress, research),
         "research_request": _research_request(stage, q) if choice == "research" else None,
+        "brainstorm_request": _brainstorm_request(stage, q) if choice == "brainstorm" else None,
         "next_question": _next_step_prompt(pb, index, stage, progress, research),
     }
 
@@ -2973,6 +3038,15 @@ def playbook_gate(
         die("gate requires --evidence, --item id=evidence, or --override --reason ...")
     if override and not reason:
         die("override requires --reason")
+    answers = _load_answers(path, pid, definition["id"])
+    research = _load_research(path, pid, definition["id"])
+    progress = _stage_progress(definition, answers, research)
+    if progress["open_discovery"] and not override:
+        die(
+            "gate blocked by deferred discovery items: "
+            + ", ".join(progress["open_discovery"])
+            + " (resolve them or use --override --reason)"
+        )
     for key, val in supplied.items():
         stage["evidence"].append({"criterion": key, "value": val, "at": now()})
     if evidence and not supplied:
@@ -3498,7 +3572,7 @@ def plan_today(
         "context_file": str(_sdd_dir(folder) / "context" / "current.md"),
         "progress": {"done": sum(1 for t in tasks if t["done"]), "total": len(tasks)},
     }
-    context = [f"# {phase['title']} â€” Week {cur['week']}, Day {cur['day']}", ""]
+    context = [f"# {phase['title']} ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Week {cur['week']}, Day {cur['day']}", ""]
     if week.get("title"):
         context.append(f"**Week theme:** {week['title']}")
     context.append("")
@@ -3594,7 +3668,7 @@ def plan_month(folder: Path) -> dict:
     cur = st["cursor"]
     phase = _phase_by_number(model, cur["phase"])
     lines = [
-        f"# Phase {phase['number']} â€” monthly checkpoint",
+        f"# Phase {phase['number']} ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â monthly checkpoint",
         "",
         f"**Phase:** {phase['title']}",
         f"**Cursor:** week {cur['week']}, day {cur['day']}",
@@ -3605,7 +3679,9 @@ def plan_month(folder: Path) -> dict:
         wdone = sum(1 for t in week["tasks"] if st["tasks"].get(t["id"], {}).get("done"))
         total += len(week["tasks"])
         done += wdone
-        lines.append(f"- Week {week['number']}: {wdone}/{len(week['tasks'])} â€” {week['title']}")
+        lines.append(
+            f"- Week {week['number']}: {wdone}/{len(week['tasks'])} ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â {week['title']}"
+        )
     lines += ["", f"**Phase progress:** {done}/{total} scheduled tasks", "", "## Gate", ""]
     lines += [f"- {g}" for g in phase.get("gate_criteria", [])]
     lines += ["", "## Metrics", ""]
@@ -3636,7 +3712,7 @@ def plan_close(
     lines = [
         f"# {date}",
         "",
-        f"**Phase:** {pack['phase']} â€” {pack['phase_title']}",
+        f"**Phase:** {pack['phase']} ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â {pack['phase_title']}",
         f"**Week {pack['week']}, Day {pack['day']}**",
         "",
         "## Shipped",
@@ -3904,7 +3980,7 @@ def markdown_to_pdf(src: Path, out: Path) -> dict:
             continue
         if re.match(r"^\s*[-*]\s+", line):
             text_ = re.sub(r"^\s*[-*]\s+", "", line)
-            story.append(Paragraph("â€¢ " + _md_inline(text_), body))
+            story.append(Paragraph("ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ " + _md_inline(text_), body))
             i += 1
             continue
         if line.strip().startswith(">"):
@@ -4061,7 +4137,7 @@ def plan_doc_render(folder: Path, phase_no: int, pdf: bool = True) -> dict:
             continue
         if re.match(r"^\s*[-*]\s+", line):
             text_ = re.sub(r"^\s*[-*]\s+", "", line)
-            story.append(Paragraph("â€¢ " + _md_inline(text_), body))
+            story.append(Paragraph("ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ " + _md_inline(text_), body))
             i += 1
             continue
         if line.strip().startswith(">"):
@@ -4405,6 +4481,8 @@ def build_parser():
     x.add_argument("--unknown", action="store_true")
     x.add_argument("--decide", action="store_true")
     x.add_argument("--research-request", action="store_true")
+    x.add_argument("--brainstorm", action="store_true")
+    x.add_argument("--defer-to-discovery", action="store_true")
     x.add_argument("--path", default=".")
     x = ps.add_parser("research")
     x.add_argument("id")
@@ -4633,6 +4711,10 @@ def main(argv=None) -> int:
                 choice = "decide"
             if getattr(args, "research_request", False):
                 choice = "research"
+            if getattr(args, "brainstorm", False):
+                choice = "brainstorm"
+            if getattr(args, "defer_to_discovery", False):
+                choice = "discovery"
             emit(
                 playbook_answer(
                     base,

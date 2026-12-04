@@ -35,6 +35,16 @@ steps:
     message: "Gate 3: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
     options: [approve, reject]
     on_reject: abort
+  - id: "setup"
+    command: "sdd.status"
+    input:
+      args: "complete stage Set up the workspace for Analytics / Data Product"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "data_product_setup_verdict"
+    message: "Gate 4: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
+    options: [approve, reject]
+    on_reject: abort
   - id: "define"
     command: "sdd.assess-define"
     input:
@@ -42,7 +52,7 @@ steps:
   - id: "gate-define"
     type: gate
     verdict_input: "data_product_define_verdict"
-    message: "Gate 4: Define metrics. Evidence: Definitions unambiguous; Owners named"
+    message: "Gate 5: Define metrics. Evidence: Definitions unambiguous; Owners named"
     options: [approve, reject]
     on_reject: abort
   - id: "pipeline"
@@ -52,7 +62,7 @@ steps:
   - id: "gate-pipeline"
     type: gate
     verdict_input: "data_product_pipeline_verdict"
-    message: "Gate 5: Build pipeline. Evidence: Freshness and schema tests; Idempotent loads"
+    message: "Gate 6: Build pipeline. Evidence: Freshness and schema tests; Idempotent loads"
     options: [approve, reject]
     on_reject: abort
   - id: "validate"
@@ -62,7 +72,7 @@ steps:
   - id: "gate-validate"
     type: gate
     verdict_input: "data_product_validate_verdict"
-    message: "Gate 6: Validate. Evidence: Reconciles to source; Null/duplicate handling"
+    message: "Gate 7: Validate. Evidence: Reconciles to source; Null/duplicate handling"
     options: [approve, reject]
     on_reject: abort
   - id: "publish"
@@ -72,7 +82,7 @@ steps:
   - id: "gate-publish"
     type: gate
     verdict_input: "data_product_publish_verdict"
-    message: "Gate 7: Publish. Evidence: Access and permissions; Definitions visible"
+    message: "Gate 8: Publish. Evidence: Access and permissions; Definitions visible"
     options: [approve, reject]
     on_reject: abort
   - id: "adopt"
@@ -82,17 +92,7 @@ steps:
   - id: "gate-adopt"
     type: gate
     verdict_input: "data_product_adopt_verdict"
-    message: "Gate 8: Adoption and review. Evidence: Usage measured; Feedback loop"
-    options: [approve, reject]
-    on_reject: abort
-  - id: "closeout"
-    command: "sdd.doc"
-    input:
-      args: "complete stage Close out and hand over for Analytics / Data Product"
-  - id: "gate-closeout"
-    type: gate
-    verdict_input: "data_product_closeout_verdict"
-    message: "Gate 9: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 9: Adoption and review. Evidence: Usage measured; Feedback loop"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -113,5 +113,25 @@ steps:
     type: gate
     verdict_input: "data_product_closeout_verdict"
     message: "Gate 11: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Analytics / Data Product"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "data_product_closeout_verdict"
+    message: "Gate 12: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Analytics / Data Product"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "data_product_closeout_verdict"
+    message: "Gate 13: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort

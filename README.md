@@ -1,6 +1,6 @@
 # SDD Engine
 
-Stage-gated, spec-driven delivery for Kilo. One command, 27 playbooks, 360 gated stages, and a
+Stage-gated, spec-driven delivery for Kilo. One command, 27 playbooks, 416 gated stages, and a
 dependency-free Python engine that also runs GitHub Spec Kit's complete feature set locally.
 
 [![CI](https://github.com/t-simwa/sdd-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/t-simwa/sdd-engine/actions/workflows/ci.yml)
