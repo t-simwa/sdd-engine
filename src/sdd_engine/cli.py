@@ -2148,6 +2148,211 @@ def uninstall_project(
 PLAYBOOK_CATALOG = ASSETS / "playbooks" / "catalog.json"
 
 
+FEATURE_GROUPS = {
+    "playbooks": ["playbook-start", "playbook-resume", "playbook-compose"],
+    "build": [
+        "constitution",
+        "specify",
+        "clarify",
+        "plan",
+        "checklist",
+        "tasks",
+        "analyze",
+        "implement",
+        "converge",
+    ],
+    "bug": ["bug", "bug-assess", "bug-fix", "bug-test"],
+    "assessment": [
+        "assess",
+        "assess-intake",
+        "assess-research",
+        "assess-define",
+        "assess-shape",
+        "assess-decide",
+    ],
+    "plan": [
+        "plan-init",
+        "plan-import",
+        "plan-status",
+        "today",
+        "close",
+        "week",
+        "month",
+        "gate",
+        "metrics",
+        "portfolio",
+        "vault",
+        "doc",
+        "research",
+    ],
+    "project": ["init", "status", "feature", "doctor", "upgrade", "uninstall", "integration"],
+    "customize": [
+        "extension",
+        "preset",
+        "bundle",
+        "catalog",
+        "auth",
+        "step",
+        "function",
+        "hooks",
+        "overlay",
+        "workflow",
+    ],
+    "inspect": ["template", "artifact"],
+    "delivery": ["deploy", "operate", "publish", "postmortem"],
+    "writing": ["case-study", "editorial-review", "proposal"],
+    "security": ["security-review"],
+}
+FEATURE_CATEGORY_LABELS = {
+    "playbooks": ("Playbooks", "Stage-gated end-to-end workflows with resume, gates and evidence."),
+    "build": (
+        "Build with SDD",
+        "Constitution, specification, clarification, planning, tasks, analysis and implementation.",
+    ),
+    "bug": ("Bug workflow", "Assess, fix and verify a bug with scoped evidence."),
+    "assessment": (
+        "Assess an idea",
+        "Intake, research, define, shape and decide go / clarify / kill.",
+    ),
+    "plan": (
+        "Plan execution",
+        "Import, daily execution, reviews, gates, metrics, portfolio and vault.",
+    ),
+    "project": (
+        "Project setup and health",
+        "Init, status, feature, doctor, upgrade, uninstall and integrations.",
+    ),
+    "customize": (
+        "Customize",
+        "Extensions, presets, bundles, catalogs, auth, steps, functions, hooks, overlays and workflows.",
+    ),
+    "inspect": ("Inspect", "Template resolution and artifact inventory."),
+    "delivery": ("Deliver and operate", "Deploy, operate, publish and postmortem workflows."),
+    "writing": ("Writing and research", "Case studies, editorial review and proposals."),
+    "security": ("Security", "Security review and hardening workflow."),
+}
+FEATURE_INPUTS = {
+    "specify": "Feature description",
+    "clarify": "Optional focus area",
+    "plan": "Stack and constraints",
+    "constitution": "4â€“6 governing principles",
+    "bug-assess": "Bug report text or URL, plus a slug",
+    "bug-fix": "Bug slug",
+    "bug-test": "Bug slug",
+    "assess-intake": "Idea text and a short slug",
+    "assess-research": "Assessment slug",
+    "assess-define": "Assessment slug and problem statement",
+    "assess-shape": "Assessment slug and problem statement",
+    "assess-decide": "Assessment slug",
+    "init": "Target directory and script variant",
+    "uninstall": "Scope: components, commands or everything",
+    "overlay": "Overlay YAML file",
+    "workflow": "Workflow id and declared inputs",
+    "catalog": "URL and component type",
+    "playbook-start": "Playbook id and required parameters",
+    "playbook-resume": "Playbook id and project path",
+    "playbook-compose": "Stage ids in order and a name",
+    "plan-init": "Plan folder and vault path",
+    "plan-import": "Plan folder",
+    "today": "Plan folder",
+    "close": "Plan folder and evidence",
+    "week": "Plan folder",
+    "month": "Plan folder",
+    "gate": "Phase number and evidence",
+    "doc": "Markdown path and optional PDF output path",
+    "deploy": "Release scope and target environment",
+    "publish": "Artifact and destination",
+    "proposal": "Client, scope and fee",
+    "security-review": "System, scope and evidence",
+}
+
+
+def _mode_purpose(text: str) -> str:
+    marker = "## Purpose"
+    if marker not in text:
+        return ""
+    part = text.split(marker, 1)[1]
+    part = part.split("\n## ", 1)[0]
+    lines = [line.strip() for line in part.splitlines() if line.strip()]
+    return " ".join(lines)[:400]
+
+
+def feature_catalog() -> dict:
+    categories = []
+    features = []
+    for cid, ids in FEATURE_GROUPS.items():
+        label, desc = FEATURE_CATEGORY_LABELS[cid]
+        cat_features = []
+        for mid in ids:
+            path = MODES / f"{mid}.md"
+            if not path.is_file():
+                continue
+            text = read_text(path)
+            heading = text.splitlines()[0].removeprefix("# Mode: ").strip() if text else mid
+            purpose = _mode_purpose(text) or f"Run the {mid.replace('-', ' ')} mode."
+            usage = f"$sdd mode {mid}"
+            if mid == "playbook-start":
+                usage = "$sdd playbook open <playbook-id>"
+            elif mid == "playbook-resume":
+                usage = "$sdd playbook resume <playbook-id> --path <project>"
+            elif mid == "playbook-compose":
+                usage = "$sdd playbook compose --name <name> --stages <a,b,c>"
+            item = {
+                "id": mid,
+                "name": heading,
+                "category": cid,
+                "purpose": purpose,
+                "inputs": FEATURE_INPUTS.get(mid, "Only the inputs the mode asks for"),
+                "usage": usage,
+                "related": [x for x in ids if x != mid][:4],
+            }
+            cat_features.append(item)
+            features.append(item)
+        categories.append(
+            {"id": cid, "name": label, "description": desc, "count": len(cat_features)}
+        )
+    return {
+        "root": {
+            "question": "What should the SDD engine do?",
+            "header": "SDD engine",
+            "options": [
+                {
+                    "label": "Start a playbook",
+                    "description": "Browse stage-gated workflows, then resume or start a project.",
+                },
+                {
+                    "label": "Explore all features",
+                    "description": "Browse or search every individual SDD feature, inspect details and run it.",
+                },
+            ],
+            "multiple": False,
+        },
+        "playbook_flow": ["domain", "playbook", "project"],
+        "categories": categories,
+        "features": features,
+    }
+
+
+def menu_payload(category: str | None = None, search: str | None = None) -> dict:
+    catalog = feature_catalog()
+    features = catalog["features"]
+    if category:
+        features = [f for f in features if f["category"] == category]
+    if search:
+        needle = search.lower()
+        features = [
+            f
+            for f in features
+            if needle in f["name"].lower()
+            or needle in f["purpose"].lower()
+            or needle in f["id"].lower()
+        ]
+    catalog["features"] = features
+    if category:
+        catalog["category"] = next((c for c in catalog["categories"] if c["id"] == category), None)
+    return catalog
+
+
 def playbook_catalog() -> dict:
     if not PLAYBOOK_CATALOG.is_file():
         die("playbook catalog missing (run scripts/gen_playbooks.py)")
@@ -2535,7 +2740,7 @@ def playbook_open(pid: str, path: str | None = None, force: bool = False) -> dic
     options = [
         {
             "label": row["name"],
-            "description": f"{row['path']} ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â {row['progress']['stage_name'] or 'not started'} "
+            "description": f"{row['path']} ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â {row['progress']['stage_name'] or 'not started'} "
             f"({row['progress']['completed_stages']}/{row['progress']['total_stages']} stages)",
         }
         for row in rows[:20]
@@ -3129,7 +3334,7 @@ def _brainstorm_request(stage: dict, question: dict) -> dict:
                 for prompt in prompts
             ]
         },
-        "then": "Return a shortlist of 4ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“8 options with descriptions. Offer optional Parallel research, then ask the original question again.",
+        "then": "Return a shortlist of 4ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ8 options with descriptions. Offer optional Parallel research, then ask the original question again.",
         "original_question_tool": _question_tool_question(question),
     }
 
@@ -4114,7 +4319,7 @@ def plan_today(
         "progress": {"done": sum(1 for t in tasks if t["done"]), "total": len(tasks)},
     }
     context = [
-        f"# {phase['title']} ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â Week {cur['week']}, Day {cur['day']}",
+        f"# {phase['title']} ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â Week {cur['week']}, Day {cur['day']}",
         "",
     ]
     if week.get("title"):
@@ -4212,7 +4417,7 @@ def plan_month(folder: Path) -> dict:
     cur = st["cursor"]
     phase = _phase_by_number(model, cur["phase"])
     lines = [
-        f"# Phase {phase['number']} ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â monthly checkpoint",
+        f"# Phase {phase['number']} ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â monthly checkpoint",
         "",
         f"**Phase:** {phase['title']}",
         f"**Cursor:** week {cur['week']}, day {cur['day']}",
@@ -4224,7 +4429,7 @@ def plan_month(folder: Path) -> dict:
         total += len(week["tasks"])
         done += wdone
         lines.append(
-            f"- Week {week['number']}: {wdone}/{len(week['tasks'])} ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â {week['title']}"
+            f"- Week {week['number']}: {wdone}/{len(week['tasks'])} ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â {week['title']}"
         )
     lines += ["", f"**Phase progress:** {done}/{total} scheduled tasks", "", "## Gate", ""]
     lines += [f"- {g}" for g in phase.get("gate_criteria", [])]
@@ -4256,7 +4461,7 @@ def plan_close(
     lines = [
         f"# {date}",
         "",
-        f"**Phase:** {pack['phase']} ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â {pack['phase_title']}",
+        f"**Phase:** {pack['phase']} ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â {pack['phase_title']}",
         f"**Week {pack['week']}, Day {pack['day']}**",
         "",
         "## Shipped",
@@ -4526,7 +4731,7 @@ def markdown_to_pdf(src: Path, out: Path) -> dict:
             text_ = re.sub(r"^\s*[-*]\s+", "", line)
             story.append(
                 Paragraph(
-                    "ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ "
+                    "ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ "
                     + _md_inline(text_),
                     body,
                 )
@@ -4689,7 +4894,7 @@ def plan_doc_render(folder: Path, phase_no: int, pdf: bool = True) -> dict:
             text_ = re.sub(r"^\s*[-*]\s+", "", line)
             story.append(
                 Paragraph(
-                    "ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ "
+                    "ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ "
                     + _md_inline(text_),
                     body,
                 )
@@ -5098,6 +5303,10 @@ def build_parser():
     x = ps.add_parser("stages")
     x.add_argument("--path", default=".")
 
+    p = sub.add_parser("menu")
+    p.add_argument("--category")
+    p.add_argument("--search")
+
     p = sub.add_parser("doc")
     add_common(p)
     ds = p.add_subparsers(dest="doc_action")
@@ -5234,6 +5443,10 @@ def main(argv=None) -> int:
             },
             True,
         )
+        return EXIT_OK
+
+    if args.cmd == "menu":
+        emit(menu_payload(args.category, args.search), True)
         return EXIT_OK
 
     if args.cmd == "mode":
