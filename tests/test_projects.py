@@ -191,6 +191,7 @@ def test_default_projects_root_is_d_projects(tmp_path: Path, monkeypatch: pytest
 
 
 def test_new_project_without_path_uses_default_root(tmp_path: Path):
+    Path(os.environ["SDD_PROJECTS_ROOT"]).mkdir(parents=True, exist_ok=True)
     result = run_sdd(
         "playbook",
         "new",
