@@ -55,6 +55,16 @@ steps:
     message: "Gate 5: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
     options: [approve, reject]
     on_reject: abort
+  - id: "setup"
+    command: "sdd.status"
+    input:
+      args: "complete stage Set up the workspace for Content Engine"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "content_engine_setup_verdict"
+    message: "Gate 6: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
+    options: [approve, reject]
+    on_reject: abort
   - id: "strategy"
     command: "sdd.assess-define"
     input:
@@ -62,7 +72,7 @@ steps:
   - id: "gate-strategy"
     type: gate
     verdict_input: "content_engine_strategy_verdict"
-    message: "Gate 6: Strategy. Evidence: Audience and goal; Cadence realistic"
+    message: "Gate 7: Strategy. Evidence: Audience and goal; Cadence realistic"
     options: [approve, reject]
     on_reject: abort
   - id: "calendar"
@@ -72,7 +82,7 @@ steps:
   - id: "gate-calendar"
     type: gate
     verdict_input: "content_engine_calendar_verdict"
-    message: "Gate 7: Calendar. Evidence: Pipeline coverage; Repurposing plan"
+    message: "Gate 8: Calendar. Evidence: Pipeline coverage; Repurposing plan"
     options: [approve, reject]
     on_reject: abort
   - id: "produce"
@@ -82,7 +92,7 @@ steps:
   - id: "gate-produce"
     type: gate
     verdict_input: "content_engine_produce_verdict"
-    message: "Gate 8: Produce. Evidence: Two-source rule; Edited and accessible"
+    message: "Gate 9: Produce. Evidence: Two-source rule; Edited and accessible"
     options: [approve, reject]
     on_reject: abort
   - id: "distribute"
@@ -92,7 +102,7 @@ steps:
   - id: "gate-distribute"
     type: gate
     verdict_input: "content_engine_distribute_verdict"
-    message: "Gate 9: Distribute. Evidence: Links and metadata verified; Tracking"
+    message: "Gate 10: Distribute. Evidence: Links and metadata verified; Tracking"
     options: [approve, reject]
     on_reject: abort
   - id: "measure"
@@ -102,17 +112,7 @@ steps:
   - id: "gate-measure"
     type: gate
     verdict_input: "content_engine_measure_verdict"
-    message: "Gate 10: Measure and iterate. Evidence: Metrics reviewed; Next cycle decisions"
-    options: [approve, reject]
-    on_reject: abort
-  - id: "closeout"
-    command: "sdd.doc"
-    input:
-      args: "complete stage Close out and hand over for Content Engine"
-  - id: "gate-closeout"
-    type: gate
-    verdict_input: "content_engine_closeout_verdict"
-    message: "Gate 11: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 11: Measure and iterate. Evidence: Metrics reviewed; Next cycle decisions"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -153,5 +153,25 @@ steps:
     type: gate
     verdict_input: "content_engine_closeout_verdict"
     message: "Gate 15: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Content Engine"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "content_engine_closeout_verdict"
+    message: "Gate 16: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Content Engine"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "content_engine_closeout_verdict"
+    message: "Gate 17: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort

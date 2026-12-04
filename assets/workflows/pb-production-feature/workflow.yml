@@ -65,6 +65,16 @@ steps:
     message: "Gate 6: Set up the workspace. Evidence: Project initialized; Active feature recorded; Template stack resolves"
     options: [approve, reject]
     on_reject: abort
+  - id: "setup"
+    command: "sdd.init"
+    input:
+      args: "complete stage Set up the workspace for Production Feature"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "production_feature_setup_verdict"
+    message: "Gate 7: Set up the workspace. Evidence: Project initialized; Active feature recorded; Template stack resolves"
+    options: [approve, reject]
+    on_reject: abort
   - id: "baseline"
     command: "sdd.status"
     input:
@@ -72,7 +82,7 @@ steps:
   - id: "gate-baseline"
     type: gate
     verdict_input: "production_feature_baseline_verdict"
-    message: "Gate 7: Baseline and risk. Evidence: Affected paths identified; Risk class recorded"
+    message: "Gate 8: Baseline and risk. Evidence: Affected paths identified; Risk class recorded"
     options: [approve, reject]
     on_reject: abort
   - id: "specify"
@@ -82,7 +92,7 @@ steps:
   - id: "gate-specify"
     type: gate
     verdict_input: "production_feature_specify_verdict"
-    message: "Gate 8: Specify and clarify. Evidence: Acceptance criteria; Edge cases; Non-goals"
+    message: "Gate 9: Specify and clarify. Evidence: Acceptance criteria; Edge cases; Non-goals"
     options: [approve, reject]
     on_reject: abort
   - id: "plan"
@@ -92,7 +102,7 @@ steps:
   - id: "gate-plan"
     type: gate
     verdict_input: "production_feature_plan_verdict"
-    message: "Gate 9: Plan, checklist, tasks. Evidence: Constitution check; Traceability complete"
+    message: "Gate 10: Plan, checklist, tasks. Evidence: Constitution check; Traceability complete"
     options: [approve, reject]
     on_reject: abort
   - id: "build"
@@ -102,7 +112,7 @@ steps:
   - id: "gate-build"
     type: gate
     verdict_input: "production_feature_build_verdict"
-    message: "Gate 10: Implement. Evidence: Tests added for new logic; No unrelated changes"
+    message: "Gate 11: Implement. Evidence: Tests added for new logic; No unrelated changes"
     options: [approve, reject]
     on_reject: abort
   - id: "verify"
@@ -112,7 +122,7 @@ steps:
   - id: "gate-verify"
     type: gate
     verdict_input: "production_feature_verify_verdict"
-    message: "Gate 11: Verify. Evidence: Reproduction passes; No critical findings"
+    message: "Gate 12: Verify. Evidence: Reproduction passes; No critical findings"
     options: [approve, reject]
     on_reject: abort
   - id: "release"
@@ -122,7 +132,7 @@ steps:
   - id: "gate-release"
     type: gate
     verdict_input: "production_feature_release_verdict"
-    message: "Gate 12: Release. Evidence: CI green; Smoke passes; Rollback ready"
+    message: "Gate 13: Release. Evidence: CI green; Smoke passes; Rollback ready"
     options: [approve, reject]
     on_reject: abort
   - id: "performance"
@@ -132,7 +142,7 @@ steps:
   - id: "gate-performance"
     type: gate
     verdict_input: "production_feature_performance_verdict"
-    message: "Gate 13: Performance and capacity. Evidence: Budgets met under peak; Capacity headroom recorded"
+    message: "Gate 14: Performance and capacity. Evidence: Budgets met under peak; Capacity headroom recorded"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -142,7 +152,7 @@ steps:
   - id: "gate-closeout"
     type: gate
     verdict_input: "production_feature_closeout_verdict"
-    message: "Gate 14: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 15: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort
   - id: "performance"
@@ -152,7 +162,7 @@ steps:
   - id: "gate-performance"
     type: gate
     verdict_input: "production_feature_performance_verdict"
-    message: "Gate 15: Performance and capacity. Evidence: Budgets met under peak; Capacity headroom recorded"
+    message: "Gate 16: Performance and capacity. Evidence: Budgets met under peak; Capacity headroom recorded"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -162,7 +172,7 @@ steps:
   - id: "gate-closeout"
     type: gate
     verdict_input: "production_feature_closeout_verdict"
-    message: "Gate 16: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 17: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort
   - id: "performance"
@@ -172,7 +182,7 @@ steps:
   - id: "gate-performance"
     type: gate
     verdict_input: "production_feature_performance_verdict"
-    message: "Gate 17: Performance and capacity. Evidence: Budgets met under peak; Capacity headroom recorded"
+    message: "Gate 18: Performance and capacity. Evidence: Budgets met under peak; Capacity headroom recorded"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -182,7 +192,7 @@ steps:
   - id: "gate-closeout"
     type: gate
     verdict_input: "production_feature_closeout_verdict"
-    message: "Gate 18: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 19: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort
   - id: "performance"
@@ -192,7 +202,7 @@ steps:
   - id: "gate-performance"
     type: gate
     verdict_input: "production_feature_performance_verdict"
-    message: "Gate 19: Performance and capacity. Evidence: Budgets met under peak; Capacity headroom recorded"
+    message: "Gate 20: Performance and capacity. Evidence: Budgets met under peak; Capacity headroom recorded"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -202,7 +212,7 @@ steps:
   - id: "gate-closeout"
     type: gate
     verdict_input: "production_feature_closeout_verdict"
-    message: "Gate 20: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 21: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort
   - id: "performance"
@@ -212,7 +222,7 @@ steps:
   - id: "gate-performance"
     type: gate
     verdict_input: "production_feature_performance_verdict"
-    message: "Gate 21: Performance and capacity. Evidence: Budgets met under peak; Capacity headroom recorded"
+    message: "Gate 22: Performance and capacity. Evidence: Budgets met under peak; Capacity headroom recorded"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -222,7 +232,7 @@ steps:
   - id: "gate-closeout"
     type: gate
     verdict_input: "production_feature_closeout_verdict"
-    message: "Gate 22: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 23: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort
   - id: "performance"
@@ -232,7 +242,7 @@ steps:
   - id: "gate-performance"
     type: gate
     verdict_input: "production_feature_performance_verdict"
-    message: "Gate 23: Performance and capacity. Evidence: Budgets met under peak; Capacity headroom recorded"
+    message: "Gate 24: Performance and capacity. Evidence: Budgets met under peak; Capacity headroom recorded"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -242,6 +252,26 @@ steps:
   - id: "gate-closeout"
     type: gate
     verdict_input: "production_feature_closeout_verdict"
-    message: "Gate 24: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 25: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "performance"
+    command: "sdd.deploy"
+    input:
+      args: "complete stage Performance and capacity for Production Feature"
+  - id: "gate-performance"
+    type: gate
+    verdict_input: "production_feature_performance_verdict"
+    message: "Gate 26: Performance and capacity. Evidence: Budgets met under peak; Capacity headroom recorded"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Production Feature"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "production_feature_closeout_verdict"
+    message: "Gate 27: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort

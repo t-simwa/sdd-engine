@@ -3463,6 +3463,17 @@ def _question_tool_question(question: dict) -> dict:
                 "action": "select-recommended",
             }
         )
+
+    def order(option: dict) -> tuple:
+        if option.get("recommended"):
+            return (0, 0)
+        if option.get("action") == "select-recommended":
+            return (1, 0)
+        if option.get("action"):
+            return (3, 0)
+        return (2, 0)
+
+    options.sort(key=order)
     return {
         "question": question["prompt"],
         "header": (question.get("section") or "Stage input")[:30],
@@ -3579,24 +3590,29 @@ def _brainstorm_request(stage: dict, question: dict) -> dict:
     prompts = prompts[:4]
     option_bank = [
         {
-            "label": "Explore user value",
-            "description": "Focus on whether the user truly needs this and what evidence would prove it.",
+            "label": "Explore user value (Recommended)",
+            "description": "Recommended: focus on whether the user truly needs this and what evidence would prove it.",
+            "recommended": True,
+        },
+        {
+            "label": "Explore risk (Recommended)",
+            "description": "Recommended: focus on what could cause harm, failure or an irreversible decision.",
+            "recommended": True,
+        },
+        {
+            "label": "Research this direction (Recommended)",
+            "description": "Recommended: use Parallel web search and fetch to validate this direction with cited evidence before shortlisting options.",
+            "recommended": True,
         },
         {
             "label": "Explore feasibility",
             "description": "Focus on whether the team can build and operate it within real constraints.",
-        },
-        {
-            "label": "Explore risk",
-            "description": "Focus on what could cause harm, failure or an irreversible decision.",
+            "recommended": False,
         },
         {
             "label": "Explore alternatives",
             "description": "Compare credible alternatives, including doing nothing or buying instead of building.",
-        },
-        {
-            "label": "Research this direction",
-            "description": "Use Parallel web search and fetch to validate this direction with cited evidence before shortlisting options.",
+            "recommended": False,
         },
     ]
     return {

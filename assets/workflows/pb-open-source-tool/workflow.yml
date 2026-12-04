@@ -65,6 +65,16 @@ steps:
     message: "Gate 6: Set up the workspace. Evidence: Project initialized; Active feature recorded; Template stack resolves"
     options: [approve, reject]
     on_reject: abort
+  - id: "setup"
+    command: "sdd.init"
+    input:
+      args: "complete stage Set up the workspace for Open-Source Tool"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "open_source_tool_setup_verdict"
+    message: "Gate 7: Set up the workspace. Evidence: Project initialized; Active feature recorded; Template stack resolves"
+    options: [approve, reject]
+    on_reject: abort
   - id: "specify"
     command: "sdd.specify"
     input:
@@ -72,7 +82,7 @@ steps:
   - id: "gate-specify"
     type: gate
     verdict_input: "open_source_tool_specify_verdict"
-    message: "Gate 7: Specify the interface. Evidence: Public surface named; Compatibility policy"
+    message: "Gate 8: Specify the interface. Evidence: Public surface named; Compatibility policy"
     options: [approve, reject]
     on_reject: abort
   - id: "build"
@@ -82,7 +92,7 @@ steps:
   - id: "gate-build"
     type: gate
     verdict_input: "open_source_tool_build_verdict"
-    message: "Gate 8: Build and test. Evidence: Tests cover failure paths; Cross-platform check"
+    message: "Gate 9: Build and test. Evidence: Tests cover failure paths; Cross-platform check"
     options: [approve, reject]
     on_reject: abort
   - id: "docs"
@@ -92,7 +102,7 @@ steps:
   - id: "gate-docs"
     type: gate
     verdict_input: "open_source_tool_docs_verdict"
-    message: "Gate 9: Document. Evidence: Stranger can install and run; Examples tested"
+    message: "Gate 10: Document. Evidence: Stranger can install and run; Examples tested"
     options: [approve, reject]
     on_reject: abort
   - id: "release"
@@ -102,7 +112,7 @@ steps:
   - id: "gate-release"
     type: gate
     verdict_input: "open_source_tool_release_verdict"
-    message: "Gate 10: Release. Evidence: Tag and artifacts verified; Install path tested"
+    message: "Gate 11: Release. Evidence: Tag and artifacts verified; Install path tested"
     options: [approve, reject]
     on_reject: abort
   - id: "community"
@@ -112,7 +122,7 @@ steps:
   - id: "gate-community"
     type: gate
     verdict_input: "open_source_tool_community_verdict"
-    message: "Gate 11: Community surface. Evidence: Contribution path documented; Triage policy"
+    message: "Gate 12: Community surface. Evidence: Contribution path documented; Triage policy"
     options: [approve, reject]
     on_reject: abort
   - id: "maintain"
@@ -122,7 +132,7 @@ steps:
   - id: "gate-maintain"
     type: gate
     verdict_input: "open_source_tool_maintain_verdict"
-    message: "Gate 12: Maintain. Evidence: Owner named; Upgrade policy written"
+    message: "Gate 13: Maintain. Evidence: Owner named; Upgrade policy written"
     options: [approve, reject]
     on_reject: abort
   - id: "community-growth"
@@ -132,7 +142,7 @@ steps:
   - id: "gate-community-growth"
     type: gate
     verdict_input: "open_source_tool_community-growth_verdict"
-    message: "Gate 13: Community and DevRel. Evidence: Contribution path tested; Response commitments stated"
+    message: "Gate 14: Community and DevRel. Evidence: Contribution path tested; Response commitments stated"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -142,7 +152,7 @@ steps:
   - id: "gate-closeout"
     type: gate
     verdict_input: "open_source_tool_closeout_verdict"
-    message: "Gate 14: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 15: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort
   - id: "community-growth"
@@ -152,7 +162,7 @@ steps:
   - id: "gate-community-growth"
     type: gate
     verdict_input: "open_source_tool_community-growth_verdict"
-    message: "Gate 15: Community and DevRel. Evidence: Contribution path tested; Response commitments stated"
+    message: "Gate 16: Community and DevRel. Evidence: Contribution path tested; Response commitments stated"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -162,7 +172,7 @@ steps:
   - id: "gate-closeout"
     type: gate
     verdict_input: "open_source_tool_closeout_verdict"
-    message: "Gate 16: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 17: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort
   - id: "community-growth"
@@ -172,7 +182,7 @@ steps:
   - id: "gate-community-growth"
     type: gate
     verdict_input: "open_source_tool_community-growth_verdict"
-    message: "Gate 17: Community and DevRel. Evidence: Contribution path tested; Response commitments stated"
+    message: "Gate 18: Community and DevRel. Evidence: Contribution path tested; Response commitments stated"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -182,7 +192,7 @@ steps:
   - id: "gate-closeout"
     type: gate
     verdict_input: "open_source_tool_closeout_verdict"
-    message: "Gate 18: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 19: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort
   - id: "community-growth"
@@ -192,7 +202,7 @@ steps:
   - id: "gate-community-growth"
     type: gate
     verdict_input: "open_source_tool_community-growth_verdict"
-    message: "Gate 19: Community and DevRel. Evidence: Contribution path tested; Response commitments stated"
+    message: "Gate 20: Community and DevRel. Evidence: Contribution path tested; Response commitments stated"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -202,7 +212,7 @@ steps:
   - id: "gate-closeout"
     type: gate
     verdict_input: "open_source_tool_closeout_verdict"
-    message: "Gate 20: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 21: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort
   - id: "community-growth"
@@ -212,7 +222,7 @@ steps:
   - id: "gate-community-growth"
     type: gate
     verdict_input: "open_source_tool_community-growth_verdict"
-    message: "Gate 21: Community and DevRel. Evidence: Contribution path tested; Response commitments stated"
+    message: "Gate 22: Community and DevRel. Evidence: Contribution path tested; Response commitments stated"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -222,7 +232,7 @@ steps:
   - id: "gate-closeout"
     type: gate
     verdict_input: "open_source_tool_closeout_verdict"
-    message: "Gate 22: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 23: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort
   - id: "community-growth"
@@ -232,7 +242,7 @@ steps:
   - id: "gate-community-growth"
     type: gate
     verdict_input: "open_source_tool_community-growth_verdict"
-    message: "Gate 23: Community and DevRel. Evidence: Contribution path tested; Response commitments stated"
+    message: "Gate 24: Community and DevRel. Evidence: Contribution path tested; Response commitments stated"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -242,6 +252,26 @@ steps:
   - id: "gate-closeout"
     type: gate
     verdict_input: "open_source_tool_closeout_verdict"
-    message: "Gate 24: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 25: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "community-growth"
+    command: "sdd.publish"
+    input:
+      args: "complete stage Community and DevRel for Open-Source Tool"
+  - id: "gate-community-growth"
+    type: gate
+    verdict_input: "open_source_tool_community-growth_verdict"
+    message: "Gate 26: Community and DevRel. Evidence: Contribution path tested; Response commitments stated"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Open-Source Tool"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "open_source_tool_closeout_verdict"
+    message: "Gate 27: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort

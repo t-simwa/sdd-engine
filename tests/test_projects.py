@@ -217,6 +217,12 @@ def test_every_question_has_recommended_options(tmp_path: Path):
     for stage in book["stages"]:
         for question in stage["questions"]:
             assert any(o.get("recommended") for o in question["options"])
+            normal = [o for o in question["options"] if not o.get("action")]
+            recommended = [o for o in normal if o.get("recommended")]
+            if question["multiple"]:
+                assert len(recommended) >= 2
+            else:
+                assert len(recommended) == 1
             assert question["select_all_recommended"] is True
             assert all(o.get("rationale") for o in question["options"])
             assert all(o.get("confidence") for o in question["options"])
@@ -258,3 +264,35 @@ def test_intake_ingests_plan_and_records_conflicts(tmp_path: Path):
         o["label"] == "Use both and show conflicts" and o["recommended"]
         for o in result["input_source_prompt"]["options"]
     )
+
+
+def test_question_tool_puts_recommended_options_first(project: Path):
+    started = _new(project)
+    for batch in started["question_batches"]:
+        for question in batch["question_tool"]["questions"]:
+            flags = [bool(o.get("recommended")) for o in question["options"]]
+            first_non = flags.index(False) if False in flags else len(flags)
+            assert all(flags[:first_non])
+            assert not any(flags[first_non:])
+
+
+def test_brainstorm_recommendations_are_first_and_multiple(project: Path):
+    _new(project)
+    result = run_sdd(
+        "playbook",
+        "answer",
+        "product-zero-to-one",
+        "--stage",
+        "discovery",
+        "--question",
+        "outcome",
+        "--brainstorm",
+        "--path",
+        project,
+    )
+    for question in result["brainstorm_request"]["question_tool"]["questions"]:
+        options = question["options"]
+        assert sum(1 for o in options if o["recommended"]) >= 2
+        flags = [bool(o["recommended"]) for o in options]
+        first_non = flags.index(False) if False in flags else len(flags)
+        assert all(flags[:first_non])
