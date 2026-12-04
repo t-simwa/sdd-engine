@@ -2843,7 +2843,24 @@ ASCII:
 Setup -> Stage -> Gate -> Stage -> Gate -> ... -> Closeout
 ```
 
-## 8.2 Run one
+## 8.2 Choose or resume a project
+
+Every started project is recorded in a machine-wide registry and mirrored in
+`.specify/sdd-project.json`. New projects default to `<USERPROFILE>/sdd-projects/<slug>`.
+
+```powershell
+$sdd playbook open product-zero-to-one
+$sdd playbook open product-zero-to-one --project "<EXISTING SDD PROJECT>"
+$sdd playbook new product-zero-to-one --name "..." --param product="..." --param stack="..."
+$sdd playbook projects --playbook product-zero-to-one --verify
+$sdd playbook dashboard
+```
+
+Resume restores the exact stage, next unanswered question, partial answers, research, brainstorms,
+deferrals, gate evidence and Git checkpoint. The registry also supports pin, archive, rename,
+relocate, export/import and generated project locking.
+
+## 8.3 Run one
 
 ```powershell
 $sdd playbook list --domain software

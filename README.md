@@ -14,10 +14,25 @@ dependency-free Python engine that also runs GitHub Spec Kit's complete feature 
 - **Idea assessment**: intake → research → define → shape → decide.
 - **Plan execution**: import long-horizon plans, day packs, evidence ticks, weekly/monthly reviews, gates, metrics, Obsidian vault export.
 - **Playbooks**: 27 end-to-end, stage-gated workflows across software, business, plan, research, writing, data, security, career and automation.
+- **Project registry**: resume any started project from the exact stage and question, or start a new one under a default projects root.
 - **Engine operations**: extensions, presets, bundles, catalogs, auth, hooks, workflows, overlays, steps, functions, upgrade and uninstall.
 
 Every stage gate requires evidence. Overrides are recorded with a verbatim reason. Nothing auto-executes
 hooks, and shell steps require per-run approval.
+
+## Resume or start a project
+
+```powershell
+sdd playbook open product-zero-to-one
+sdd playbook new product-zero-to-one --name "My Product" --param product="My Product" --param stack="Python"
+sdd playbook projects --playbook product-zero-to-one --verify
+sdd playbook dashboard
+```
+
+Started projects are recorded globally in `~/.config/kilo/sdd-engine/projects.json` and mirrored in
+each project at `.specify/sdd-project.json`. New projects default to `~/sdd-projects/<slug>`.
+Answers, research, gates, brainstorms, deferrals and Git checkpoints are recorded so resume returns
+to the exact stage and next question.
 
 ## Install
 

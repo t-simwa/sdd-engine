@@ -66,13 +66,16 @@ Playbooks are end-to-end workflows where **every stage ends with a gate**. The c
 
 2. Run `playbook list --domain <domain>` and present the returned playbooks (id, name, purpose).
    Ask which one. If the user names one directly, skip this question.
-3. Ask every required parameter for that playbook (from `playbook show <id>`): product/idea,
-   stack, constraints, client, fee, audience, topic, data, system, target roles. Never invent them.
-4. Start it:
-
-```powershell
-$sdd playbook start <id> --path "<PROJECT>" --param key="value"
-```
+3. Run `$sdd playbook open <id>` and present its `next_question`:
+   - resume a known project from the returned list;
+   - open another existing SDD project with `$sdd playbook open <id> --project "<PATH>"`;
+   - start a new project with `$sdd playbook new <id> --name "<NAME>" --param key="value"`.
+   New projects default to `<USERPROFILE>\sdd-projects\<slug>` unless the user supplies `--path`.
+   The project is registered globally and mirrored in `.specify/sdd-project.json` immediately.
+4. If the user chose an existing project, run:
+   `$sdd playbook resume <id> --path "<PROJECT>"` (or the `--stage` they name).
+   If new, ask every required parameter from `playbook show <id>` and run `playbook new`.
+   Never invent parameters.
 
 5. Execute the returned stage: run its modes in the listed order, following each mode document.
    Produce the artifacts the stage names.
@@ -81,8 +84,11 @@ $sdd playbook start <id> --path "<PROJECT>" --param key="value"
 7. `$sdd playbook next <id>` and repeat. Stop when the user stops; report the current stage, the
    evidence recorded, and the next gate.
 
-**Resume** an existing playbook with `playbook status` (choose an id if several) and continue from
-the active stage.
+**Resume** an existing playbook with `playbook open <id>` or `playbook projects --playbook <id>`;
+choose a project and continue from the exact stage, question and saved answer. Use
+`playbook projects --verify` to detect changed state, `playbook relocate` for moved folders,
+`playbook project` for pin/archive/rename, `playbook dashboard` for portfolio progress, and
+`playbook export` / `playbook import` for portable state bundles.
 
 **Compose a custom playbook**: choose *Engine Operations* → `playbook-compose` (or run
 `playbook stages`, pick an ordered set, then `playbook compose --name "..." --stages a,b,c`).

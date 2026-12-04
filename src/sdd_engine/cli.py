@@ -2178,6 +2178,507 @@ def _custom_defs(path: Path = Path(".")) -> list:
     return out
 
 
+def _projects_root() -> Path:
+    env = os.environ.get("SDD_PROJECTS_ROOT")
+    return Path(env).expanduser().resolve() if env else (Path.home() / "sdd-projects")
+
+
+def _registry_path() -> Path:
+    env = os.environ.get("SDD_PROJECTS_REGISTRY")
+    if env:
+        return Path(env).expanduser().resolve()
+    return Path.home() / ".config" / "kilo" / "sdd-engine" / "projects.json"
+
+
+def _project_mirror(path: Path) -> Path:
+    return path / ".specify" / "sdd-project.json"
+
+
+def _canonical(path: Path) -> Path:
+    return path.expanduser().resolve()
+
+
+def _read_registry() -> dict:
+    return read_json(_registry_path(), {"version": 1, "updated_at": None, "projects": {}})
+
+
+def _write_registry(registry: dict) -> None:
+    registry["updated_at"] = now()
+    write_json(_registry_path(), registry)
+
+
+def _project_id(path: Path) -> str:
+    text = str(_canonical(path)).lower()
+    return "prj-" + hashlib.sha1(text.encode("utf-8")).hexdigest()[:10]
+
+
+def _git_snapshot(path: Path) -> dict:
+    def run(*args):
+        try:
+            proc = subprocess.run(
+                ["git", "-C", str(path), *args],
+                capture_output=True,
+                text=True,
+                timeout=4,
+                check=False,
+            )
+            return proc.stdout.strip() if proc.returncode == 0 else ""
+        except (OSError, subprocess.SubprocessError):
+            return ""
+
+    return {
+        "branch": run("rev-parse", "--abbrev-ref", "HEAD"),
+        "commit": run("rev-parse", "HEAD"),
+        "dirty": bool(run("status", "--porcelain")),
+        "remote": run("remote", "get-url", "origin"),
+    }
+
+
+def _read_project_mirror(path: Path) -> dict:
+    data = read_json(_project_mirror(path), {})
+    return data if isinstance(data, dict) else {}
+
+
+def _project_name(path: Path, params: dict | None = None) -> str:
+    params = params or {}
+    return (
+        params.get("name")
+        or params.get("product")
+        or params.get("idea")
+        or params.get("client")
+        or path.name
+        or "SDD project"
+    )
+
+
+def _register_project(
+    path: Path,
+    playbook_id: str | None = None,
+    params: dict | None = None,
+    name: str | None = None,
+    create: bool = False,
+) -> dict:
+    path = _canonical(path)
+    if create:
+        path.mkdir(parents=True, exist_ok=True)
+        (path / ".specify" / "playbooks").mkdir(parents=True, exist_ok=True)
+    registry = _read_registry()
+    projects = registry.setdefault("projects", {})
+    mirror = _read_project_mirror(path)
+    pid = mirror.get("id") or _project_id(path)
+    record = projects.get(pid) or mirror or {}
+    record.update(
+        {
+            "id": pid,
+            "name": name or record.get("name") or _project_name(path, params),
+            "path": str(path),
+            "created_at": record.get("created_at") or now(),
+            "updated_at": now(),
+            "last_opened_at": now(),
+            "pinned": bool(record.get("pinned", False)),
+            "archived": bool(record.get("archived", False)),
+            "playbooks": record.get("playbooks", {}),
+        }
+    )
+    record.update(_git_snapshot(path))
+    if playbook_id:
+        entry = record["playbooks"].setdefault(playbook_id, {})
+        entry.setdefault("started_at", now())
+        entry["updated_at"] = now()
+        entry["last_opened_at"] = now()
+    if record.get("remote"):
+        twin = next(
+            (
+                other
+                for other in projects.values()
+                if other.get("id") != pid and other.get("remote") == record["remote"]
+            ),
+            None,
+        )
+        record["duplicate_of"] = twin.get("id") if twin else None
+    projects[pid] = record
+    _write_registry(registry)
+    _project_mirror(path).parent.mkdir(parents=True, exist_ok=True)
+    write_json(_project_mirror(path), record)
+    return record
+
+
+def _project_state_hash(path: Path, pid: str) -> str:
+    state = _pb_state(path, pid)
+    if not state.is_file():
+        return ""
+    return hashlib.sha256(state.read_bytes()).hexdigest()
+
+
+def _file_manifest(path: Path, pid: str) -> dict:
+    base = _pb_base(path) / pid
+    files = {}
+    state = _pb_state(path, pid)
+    candidates = [state]
+    if base.is_dir():
+        candidates += [p for p in base.rglob("*") if p.is_file()]
+    for item in candidates:
+        if not item.is_file():
+            continue
+        try:
+            rel = str(item.relative_to(path)).replace("\\", "/")
+            files[rel] = hashlib.sha256(item.read_bytes()).hexdigest()
+        except OSError:
+            continue
+    return files
+
+
+def _sync_project(path: Path, pid: str, state: dict | None = None) -> dict:
+    state = state or playbook_load(path, pid)
+    record = _register_project(path, pid)
+    current = int(state.get("current", 0))
+    stages = state.get("stages", [])
+    stage = stages[current] if current < len(stages) else {}
+    entry = record["playbooks"].setdefault(pid, {})
+    entry.update(
+        {
+            "status": state.get("status", "running"),
+            "current": current,
+            "stage": stage.get("id"),
+            "stage_name": stage.get("name"),
+            "stage_status": stage.get("status"),
+            "completed_stages": sum(1 for s in stages if s.get("status") == "passed"),
+            "total_stages": len(stages),
+            "state_hash": _project_state_hash(path, pid),
+            "files": _file_manifest(path, pid),
+            "updated_at": now(),
+            "last_opened_at": now(),
+        }
+    )
+    registry = _read_registry()
+    registry["projects"][record["id"]] = record
+    _write_registry(registry)
+    write_json(_project_mirror(path), record)
+    return record
+
+
+def _event(path: Path, pid: str, kind: str, detail: dict | None = None) -> None:
+    base = _pb_base(path) / pid
+    base.mkdir(parents=True, exist_ok=True)
+    record = {
+        "at": now(),
+        "event": kind,
+        "playbook": pid,
+        "git": _git_snapshot(path),
+        "detail": detail or {},
+    }
+    with (base / "events.jsonl").open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
+def _lock_path(path: Path, pid: str) -> Path:
+    return _pb_base(path) / f"{pid}.lock.json"
+
+
+def _lock_owner() -> str:
+    return os.environ.get("SDD_SESSION_ID") or f"ppid-{os.getppid()}"
+
+
+def _acquire_lock(path: Path, pid: str, force: bool = False) -> dict:
+    lock_path = _lock_path(path, pid)
+    lock = read_json(lock_path, {}) if lock_path.is_file() else {}
+    now_ts = time.time()
+    if lock and not force and now_ts - float(lock.get("at", 0)) < 900:
+        if lock.get("owner") != _lock_owner():
+            die(
+                "playbook is already open in another session "
+                f"({lock.get('owner')}); use --force or `playbook unlock` if that session is gone"
+            )
+    lock = {"owner": _lock_owner(), "at": now_ts, "pid": pid}
+    write_json(lock_path, lock)
+    return lock
+
+
+def _release_lock(path: Path, pid: str) -> None:
+    lock_path = _lock_path(path, pid)
+    if lock_path.is_file():
+        lock = read_json(lock_path, {})
+        if lock.get("owner") in (None, _lock_owner()):
+            lock_path.unlink(missing_ok=True)
+
+
+def _project_progress(record: dict, pid: str | None = None) -> dict:
+    entry = (record.get("playbooks") or {}).get(pid or "") if pid else None
+    if entry is None and pid:
+        entry = {}
+    return {
+        "status": (entry or {}).get("status", "not-started"),
+        "stage": (entry or {}).get("stage"),
+        "stage_name": (entry or {}).get("stage_name"),
+        "completed_stages": (entry or {}).get("completed_stages", 0),
+        "total_stages": (entry or {}).get("total_stages", 0),
+    }
+
+
+def _project_rows(pid: str | None = None, verify: bool = False) -> list:
+    registry = _read_registry()
+    rows = []
+    for record in registry.get("projects", {}).values():
+        project_path = Path(record.get("path", ""))
+        stale = not project_path.is_dir()
+        entry = (record.get("playbooks") or {}).get(pid or "")
+        if pid and not entry:
+            continue
+        if stale:
+            record["stale"] = True
+        if verify and entry:
+            actual = _project_state_hash(project_path, pid)
+            record["integrity"] = "ok" if actual == entry.get("state_hash") else "changed"
+        rows.append(
+            {
+                "id": record.get("id"),
+                "name": record.get("name"),
+                "path": record.get("path"),
+                "repo": record.get("remote"),
+                "pinned": bool(record.get("pinned")),
+                "archived": bool(record.get("archived")),
+                "stale": stale,
+                "last_opened_at": record.get("last_opened_at"),
+                "playbook": pid,
+                "progress": _project_progress(record, pid) if pid else record.get("playbooks", {}),
+                "integrity": record.get("integrity"),
+            }
+        )
+    rows.sort(
+        key=lambda r: (not r["pinned"], r["archived"], r.get("last_opened_at") or ""), reverse=False
+    )
+    return rows
+
+
+def _discover_projects() -> None:
+    root = _projects_root()
+    if not root.is_dir():
+        return
+    registry = _read_registry()
+    known = {Path(p.get("path", "")).resolve() for p in registry.get("projects", {}).values()}
+    for child in root.iterdir():
+        if not child.is_dir():
+            continue
+        has_state = (child / ".specify").is_dir() or (child / ".sdd").is_dir()
+        if has_state and child.resolve() not in known:
+            _register_project(child)
+
+
+def playbook_projects(pid: str | None = None, verify: bool = False) -> dict:
+    _discover_projects()
+    return {
+        "registry": str(_registry_path()),
+        "projects_root": str(_projects_root()),
+        "projects": _project_rows(pid, verify),
+    }
+
+
+def playbook_open(pid: str, path: str | None = None, force: bool = False) -> dict:
+    if path:
+        project = _canonical(Path(path))
+        if not project.is_dir():
+            die(f"project folder not found: {project}")
+        if not (project / ".specify").is_dir() and not (project / ".sdd").is_dir():
+            die("provided project has no SDD state; initialize it first or start a new project")
+        record = _register_project(project, pid)
+        state_file = _pb_state(project, pid)
+        if not state_file.is_file():
+            return {
+                "playbook": pid,
+                "project": record,
+                "started": False,
+                "next_question": {
+                    "question": f"{project} is registered but this playbook has not started there. What next?",
+                    "header": "Playbook open",
+                    "options": [
+                        {
+                            "label": "Start this playbook here",
+                            "description": "Begin the workflow in the selected project.",
+                        },
+                        {
+                            "label": "Choose another project",
+                            "description": "Return to the known project list.",
+                        },
+                    ],
+                    "multiple": False,
+                },
+            }
+        _acquire_lock(project, pid, force)
+        _event(project, pid, "open")
+        return {
+            "playbook": pid,
+            "project": record,
+            "started": True,
+            **playbook_resume(project, pid),
+        }
+    rows = _project_rows(pid)
+    if not rows:
+        return {
+            "playbook": pid,
+            "projects": [],
+            "next_question": {
+                "question": "No project has started this playbook yet. How should we begin?",
+                "header": "New project",
+                "options": [
+                    {
+                        "label": "Start a new project",
+                        "description": "Create a project folder under the default SDD projects root.",
+                    },
+                    {
+                        "label": "Open an existing SDD project",
+                        "description": "Register a folder that already has `.specify` or `.sdd`.",
+                    },
+                ],
+                "multiple": False,
+            },
+        }
+    options = [
+        {
+            "label": row["name"],
+            "description": f"{row['path']} ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â {row['progress']['stage_name'] or 'not started'} "
+            f"({row['progress']['completed_stages']}/{row['progress']['total_stages']} stages)",
+        }
+        for row in rows[:20]
+    ]
+    options += [
+        {
+            "label": "Open another project",
+            "description": "Provide a folder path that already contains SDD state.",
+        },
+        {
+            "label": "Start a new project",
+            "description": "Create a new project under the default projects root.",
+        },
+    ]
+    return {
+        "playbook": pid,
+        "projects": rows,
+        "projects_root": str(_projects_root()),
+        "next_question": {
+            "question": f"Resume an existing {pid} project or start a new one?",
+            "header": "Resume or new",
+            "options": options,
+            "multiple": False,
+        },
+    }
+
+
+def playbook_new(pid: str, name: str, path: str | None = None, params: dict | None = None) -> dict:
+    params = dict(params or {})
+    params.setdefault("product", name)
+    project = _canonical(Path(path)) if path else (_projects_root() / slugify(name, 5)).resolve()
+    project.mkdir(parents=True, exist_ok=True)
+    (project / ".specify" / "playbooks").mkdir(parents=True, exist_ok=True)
+    _register_project(project, pid, params=params, name=name, create=True)
+    return playbook_start(pid, project, params)
+
+
+def playbook_relocate(project_id: str, new_path: str) -> dict:
+    registry = _read_registry()
+    record = registry.get("projects", {}).get(project_id)
+    if not record:
+        die(f"unknown project id: {project_id}")
+    target = _canonical(Path(new_path))
+    if not target.is_dir():
+        die(f"target folder not found: {target}")
+    old = Path(record["path"])
+    record["path"] = str(target)
+    record["updated_at"] = now()
+    registry["projects"][project_id] = record
+    _write_registry(registry)
+    if old.is_dir() and _project_mirror(old).is_file():
+        _project_mirror(old).unlink(missing_ok=True)
+    _project_mirror(target).parent.mkdir(parents=True, exist_ok=True)
+    write_json(_project_mirror(target), record)
+    return record
+
+
+def playbook_project_update(project_id: str, action: str, value: str | None = None) -> dict:
+    registry = _read_registry()
+    record = registry.get("projects", {}).get(project_id)
+    if not record:
+        die(f"unknown project id: {project_id}")
+    if action == "pin":
+        record["pinned"] = True
+    elif action == "unpin":
+        record["pinned"] = False
+    elif action == "archive":
+        record["archived"] = True
+    elif action == "unarchive":
+        record["archived"] = False
+    elif action == "rename" and value:
+        record["name"] = value
+    else:
+        die("project action must be pin, unpin, archive, unarchive or rename")
+    record["updated_at"] = now()
+    registry["projects"][project_id] = record
+    _write_registry(registry)
+    path = Path(record["path"])
+    if path.is_dir():
+        write_json(_project_mirror(path), record)
+    return record
+
+
+def playbook_dashboard() -> dict:
+    registry = _read_registry()
+    rows = []
+    for record in registry.get("projects", {}).values():
+        for pid, entry in (record.get("playbooks") or {}).items():
+            rows.append(
+                {
+                    "project": record.get("name"),
+                    "project_id": record.get("id"),
+                    "path": record.get("path"),
+                    "playbook": pid,
+                    "status": entry.get("status"),
+                    "stage": entry.get("stage_name"),
+                    "completed": entry.get("completed_stages"),
+                    "total": entry.get("total_stages"),
+                    "updated_at": entry.get("updated_at"),
+                }
+            )
+    return {"projects": rows}
+
+
+def playbook_export(pid: str, path: Path, output: str | None = None) -> dict:
+    project = _canonical(path)
+    state = _pb_state(project, pid)
+    if not state.is_file():
+        die(f"playbook '{pid}' not started in {project}")
+    out = Path(output).expanduser().resolve() if output else project / f"{pid}-state.zip"
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.write(state, arcname=f"playbooks/{pid}.json")
+        stage_dir = _pb_base(project) / pid
+        if stage_dir.is_dir():
+            for item in stage_dir.rglob("*"):
+                if item.is_file():
+                    zf.write(item, arcname=f"playbooks/{pid}/{item.relative_to(stage_dir)}")
+        mirror = _project_mirror(project)
+        if mirror.is_file():
+            zf.write(mirror, arcname="sdd-project.json")
+    return {"exported": str(out), "bytes": out.stat().st_size}
+
+
+def playbook_import(bundle: str, path: Path) -> dict:
+    project = _canonical(path)
+    project.mkdir(parents=True, exist_ok=True)
+    (project / ".specify" / "playbooks").mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(Path(bundle).expanduser().resolve(), "r") as zf:
+        names = zf.namelist()
+        if not any(name.startswith("playbooks/") for name in names):
+            die("bundle has no playbook state")
+        zf.extractall(project / ".specify")
+    state_files = list((project / ".specify" / "playbooks").glob("*.json"))
+    if state_files:
+        pid = state_files[0].stem
+        _register_project(project, pid)
+        _event(project, pid, "import", {"bundle": str(bundle)})
+    return {
+        "imported": str(project),
+        "playbooks": sorted(p.stem for p in _pb_base(project).glob("*.json")),
+    }
+
+
 def playbook_list(domain: str | None = None, path: Path = Path(".")) -> list:
     cat = playbook_catalog()
     items = cat.get("playbooks", []) + _custom_defs(path)
@@ -2628,7 +3129,7 @@ def _brainstorm_request(stage: dict, question: dict) -> dict:
                 for prompt in prompts
             ]
         },
-        "then": "Return a shortlist of 4Ã¢â‚¬â€œ8 options with descriptions. Offer optional Parallel research, then ask the original question again.",
+        "then": "Return a shortlist of 4ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“8 options with descriptions. Offer optional Parallel research, then ask the original question again.",
         "original_question_tool": _question_tool_question(question),
     }
 
@@ -2731,6 +3232,8 @@ def playbook_answer(
         stage_state["last_activity"] = now()
         st["updated_at"] = now()
         write_json(_pb_state(path, pid), st)
+        _sync_project(path, pid, st)
+    _event(path, pid, "answer", {"question": question_id, "choice": choice, "values": values})
     research = _load_research(path, pid, stage["id"])
     progress = _stage_progress(stage, answers, research)
     return {
@@ -2818,6 +3321,18 @@ def playbook_research(
         st["stages"][idx]["research_sources"] = len(research["sources"])
         st["updated_at"] = now()
         write_json(_pb_state(path, pid), st)
+        _sync_project(path, pid, st)
+    _event(
+        path,
+        pid,
+        "research",
+        {
+            "stage": stage["id"],
+            "question": question_id,
+            "status": research["status"],
+            "sources": len(research["sources"]),
+        },
+    )
     answers = _load_answers(path, pid, stage["id"])
     progress = _stage_progress(stage, answers, research)
     return {
@@ -2836,11 +3351,17 @@ def playbook_research(
     }
 
 
-def playbook_resume(path: Path, pid: str, stage_ref: str | None = None) -> dict:
+def playbook_resume(
+    path: Path, pid: str, stage_ref: str | None = None, force: bool = False
+) -> dict:
     pb = playbook_show(pid, path)
     st = playbook_load(path, pid)
     if _sync_state(pb, st):
         write_json(_pb_state(path, pid), st)
+    _register_project(path, pid)
+    _acquire_lock(path, pid, force)
+    _event(path, pid, "resume", {"stage": stage_ref})
+    _sync_project(path, pid, st)
     index = _stage_ref(pb, stage_ref) if stage_ref else int(st.get("current", 0))
     if stage_ref:
         for i, item in enumerate(st["stages"]):
@@ -2913,7 +3434,11 @@ def playbook_start(pid: str, path: Path, params: dict) -> dict:
     }
     state["stages"][0]["status"] = "active"
     dest.parent.mkdir(parents=True, exist_ok=True)
+    _register_project(path, pid, params=params, name=_project_name(path, params), create=True)
+    _acquire_lock(path, pid)
     write_json(dest, state)
+    _sync_project(path, pid, state)
+    _event(path, pid, "start", {"params": params})
     first = pb["stages"][0]
     view = playbook_interview(path, pid, first["id"])
     return {
@@ -3061,6 +3586,18 @@ def playbook_gate(
     }
     st["updated_at"] = now()
     write_json(_pb_state(path, pid), st)
+    _sync_project(path, pid, st)
+    _event(
+        path,
+        pid,
+        "gate",
+        {
+            "stage": definition["id"],
+            "status": "passed",
+            "override": bool(override),
+            "reason": reason,
+        },
+    )
     answers = _load_answers(path, pid, definition["id"])
     research = _load_research(path, pid, definition["id"])
     progress = _stage_progress(definition, answers, research)
@@ -3090,6 +3627,8 @@ def playbook_next(path: Path, pid: str) -> dict:
         st["status"] = "complete"
         st["current"] = idx + 1
         write_json(_pb_state(path, pid), st)
+        _sync_project(path, pid, st)
+        _event(path, pid, "complete")
         return {
             "status": "complete",
             "playbook": pid,
@@ -3116,6 +3655,8 @@ def playbook_next(path: Path, pid: str) -> dict:
     st["current"] = idx + 1
     st["stages"][idx + 1]["status"] = "active"
     write_json(_pb_state(path, pid), st)
+    _sync_project(path, pid, st)
+    _event(path, pid, "next", {"stage": st["stages"][idx + 1]["id"]})
     pb = playbook_show(pid, path)
     nxt = pb["stages"][idx + 1]
     view = playbook_interview(path, pid, nxt["id"])
@@ -3572,7 +4113,10 @@ def plan_today(
         "context_file": str(_sdd_dir(folder) / "context" / "current.md"),
         "progress": {"done": sum(1 for t in tasks if t["done"]), "total": len(tasks)},
     }
-    context = [f"# {phase['title']} ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Week {cur['week']}, Day {cur['day']}", ""]
+    context = [
+        f"# {phase['title']} ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â Week {cur['week']}, Day {cur['day']}",
+        "",
+    ]
     if week.get("title"):
         context.append(f"**Week theme:** {week['title']}")
     context.append("")
@@ -3668,7 +4212,7 @@ def plan_month(folder: Path) -> dict:
     cur = st["cursor"]
     phase = _phase_by_number(model, cur["phase"])
     lines = [
-        f"# Phase {phase['number']} ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â monthly checkpoint",
+        f"# Phase {phase['number']} ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â monthly checkpoint",
         "",
         f"**Phase:** {phase['title']}",
         f"**Cursor:** week {cur['week']}, day {cur['day']}",
@@ -3680,7 +4224,7 @@ def plan_month(folder: Path) -> dict:
         total += len(week["tasks"])
         done += wdone
         lines.append(
-            f"- Week {week['number']}: {wdone}/{len(week['tasks'])} ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â {week['title']}"
+            f"- Week {week['number']}: {wdone}/{len(week['tasks'])} ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â {week['title']}"
         )
     lines += ["", f"**Phase progress:** {done}/{total} scheduled tasks", "", "## Gate", ""]
     lines += [f"- {g}" for g in phase.get("gate_criteria", [])]
@@ -3712,7 +4256,7 @@ def plan_close(
     lines = [
         f"# {date}",
         "",
-        f"**Phase:** {pack['phase']} ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â {pack['phase_title']}",
+        f"**Phase:** {pack['phase']} ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â {pack['phase_title']}",
         f"**Week {pack['week']}, Day {pack['day']}**",
         "",
         "## Shipped",
@@ -3980,7 +4524,13 @@ def markdown_to_pdf(src: Path, out: Path) -> dict:
             continue
         if re.match(r"^\s*[-*]\s+", line):
             text_ = re.sub(r"^\s*[-*]\s+", "", line)
-            story.append(Paragraph("ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ " + _md_inline(text_), body))
+            story.append(
+                Paragraph(
+                    "ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ "
+                    + _md_inline(text_),
+                    body,
+                )
+            )
             i += 1
             continue
         if line.strip().startswith(">"):
@@ -4137,7 +4687,13 @@ def plan_doc_render(folder: Path, phase_no: int, pdf: bool = True) -> dict:
             continue
         if re.match(r"^\s*[-*]\s+", line):
             text_ = re.sub(r"^\s*[-*]\s+", "", line)
-            story.append(Paragraph("ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ " + _md_inline(text_), body))
+            story.append(
+                Paragraph(
+                    "ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ "
+                    + _md_inline(text_),
+                    body,
+                )
+            )
             i += 1
             continue
         if line.strip().startswith(">"):
@@ -4500,6 +5056,40 @@ def build_parser():
     x = ps.add_parser("resume")
     x.add_argument("id")
     x.add_argument("--stage")
+    x.add_argument("--force", action="store_true")
+    x.add_argument("--path", default=".")
+    x = ps.add_parser("projects")
+    x.add_argument("--playbook")
+    x.add_argument("--verify", action="store_true")
+    x = ps.add_parser("open")
+    x.add_argument("id")
+    x.add_argument("--project")
+    x.add_argument("--force", action="store_true")
+    x = ps.add_parser("new")
+    x.add_argument("id")
+    x.add_argument("--name", required=True)
+    x.add_argument("--path")
+    x.add_argument("--param", action="append", default=[])
+    x = ps.add_parser("dashboard")
+    x = ps.add_parser("relocate")
+    x.add_argument("project_id")
+    x.add_argument("--path", required=True)
+    x = ps.add_parser("project")
+    x.add_argument("project_id")
+    x.add_argument("--pin", action="store_true")
+    x.add_argument("--unpin", action="store_true")
+    x.add_argument("--archive", action="store_true")
+    x.add_argument("--unarchive", action="store_true")
+    x.add_argument("--rename")
+    x = ps.add_parser("export")
+    x.add_argument("id")
+    x.add_argument("--path", default=".")
+    x.add_argument("--output")
+    x = ps.add_parser("import")
+    x.add_argument("bundle")
+    x.add_argument("--path", required=True)
+    x = ps.add_parser("unlock")
+    x.add_argument("id")
     x.add_argument("--path", default=".")
     x = ps.add_parser("compose")
     x.add_argument("--name", required=True)
@@ -4658,7 +5248,8 @@ def main(argv=None) -> int:
 
     if args.cmd == "playbook":
         action = args.action
-        pb_path = Path(getattr(args, "path", "."))
+        _raw_path = getattr(args, "path", None)
+        pb_path = Path(_raw_path) if _raw_path else Path(".")
         if str(pb_path) == "." and root_arg:
             pb_path = Path(root_arg)
         if action == "list":
@@ -4666,6 +5257,45 @@ def main(argv=None) -> int:
             return EXIT_OK
         if action == "show":
             emit(playbook_show(args.id), True)
+            return EXIT_OK
+        if action == "projects":
+            emit(playbook_projects(getattr(args, "playbook", None), args.verify), True)
+            return EXIT_OK
+        if action == "open":
+            emit(playbook_open(args.id, getattr(args, "project", None), args.force), True)
+            return EXIT_OK
+        if action == "new":
+            emit(playbook_new(args.id, args.name, args.path, parse_kv(args.param)), True)
+            return EXIT_OK
+        if action == "dashboard":
+            emit(playbook_dashboard(), True)
+            return EXIT_OK
+        if action == "relocate":
+            emit(playbook_relocate(args.project_id, args.path), True)
+            return EXIT_OK
+        if action == "project":
+            update = (
+                "pin"
+                if args.pin
+                else "unpin"
+                if args.unpin
+                else "archive"
+                if args.archive
+                else "unarchive"
+                if args.unarchive
+                else "rename"
+            )
+            emit(playbook_project_update(args.project_id, update, args.rename), True)
+            return EXIT_OK
+        if action == "export":
+            emit(playbook_export(args.id, pb_path, args.output), True)
+            return EXIT_OK
+        if action == "import":
+            emit(playbook_import(args.bundle, pb_path), True)
+            return EXIT_OK
+        if action == "unlock":
+            _release_lock(pb_path, args.id)
+            emit({"unlocked": args.id}, True)
             return EXIT_OK
         if action == "start":
             emit(playbook_start(args.id, pb_path, parse_kv(args.param)), True)
@@ -4753,7 +5383,7 @@ def main(argv=None) -> int:
             )
             return EXIT_OK
         if action == "resume":
-            emit(playbook_resume(base, args.id, getattr(args, "stage", None)), True)
+            emit(playbook_resume(base, args.id, getattr(args, "stage", None), args.force), True)
             return EXIT_OK
         die(f"unknown playbook action: {action}")
 

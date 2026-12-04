@@ -1,0 +1,182 @@
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+
+import pytest
+from conftest import run_sdd
+
+
+@pytest.fixture(autouse=True)
+def _isolate_registry(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv("SDD_PROJECTS_REGISTRY", str(tmp_path / "projects.json"))
+    monkeypatch.setenv("SDD_PROJECTS_ROOT", str(tmp_path / "projects"))
+
+
+def _new(project: Path, name: str = "Demo Product") -> dict:
+    return run_sdd(
+        "playbook",
+        "new",
+        "product-zero-to-one",
+        "--name",
+        name,
+        "--param",
+        f"product={name}",
+        "--param",
+        "stack=Python",
+        "--path",
+        project,
+        root=project,
+    )
+
+
+def test_new_project_is_registered_immediately(tmp_path: Path):
+    project = tmp_path / "demo"
+    result = _new(project)
+    assert result["started"] == "product-zero-to-one"
+    registry = Path(os.environ["SDD_PROJECTS_REGISTRY"])
+    data = json.loads(registry.read_text(encoding="utf-8"))
+    assert len(data["projects"]) == 1
+    record = next(iter(data["projects"].values()))
+    assert record["name"] == "Demo Product"
+    assert Path(record["path"]) == project.resolve()
+    assert "product-zero-to-one" in record["playbooks"]
+    mirror = json.loads((project / ".specify" / "sdd-project.json").read_text(encoding="utf-8"))
+    assert mirror["id"] == record["id"]
+
+
+def test_open_lists_projects_and_offers_resume_or_new(tmp_path: Path):
+    project = tmp_path / "demo"
+    _new(project)
+    opened = run_sdd("playbook", "open", "product-zero-to-one", root=project)
+    assert opened["projects"]
+    labels = [o["label"] for o in opened["next_question"]["options"]]
+    assert "Start a new project" in labels
+    assert "Open another project" in labels
+    assert any(
+        o["description"].startswith(str(project.resolve()))
+        for o in opened["next_question"]["options"]
+    )
+
+
+def test_resume_restores_exact_stage_and_partial_answer(tmp_path: Path):
+    project = tmp_path / "demo"
+    _new(project)
+    started = run_sdd("playbook", "status", "product-zero-to-one", root=project)
+    run_sdd(
+        "playbook",
+        "answer",
+        "product-zero-to-one",
+        "--stage",
+        "discovery",
+        "--question",
+        "outcome",
+        "--value",
+        "Cut reconciliation time",
+        "--path",
+        project,
+    )
+    resumed = run_sdd(
+        "playbook",
+        "resume",
+        "product-zero-to-one",
+        "--stage",
+        started["stages"][0]["id"],
+        root=project,
+    )
+    assert resumed["stage"]["id"] == "discovery"
+    assert resumed["progress"]["answered"] == 1
+    assert resumed["next_interview_question"]["question"] != "outcome"
+
+
+def test_projects_verify_detects_changed_state(tmp_path: Path):
+    project = tmp_path / "demo"
+    _new(project)
+    state = project / ".specify" / "playbooks" / "product-zero-to-one.json"
+    data = json.loads(state.read_text(encoding="utf-8"))
+    data["updated_at"] = "external-change"
+    state.write_text(json.dumps(data), encoding="utf-8")
+    listed = run_sdd(
+        "playbook",
+        "projects",
+        "--playbook",
+        "product-zero-to-one",
+        "--verify",
+        root=project,
+    )
+    assert listed["projects"][0]["integrity"] == "changed"
+
+
+def test_project_pin_rename_and_dashboard(tmp_path: Path):
+    project = tmp_path / "demo"
+    _new(project)
+    listed = run_sdd("playbook", "projects", root=project)
+    project_id = listed["projects"][0]["id"]
+    renamed = run_sdd("playbook", "project", project_id, "--rename", "Renamed", root=project)
+    assert renamed["name"] == "Renamed"
+    pinned = run_sdd("playbook", "project", project_id, "--pin", root=project)
+    assert pinned["pinned"] is True
+    dashboard = run_sdd("playbook", "dashboard", root=project)
+    assert dashboard["projects"][0]["project"] == "Renamed"
+
+
+def test_export_import_round_trip(tmp_path: Path):
+    project = tmp_path / "demo"
+    _new(project)
+    bundle = tmp_path / "state.zip"
+    exported = run_sdd(
+        "playbook",
+        "export",
+        "product-zero-to-one",
+        "--path",
+        project,
+        "--output",
+        bundle,
+        root=project,
+    )
+    assert exported["bytes"] > 0
+    target = tmp_path / "imported"
+    imported = run_sdd("playbook", "import", bundle, "--path", target, root=target)
+    assert imported["playbooks"] == ["product-zero-to-one"]
+    assert (target / ".specify" / "playbooks" / "product-zero-to-one.json").is_file()
+
+
+def test_open_existing_sdd_project_registers_it(tmp_path: Path):
+    project = tmp_path / "existing"
+    run_sdd("init", project, "--script", "ps", "--force")
+    opened = run_sdd(
+        "playbook",
+        "open",
+        "product-zero-to-one",
+        "--project",
+        project,
+        root=project,
+    )
+    assert opened["started"] is False
+    assert opened["project"]["path"] == str(project.resolve())
+    assert (project / ".specify" / "sdd-project.json").is_file()
+
+
+def test_start_and_answer_write_event_history(tmp_path: Path):
+    project = tmp_path / "demo"
+    _new(project)
+    run_sdd(
+        "playbook",
+        "answer",
+        "product-zero-to-one",
+        "--stage",
+        "discovery",
+        "--question",
+        "outcome",
+        "--value",
+        "Cut reconciliation time",
+        "--path",
+        project,
+    )
+    events = project / ".specify" / "playbooks" / "product-zero-to-one" / "events.jsonl"
+    lines = [json.loads(line) for line in events.read_text(encoding="utf-8").splitlines()]
+    kinds = [line["event"] for line in lines]
+    assert "start" in kinds
+    assert "answer" in kinds
+    assert any(line["detail"].get("question") == "outcome" for line in lines)
