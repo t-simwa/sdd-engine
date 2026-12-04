@@ -75,6 +75,16 @@ steps:
     message: "Gate 7: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
     options: [approve, reject]
     on_reject: abort
+  - id: "setup"
+    command: "sdd.status"
+    input:
+      args: "complete stage Set up the workspace for Venture Validation"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "venture_validation_setup_verdict"
+    message: "Gate 8: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
+    options: [approve, reject]
+    on_reject: abort
   - id: "intake"
     command: "sdd.assess-intake"
     input:
@@ -82,7 +92,7 @@ steps:
   - id: "gate-intake"
     type: gate
     verdict_input: "venture_validation_intake_verdict"
-    message: "Gate 8: Intake. Evidence: Claim falsifiable; Audience named"
+    message: "Gate 9: Intake. Evidence: Claim falsifiable; Audience named"
     options: [approve, reject]
     on_reject: abort
   - id: "market"
@@ -92,7 +102,7 @@ steps:
   - id: "gate-market"
     type: gate
     verdict_input: "venture_validation_market_verdict"
-    message: "Gate 9: Market evidence. Evidence: Two independent sources per claim; Against-case included"
+    message: "Gate 10: Market evidence. Evidence: Two independent sources per claim; Against-case included"
     options: [approve, reject]
     on_reject: abort
   - id: "economics"
@@ -102,7 +112,7 @@ steps:
   - id: "gate-economics"
     type: gate
     verdict_input: "venture_validation_economics_verdict"
-    message: "Gate 10: Unit economics. Evidence: Assumptions explicit; Sensitivity checked"
+    message: "Gate 11: Unit economics. Evidence: Assumptions explicit; Sensitivity checked"
     options: [approve, reject]
     on_reject: abort
   - id: "decision"
@@ -112,7 +122,7 @@ steps:
   - id: "gate-decision"
     type: gate
     verdict_input: "venture_validation_decision_verdict"
-    message: "Gate 11: Decision. Evidence: Go/kill with reasons; Kill criteria pre-written"
+    message: "Gate 12: Decision. Evidence: Go/kill with reasons; Kill criteria pre-written"
     options: [approve, reject]
     on_reject: abort
   - id: "handoff"
@@ -122,17 +132,7 @@ steps:
   - id: "gate-handoff"
     type: gate
     verdict_input: "venture_validation_handoff_verdict"
-    message: "Gate 12: Handoff. Evidence: Chosen playbook; First gate criteria"
-    options: [approve, reject]
-    on_reject: abort
-  - id: "closeout"
-    command: "sdd.doc"
-    input:
-      args: "complete stage Close out and hand over for Venture Validation"
-  - id: "gate-closeout"
-    type: gate
-    verdict_input: "venture_validation_closeout_verdict"
-    message: "Gate 13: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 13: Handoff. Evidence: Chosen playbook; First gate criteria"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -193,5 +193,25 @@ steps:
     type: gate
     verdict_input: "venture_validation_closeout_verdict"
     message: "Gate 19: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Venture Validation"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "venture_validation_closeout_verdict"
+    message: "Gate 20: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Venture Validation"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "venture_validation_closeout_verdict"
+    message: "Gate 21: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort

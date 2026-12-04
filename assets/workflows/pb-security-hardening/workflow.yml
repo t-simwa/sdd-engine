@@ -75,6 +75,16 @@ steps:
     message: "Gate 7: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
     options: [approve, reject]
     on_reject: abort
+  - id: "setup"
+    command: "sdd.status"
+    input:
+      args: "complete stage Set up the workspace for Security Hardening"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "security_hardening_setup_verdict"
+    message: "Gate 8: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
+    options: [approve, reject]
+    on_reject: abort
   - id: "model"
     command: "sdd.security-review"
     input:
@@ -82,7 +92,7 @@ steps:
   - id: "gate-model"
     type: gate
     verdict_input: "security_hardening_model_verdict"
-    message: "Gate 8: Threat model. Evidence: Assets and actors listed; Top risks ranked"
+    message: "Gate 9: Threat model. Evidence: Assets and actors listed; Top risks ranked"
     options: [approve, reject]
     on_reject: abort
   - id: "assess"
@@ -92,7 +102,7 @@ steps:
   - id: "gate-assess"
     type: gate
     verdict_input: "security_hardening_assess_verdict"
-    message: "Gate 9: Assess. Evidence: Baseline controls checked; Findings severity-rated"
+    message: "Gate 10: Assess. Evidence: Baseline controls checked; Findings severity-rated"
     options: [approve, reject]
     on_reject: abort
   - id: "remediate"
@@ -102,7 +112,7 @@ steps:
   - id: "gate-remediate"
     type: gate
     verdict_input: "security_hardening_remediate_verdict"
-    message: "Gate 10: Remediate. Evidence: Critical/high fixed or accepted; Tests added"
+    message: "Gate 11: Remediate. Evidence: Critical/high fixed or accepted; Tests added"
     options: [approve, reject]
     on_reject: abort
   - id: "verify"
@@ -112,7 +122,7 @@ steps:
   - id: "gate-verify"
     type: gate
     verdict_input: "security_hardening_verify_verdict"
-    message: "Gate 11: Verify. Evidence: Findings retested; No regressions"
+    message: "Gate 12: Verify. Evidence: Findings retested; No regressions"
     options: [approve, reject]
     on_reject: abort
   - id: "operate"
@@ -122,17 +132,7 @@ steps:
   - id: "gate-operate"
     type: gate
     verdict_input: "security_hardening_operate_verdict"
-    message: "Gate 12: Operate. Evidence: Incident path tested; Rotation policy"
-    options: [approve, reject]
-    on_reject: abort
-  - id: "closeout"
-    command: "sdd.doc"
-    input:
-      args: "complete stage Close out and hand over for Security Hardening"
-  - id: "gate-closeout"
-    type: gate
-    verdict_input: "security_hardening_closeout_verdict"
-    message: "Gate 13: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 13: Operate. Evidence: Incident path tested; Rotation policy"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -193,5 +193,25 @@ steps:
     type: gate
     verdict_input: "security_hardening_closeout_verdict"
     message: "Gate 19: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Security Hardening"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "security_hardening_closeout_verdict"
+    message: "Gate 20: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Security Hardening"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "security_hardening_closeout_verdict"
+    message: "Gate 21: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort

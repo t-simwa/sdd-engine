@@ -65,6 +65,16 @@ steps:
     message: "Gate 6: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
     options: [approve, reject]
     on_reject: abort
+  - id: "setup"
+    command: "sdd.status"
+    input:
+      args: "complete stage Set up the workspace for Compliance Readiness"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "compliance_readiness_setup_verdict"
+    message: "Gate 7: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
+    options: [approve, reject]
+    on_reject: abort
   - id: "scope"
     command: "sdd.security-review"
     input:
@@ -72,7 +82,7 @@ steps:
   - id: "gate-scope"
     type: gate
     verdict_input: "compliance_readiness_scope_verdict"
-    message: "Gate 7: Scope and criteria. Evidence: Boundary written; Criteria justified"
+    message: "Gate 8: Scope and criteria. Evidence: Boundary written; Criteria justified"
     options: [approve, reject]
     on_reject: abort
   - id: "controls"
@@ -82,7 +92,7 @@ steps:
   - id: "gate-controls"
     type: gate
     verdict_input: "compliance_readiness_controls_verdict"
-    message: "Gate 8: Control map. Evidence: Every criterion mapped; Owners named"
+    message: "Gate 9: Control map. Evidence: Every criterion mapped; Owners named"
     options: [approve, reject]
     on_reject: abort
   - id: "gaps"
@@ -92,7 +102,7 @@ steps:
   - id: "gate-gaps"
     type: gate
     verdict_input: "compliance_readiness_gaps_verdict"
-    message: "Gate 9: Gap assessment. Evidence: Gaps prioritized; Remediation dated"
+    message: "Gate 10: Gap assessment. Evidence: Gaps prioritized; Remediation dated"
     options: [approve, reject]
     on_reject: abort
   - id: "evidence"
@@ -102,7 +112,7 @@ steps:
   - id: "gate-evidence"
     type: gate
     verdict_input: "compliance_readiness_evidence_verdict"
-    message: "Gate 10: Evidence system. Evidence: Evidence reproducible; Retention policy"
+    message: "Gate 11: Evidence system. Evidence: Evidence reproducible; Retention policy"
     options: [approve, reject]
     on_reject: abort
   - id: "internal"
@@ -112,17 +122,7 @@ steps:
   - id: "gate-internal"
     type: gate
     verdict_input: "compliance_readiness_internal_verdict"
-    message: "Gate 11: Internal test. Evidence: Sample passes; Findings closed or accepted"
-    options: [approve, reject]
-    on_reject: abort
-  - id: "closeout"
-    command: "sdd.doc"
-    input:
-      args: "complete stage Close out and hand over for Compliance Readiness"
-  - id: "gate-closeout"
-    type: gate
-    verdict_input: "compliance_readiness_closeout_verdict"
-    message: "Gate 12: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 12: Internal test. Evidence: Sample passes; Findings closed or accepted"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -173,5 +173,25 @@ steps:
     type: gate
     verdict_input: "compliance_readiness_closeout_verdict"
     message: "Gate 17: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Compliance Readiness"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "compliance_readiness_closeout_verdict"
+    message: "Gate 18: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Compliance Readiness"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "compliance_readiness_closeout_verdict"
+    message: "Gate 19: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort

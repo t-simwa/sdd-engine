@@ -75,6 +75,16 @@ steps:
     message: "Gate 7: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
     options: [approve, reject]
     on_reject: abort
+  - id: "setup"
+    command: "sdd.status"
+    input:
+      args: "complete stage Set up the workspace for Proposal / Tender Response"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "proposal_tender_setup_verdict"
+    message: "Gate 8: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
+    options: [approve, reject]
+    on_reject: abort
   - id: "parse"
     command: "sdd.assess-intake"
     input:
@@ -82,7 +92,7 @@ steps:
   - id: "gate-parse"
     type: gate
     verdict_input: "proposal_tender_parse_verdict"
-    message: "Gate 8: Parse requirements. Evidence: Every requirement mapped; Scoring criteria known"
+    message: "Gate 9: Parse requirements. Evidence: Every requirement mapped; Scoring criteria known"
     options: [approve, reject]
     on_reject: abort
   - id: "solution"
@@ -92,7 +102,7 @@ steps:
   - id: "gate-solution"
     type: gate
     verdict_input: "proposal_tender_solution_verdict"
-    message: "Gate 9: Shape solution. Evidence: Approach answers criteria; Assumptions listed"
+    message: "Gate 10: Shape solution. Evidence: Approach answers criteria; Assumptions listed"
     options: [approve, reject]
     on_reject: abort
   - id: "price"
@@ -102,7 +112,7 @@ steps:
   - id: "gate-price"
     type: gate
     verdict_input: "proposal_tender_price_verdict"
-    message: "Gate 10: Price. Evidence: Margin acceptable; Options priced"
+    message: "Gate 11: Price. Evidence: Margin acceptable; Options priced"
     options: [approve, reject]
     on_reject: abort
   - id: "risk"
@@ -112,7 +122,7 @@ steps:
   - id: "gate-risk"
     type: gate
     verdict_input: "proposal_tender_risk_verdict"
-    message: "Gate 11: Risk and compliance. Evidence: Knock-out risks addressed; Compliance evidence"
+    message: "Gate 12: Risk and compliance. Evidence: Knock-out risks addressed; Compliance evidence"
     options: [approve, reject]
     on_reject: abort
   - id: "submit"
@@ -122,7 +132,7 @@ steps:
   - id: "gate-submit"
     type: gate
     verdict_input: "proposal_tender_submit_verdict"
-    message: "Gate 12: Submit. Evidence: Requirement coverage complete; Editorial pass"
+    message: "Gate 13: Submit. Evidence: Requirement coverage complete; Editorial pass"
     options: [approve, reject]
     on_reject: abort
   - id: "funder"
@@ -132,7 +142,7 @@ steps:
   - id: "gate-funder"
     type: gate
     verdict_input: "proposal_tender_funder_verdict"
-    message: "Gate 13: Grant and funder compliance. Evidence: Eligibility proven; Every criterion mapped"
+    message: "Gate 14: Grant and funder compliance. Evidence: Eligibility proven; Every criterion mapped"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -142,7 +152,7 @@ steps:
   - id: "gate-closeout"
     type: gate
     verdict_input: "proposal_tender_closeout_verdict"
-    message: "Gate 14: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 15: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort
   - id: "funder"
@@ -152,7 +162,7 @@ steps:
   - id: "gate-funder"
     type: gate
     verdict_input: "proposal_tender_funder_verdict"
-    message: "Gate 15: Grant and funder compliance. Evidence: Eligibility proven; Every criterion mapped"
+    message: "Gate 16: Grant and funder compliance. Evidence: Eligibility proven; Every criterion mapped"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -162,7 +172,7 @@ steps:
   - id: "gate-closeout"
     type: gate
     verdict_input: "proposal_tender_closeout_verdict"
-    message: "Gate 16: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 17: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort
   - id: "funder"
@@ -172,7 +182,7 @@ steps:
   - id: "gate-funder"
     type: gate
     verdict_input: "proposal_tender_funder_verdict"
-    message: "Gate 17: Grant and funder compliance. Evidence: Eligibility proven; Every criterion mapped"
+    message: "Gate 18: Grant and funder compliance. Evidence: Eligibility proven; Every criterion mapped"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -182,7 +192,7 @@ steps:
   - id: "gate-closeout"
     type: gate
     verdict_input: "proposal_tender_closeout_verdict"
-    message: "Gate 18: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 19: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort
   - id: "funder"
@@ -192,7 +202,7 @@ steps:
   - id: "gate-funder"
     type: gate
     verdict_input: "proposal_tender_funder_verdict"
-    message: "Gate 19: Grant and funder compliance. Evidence: Eligibility proven; Every criterion mapped"
+    message: "Gate 20: Grant and funder compliance. Evidence: Eligibility proven; Every criterion mapped"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -202,7 +212,7 @@ steps:
   - id: "gate-closeout"
     type: gate
     verdict_input: "proposal_tender_closeout_verdict"
-    message: "Gate 20: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 21: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort
   - id: "funder"
@@ -212,7 +222,7 @@ steps:
   - id: "gate-funder"
     type: gate
     verdict_input: "proposal_tender_funder_verdict"
-    message: "Gate 21: Grant and funder compliance. Evidence: Eligibility proven; Every criterion mapped"
+    message: "Gate 22: Grant and funder compliance. Evidence: Eligibility proven; Every criterion mapped"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -222,7 +232,7 @@ steps:
   - id: "gate-closeout"
     type: gate
     verdict_input: "proposal_tender_closeout_verdict"
-    message: "Gate 22: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 23: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort
   - id: "funder"
@@ -232,7 +242,7 @@ steps:
   - id: "gate-funder"
     type: gate
     verdict_input: "proposal_tender_funder_verdict"
-    message: "Gate 23: Grant and funder compliance. Evidence: Eligibility proven; Every criterion mapped"
+    message: "Gate 24: Grant and funder compliance. Evidence: Eligibility proven; Every criterion mapped"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -242,7 +252,7 @@ steps:
   - id: "gate-closeout"
     type: gate
     verdict_input: "proposal_tender_closeout_verdict"
-    message: "Gate 24: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 25: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort
   - id: "funder"
@@ -252,7 +262,7 @@ steps:
   - id: "gate-funder"
     type: gate
     verdict_input: "proposal_tender_funder_verdict"
-    message: "Gate 25: Grant and funder compliance. Evidence: Eligibility proven; Every criterion mapped"
+    message: "Gate 26: Grant and funder compliance. Evidence: Eligibility proven; Every criterion mapped"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -262,6 +272,26 @@ steps:
   - id: "gate-closeout"
     type: gate
     verdict_input: "proposal_tender_closeout_verdict"
-    message: "Gate 26: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 27: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "funder"
+    command: "sdd.checklist"
+    input:
+      args: "complete stage Grant and funder compliance for Proposal / Tender Response"
+  - id: "gate-funder"
+    type: gate
+    verdict_input: "proposal_tender_funder_verdict"
+    message: "Gate 28: Grant and funder compliance. Evidence: Eligibility proven; Every criterion mapped"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Proposal / Tender Response"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "proposal_tender_closeout_verdict"
+    message: "Gate 29: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort

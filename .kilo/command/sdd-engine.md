@@ -195,6 +195,54 @@ Every playbook question is a structured interview, not a blank text box. Follow 
 the active stage. `playbook resume <id> --stage <stage>` can jump to any stage and preserves all
 captured answers and research.
 
+## Step 1d — Stage execution protocol
+
+### Stage todo list
+
+At the start of every stage, create one Kilo todo list from `stage_todos`:
+
+```text
+research → intake → every stage question → artifact → gate → navigator
+```
+
+Mark each item completed immediately after it is actually done. Do not batch completions. Clear the
+todo list only after the stage is gated and the navigator is presented.
+
+### Stage navigator, before and after every stage
+
+Before asking any stage question and again after the gate, present `stage_navigator` with the
+`question` tool. It lists all stages with their status and gate state. Provide:
+
+- `Skip a stage` → `$sdd playbook stage <id> --stage <n> --action skip`
+- `Redo a stage` → `$sdd playbook stage <id> --stage <n> --action redo` (archives the old attempt)
+- `Return to interview` → continue normally
+
+Skipping invalidates dependent downstream gates. Redoing archives previous answers and research.
+
+### Research before each stage
+
+Before presenting any stage question, run `stage_research_request` with Parallel search and fetch.
+Compile recommended options from the project details and the cited findings. Record them with
+`$sdd playbook research <id> --stage <stage> --question <qid> ...` or at stage level.
+
+If the research contradicts the project details, create one change at a time:
+
+```powershell
+$sdd playbook change <id> --stage <stage> --aspect "<aspect>" `
+  --current "<current detail>" --proposed "<research-backed detail>" `
+  --reason "<evidence>" --source "<URL>" --path "<PROJECT>"
+```
+
+Ask `Approve change`, `Reject change` or `Defer change` for each change. Approve updates the
+project brief; reject records an exception; defer retains the original and revisits it later.
+
+### Brainstorm research
+
+When the user chooses `Brainstorm with me`, research `brainstorm_request.research_request` with
+Parallel search and fetch **before** asking the brainstorming questions. Present every recommended
+option with a specific reason and cited source. All recommended brainstorm options carry the
+`(Recommended)` tag.
+
 ## Step 2 — Preflight
 
 **Plan modes first.** If the chosen mode is one of: `plan-init`, `plan-import`, `plan-status`,

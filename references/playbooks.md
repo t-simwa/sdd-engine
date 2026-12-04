@@ -35,7 +35,7 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 
 ## Playbooks
 
-### Product Zero-to-One (`product-zero-to-one`, v2.4.0)
+### Product Zero-to-One (`product-zero-to-one`, v2.5.0)
 
 **Domain:** software  
 **Purpose:** Take a new product from validated problem to a released, measured and operable v1 using a 14-stage industry-standard lifecycle.
@@ -79,26 +79,29 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 | 5 | Set up the workspace | `init`, `feature`, `status`, `template` | .specify/state.json; .specify/templates/; specs/ | Project initialized; Active feature recorded; Template stack resolves |
 | 6 | Set up the workspace | `init`, `feature`, `status`, `template` | .specify/state.json; .specify/templates/; specs/ | Project initialized; Active feature recorded; Template stack resolves |
 | 7 | Set up the workspace | `init`, `feature`, `status`, `template` | .specify/state.json; .specify/templates/; specs/ | Project initialized; Active feature recorded; Template stack resolves |
-| 8 | Baseline and risk | `status`, `analyze` | risk-note.md | Affected paths identified; Risk class recorded |
-| 9 | Specify and clarify | `specify`, `clarify` | specs/00N-*/spec.md | Acceptance criteria; Edge cases; Non-goals |
-| 10 | Plan, checklist, tasks | `plan`, `checklist`, `tasks`, `analyze` | plan.md; tasks.md; checklists/ | Constitution check; Traceability complete |
-| 11 | Implement | `implement` | code; tests | Tests added for new logic; No unrelated changes |
-| 12 | Verify | `bug-test`, `converge`, `security-review` | test evidence; converge result | Reproduction passes; No critical findings |
-| 13 | Release | `deploy`, `operate` | release notes; rollback plan | CI green; Smoke passes; Rollback ready |
-| 14 | Performance and capacity | `deploy`, `operate` | perf-budget.md; load-test-report.md | Budgets met under peak; Capacity headroom recorded |
-| 15 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
-| 16 | Performance and capacity | `deploy`, `operate` | perf-budget.md; load-test-report.md | Budgets met under peak; Capacity headroom recorded |
-| 17 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
-| 18 | Performance and capacity | `deploy`, `operate` | perf-budget.md; load-test-report.md | Budgets met under peak; Capacity headroom recorded |
-| 19 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
-| 20 | Performance and capacity | `deploy`, `operate` | perf-budget.md; load-test-report.md | Budgets met under peak; Capacity headroom recorded |
-| 21 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
-| 22 | Performance and capacity | `deploy`, `operate` | perf-budget.md; load-test-report.md | Budgets met under peak; Capacity headroom recorded |
-| 23 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
-| 24 | Performance and capacity | `deploy`, `operate` | perf-budget.md; load-test-report.md | Budgets met under peak; Capacity headroom recorded |
-| 25 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
-| 26 | Performance and capacity | `deploy`, `operate` | perf-budget.md; load-test-report.md | Budgets met under peak; Capacity headroom recorded |
-| 27 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 8 | Set up the workspace | `init`, `feature`, `status`, `template` | .specify/state.json; .specify/templates/; specs/ | Project initialized; Active feature recorded; Template stack resolves |
+| 9 | Baseline and risk | `status`, `analyze` | risk-note.md | Affected paths identified; Risk class recorded |
+| 10 | Specify and clarify | `specify`, `clarify` | specs/00N-*/spec.md | Acceptance criteria; Edge cases; Non-goals |
+| 11 | Plan, checklist, tasks | `plan`, `checklist`, `tasks`, `analyze` | plan.md; tasks.md; checklists/ | Constitution check; Traceability complete |
+| 12 | Implement | `implement` | code; tests | Tests added for new logic; No unrelated changes |
+| 13 | Verify | `bug-test`, `converge`, `security-review` | test evidence; converge result | Reproduction passes; No critical findings |
+| 14 | Release | `deploy`, `operate` | release notes; rollback plan | CI green; Smoke passes; Rollback ready |
+| 15 | Performance and capacity | `deploy`, `operate` | perf-budget.md; load-test-report.md | Budgets met under peak; Capacity headroom recorded |
+| 16 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 17 | Performance and capacity | `deploy`, `operate` | perf-budget.md; load-test-report.md | Budgets met under peak; Capacity headroom recorded |
+| 18 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 19 | Performance and capacity | `deploy`, `operate` | perf-budget.md; load-test-report.md | Budgets met under peak; Capacity headroom recorded |
+| 20 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 21 | Performance and capacity | `deploy`, `operate` | perf-budget.md; load-test-report.md | Budgets met under peak; Capacity headroom recorded |
+| 22 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 23 | Performance and capacity | `deploy`, `operate` | perf-budget.md; load-test-report.md | Budgets met under peak; Capacity headroom recorded |
+| 24 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 25 | Performance and capacity | `deploy`, `operate` | perf-budget.md; load-test-report.md | Budgets met under peak; Capacity headroom recorded |
+| 26 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 27 | Performance and capacity | `deploy`, `operate` | perf-budget.md; load-test-report.md | Budgets met under peak; Capacity headroom recorded |
+| 28 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 29 | Performance and capacity | `deploy`, `operate` | perf-budget.md; load-test-report.md | Budgets met under peak; Capacity headroom recorded |
+| 30 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 
 ### Micro-SaaS Business (`micro-saas`, v2.0.0)
 
@@ -118,19 +121,21 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 | 5 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 6 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 7 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
-| 8 | Validate demand | `assess` | decision.md | Paid signal or strong proxy; Competitor gap named |
-| 9 | Define offer and pricing | `assess-shape`, `assess-decide` | offer.md; pricing.md | Unit economics positive; Offer testable in one sentence |
-| 10 | Build the product | `constitution`, `specify`, `plan`, `tasks`, `implement`, `converge` | specs/001-*; code; tests | MVP acceptance met; Billing tested |
-| 11 | Launch | `publish`, `deploy` | launch-pack.md | Payment works end to end; Support channel live |
-| 12 | Operate | `operate`, `metrics` | runbook.md; metrics ledger | Incident path defined; Metrics reviewed weekly |
-| 13 | Post-launch review | `postmortem`, `assess-decide` | review.md | Churn and conversion analyzed; Next bet chosen |
-| 14 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 8 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
+| 9 | Validate demand | `assess` | decision.md | Paid signal or strong proxy; Competitor gap named |
+| 10 | Define offer and pricing | `assess-shape`, `assess-decide` | offer.md; pricing.md | Unit economics positive; Offer testable in one sentence |
+| 11 | Build the product | `constitution`, `specify`, `plan`, `tasks`, `implement`, `converge` | specs/001-*; code; tests | MVP acceptance met; Billing tested |
+| 12 | Launch | `publish`, `deploy` | launch-pack.md | Payment works end to end; Support channel live |
+| 13 | Operate | `operate`, `metrics` | runbook.md; metrics ledger | Incident path defined; Metrics reviewed weekly |
+| 14 | Post-launch review | `postmortem`, `assess-decide` | review.md | Churn and conversion analyzed; Next bet chosen |
 | 15 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 16 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 17 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 18 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 19 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 20 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 21 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 22 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 
 ### Open-Source Tool (`open-source-tool`, v2.0.0)
 
@@ -150,26 +155,29 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 | 5 | Set up the workspace | `init`, `feature`, `status`, `template` | .specify/state.json; .specify/templates/; specs/ | Project initialized; Active feature recorded; Template stack resolves |
 | 6 | Set up the workspace | `init`, `feature`, `status`, `template` | .specify/state.json; .specify/templates/; specs/ | Project initialized; Active feature recorded; Template stack resolves |
 | 7 | Set up the workspace | `init`, `feature`, `status`, `template` | .specify/state.json; .specify/templates/; specs/ | Project initialized; Active feature recorded; Template stack resolves |
-| 8 | Specify the interface | `specify`, `plan` | spec.md; plan.md | Public surface named; Compatibility policy |
-| 9 | Build and test | `implement`, `converge` | code; tests | Tests cover failure paths; Cross-platform check |
-| 10 | Document | `editorial-review`, `doc` | README.md; docs/ | Stranger can install and run; Examples tested |
-| 11 | Release | `deploy`, `publish` | CHANGELOG.md; release notes | Tag and artifacts verified; Install path tested |
-| 12 | Community surface | `publish`, `case-study` | CONTRIBUTING.md; SECURITY.md | Contribution path documented; Triage policy |
-| 13 | Maintain | `operate`, `postmortem` | MAINTENANCE.md | Owner named; Upgrade policy written |
-| 14 | Community and DevRel | `publish`, `case-study` | COMMUNITY.md | Contribution path tested; Response commitments stated |
-| 15 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
-| 16 | Community and DevRel | `publish`, `case-study` | COMMUNITY.md | Contribution path tested; Response commitments stated |
-| 17 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
-| 18 | Community and DevRel | `publish`, `case-study` | COMMUNITY.md | Contribution path tested; Response commitments stated |
-| 19 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
-| 20 | Community and DevRel | `publish`, `case-study` | COMMUNITY.md | Contribution path tested; Response commitments stated |
-| 21 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
-| 22 | Community and DevRel | `publish`, `case-study` | COMMUNITY.md | Contribution path tested; Response commitments stated |
-| 23 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
-| 24 | Community and DevRel | `publish`, `case-study` | COMMUNITY.md | Contribution path tested; Response commitments stated |
-| 25 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
-| 26 | Community and DevRel | `publish`, `case-study` | COMMUNITY.md | Contribution path tested; Response commitments stated |
-| 27 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 8 | Set up the workspace | `init`, `feature`, `status`, `template` | .specify/state.json; .specify/templates/; specs/ | Project initialized; Active feature recorded; Template stack resolves |
+| 9 | Specify the interface | `specify`, `plan` | spec.md; plan.md | Public surface named; Compatibility policy |
+| 10 | Build and test | `implement`, `converge` | code; tests | Tests cover failure paths; Cross-platform check |
+| 11 | Document | `editorial-review`, `doc` | README.md; docs/ | Stranger can install and run; Examples tested |
+| 12 | Release | `deploy`, `publish` | CHANGELOG.md; release notes | Tag and artifacts verified; Install path tested |
+| 13 | Community surface | `publish`, `case-study` | CONTRIBUTING.md; SECURITY.md | Contribution path documented; Triage policy |
+| 14 | Maintain | `operate`, `postmortem` | MAINTENANCE.md | Owner named; Upgrade policy written |
+| 15 | Community and DevRel | `publish`, `case-study` | COMMUNITY.md | Contribution path tested; Response commitments stated |
+| 16 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 17 | Community and DevRel | `publish`, `case-study` | COMMUNITY.md | Contribution path tested; Response commitments stated |
+| 18 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 19 | Community and DevRel | `publish`, `case-study` | COMMUNITY.md | Contribution path tested; Response commitments stated |
+| 20 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 21 | Community and DevRel | `publish`, `case-study` | COMMUNITY.md | Contribution path tested; Response commitments stated |
+| 22 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 23 | Community and DevRel | `publish`, `case-study` | COMMUNITY.md | Contribution path tested; Response commitments stated |
+| 24 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 25 | Community and DevRel | `publish`, `case-study` | COMMUNITY.md | Contribution path tested; Response commitments stated |
+| 26 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 27 | Community and DevRel | `publish`, `case-study` | COMMUNITY.md | Contribution path tested; Response commitments stated |
+| 28 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 29 | Community and DevRel | `publish`, `case-study` | COMMUNITY.md | Contribution path tested; Response commitments stated |
+| 30 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 
 ### Automation / Internal Tool (`automation-internal-tool`, v2.0.0)
 
@@ -189,19 +197,21 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 | 5 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 6 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 7 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
-| 8 | Measure the process | `status`, `assess-intake` | baseline.md | Baseline measured; Success metric agreed |
-| 9 | Specify | `specify`, `plan` | spec.md; plan.md | Idempotency defined; Failure handling specified |
-| 10 | Build | `implement` | code; logs | Dry run works; Logs structured |
-| 11 | Verify | `bug-test`, `converge` | test evidence | Real cases pass; Edge cases handled |
-| 12 | Handover | `editorial-review`, `doc` | runbook.md | Owner can run it without you; Restore/rollback steps |
-| 13 | Maintain | `operate`, `postmortem` | maintenance.md | Review cadence; Deprecation path |
-| 14 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 8 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
+| 9 | Measure the process | `status`, `assess-intake` | baseline.md | Baseline measured; Success metric agreed |
+| 10 | Specify | `specify`, `plan` | spec.md; plan.md | Idempotency defined; Failure handling specified |
+| 11 | Build | `implement` | code; logs | Dry run works; Logs structured |
+| 12 | Verify | `bug-test`, `converge` | test evidence | Real cases pass; Edge cases handled |
+| 13 | Handover | `editorial-review`, `doc` | runbook.md | Owner can run it without you; Restore/rollback steps |
+| 14 | Maintain | `operate`, `postmortem` | maintenance.md | Review cadence; Deprecation path |
 | 15 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 16 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 17 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 18 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 19 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 20 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 21 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 22 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 
 ### Data / ML System (`data-ml-system`, v2.0.0)
 
@@ -221,19 +231,21 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 | 5 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 6 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 7 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
-| 8 | Frame and baseline | `assess-define`, `specify` | problem.md; spec.md | Metric and threshold fixed; Baseline exists |
-| 9 | Data and splits | `plan`, `implement` | data-card.md | Leakage checked; Splits reproducible |
-| 10 | Experiment | `implement` | experiments.md | Every run tracked; Eval routine fixed |
-| 11 | Evaluate | `checklist`, `analyze`, `bug-test` | evaluation.md | Thresholds met on holdout; Slice analysis done |
-| 12 | Deploy | `deploy`, `security-review` | model-card.md; release-plan.md | Staging parity; Rollback ready |
-| 13 | Monitor | `operate`, `postmortem` | monitoring.md | Drift alerts; Retraining path |
-| 14 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 8 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
+| 9 | Frame and baseline | `assess-define`, `specify` | problem.md; spec.md | Metric and threshold fixed; Baseline exists |
+| 10 | Data and splits | `plan`, `implement` | data-card.md | Leakage checked; Splits reproducible |
+| 11 | Experiment | `implement` | experiments.md | Every run tracked; Eval routine fixed |
+| 12 | Evaluate | `checklist`, `analyze`, `bug-test` | evaluation.md | Thresholds met on holdout; Slice analysis done |
+| 13 | Deploy | `deploy`, `security-review` | model-card.md; release-plan.md | Staging parity; Rollback ready |
+| 14 | Monitor | `operate`, `postmortem` | monitoring.md | Drift alerts; Retraining path |
 | 15 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 16 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 17 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 18 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 19 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 20 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 21 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 22 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 
 ### Security Hardening (`security-hardening`, v2.0.0)
 
@@ -253,18 +265,20 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 | 5 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 6 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 7 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
-| 8 | Threat model | `security-review` | threat-model.md | Assets and actors listed; Top risks ranked |
-| 9 | Assess | `security-review` | security-review.md | Baseline controls checked; Findings severity-rated |
-| 10 | Remediate | `implement`, `bug` | code; tests | Critical/high fixed or accepted; Tests added |
-| 11 | Verify | `bug-test`, `security-review` | verification.md | Findings retested; No regressions |
-| 12 | Operate | `operate`, `doc` | runbook.md | Incident path tested; Rotation policy |
-| 13 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 8 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
+| 9 | Threat model | `security-review` | threat-model.md | Assets and actors listed; Top risks ranked |
+| 10 | Assess | `security-review` | security-review.md | Baseline controls checked; Findings severity-rated |
+| 11 | Remediate | `implement`, `bug` | code; tests | Critical/high fixed or accepted; Tests added |
+| 12 | Verify | `bug-test`, `security-review` | verification.md | Findings retested; No regressions |
+| 13 | Operate | `operate`, `doc` | runbook.md | Incident path tested; Rotation policy |
 | 14 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 15 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 16 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 17 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 18 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 19 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 20 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 21 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 
 ### Incident / Bug Remediation (`incident-remediation`, v2.0.0)
 
@@ -284,18 +298,20 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 | 5 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 6 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 7 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
-| 8 | Assess | `bug-assess` | .specify/bugs/<slug>/assessment.md | Reproduction recorded; Severity assigned |
-| 9 | Contain | `deploy` | containment.md | Impact stopped or bounded; Decision recorded |
-| 10 | Fix | `bug-fix` | fix.md; code | Scope matches assessment; Regression test added |
-| 11 | Verify | `bug-test` | test.md | Reproduction passes; No new failures |
-| 12 | Postmortem | `postmortem` | postmortem.md | Contributing causes named; Actions owned and dated |
-| 13 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 8 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
+| 9 | Assess | `bug-assess` | .specify/bugs/<slug>/assessment.md | Reproduction recorded; Severity assigned |
+| 10 | Contain | `deploy` | containment.md | Impact stopped or bounded; Decision recorded |
+| 11 | Fix | `bug-fix` | fix.md; code | Scope matches assessment; Regression test added |
+| 12 | Verify | `bug-test` | test.md | Reproduction passes; No new failures |
+| 13 | Postmortem | `postmortem` | postmortem.md | Contributing causes named; Actions owned and dated |
 | 14 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 15 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 16 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 17 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 18 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 19 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 20 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 21 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 
 ### Research Brief (`research-brief`, v2.0.0)
 
@@ -315,19 +331,21 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 | 5 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 6 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 7 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
-| 8 | Question and protocol | `assess-define` | protocol.md | Question testable; Inclusion criteria fixed |
-| 9 | Search | `research` | search-log.md | Search reproducible; At least two source types |
-| 10 | Screen and appraise | `assess-research` | evidence-table.md | Exclusion reasons recorded; Quality appraised |
-| 11 | Synthesize | `assess-shape`, `assess-decide` | brief.md | Claims cited; Conflicts and gaps stated |
-| 12 | Editorial review | `editorial-review` | review.md | Two-source rule met; Independent review pass |
-| 13 | Publish | `publish`, `doc` | final.md; final.pdf | Version and date recorded; Sources archived |
-| 14 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 8 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
+| 9 | Question and protocol | `assess-define` | protocol.md | Question testable; Inclusion criteria fixed |
+| 10 | Search | `research` | search-log.md | Search reproducible; At least two source types |
+| 11 | Screen and appraise | `assess-research` | evidence-table.md | Exclusion reasons recorded; Quality appraised |
+| 12 | Synthesize | `assess-shape`, `assess-decide` | brief.md | Claims cited; Conflicts and gaps stated |
+| 13 | Editorial review | `editorial-review` | review.md | Two-source rule met; Independent review pass |
+| 14 | Publish | `publish`, `doc` | final.md; final.pdf | Version and date recorded; Sources archived |
 | 15 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 16 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 17 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 18 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 19 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 20 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 21 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 22 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 
 ### Long-form Guide / Course (`longform-guide`, v2.0.0)
 
@@ -347,19 +365,21 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 | 5 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 6 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 7 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
-| 8 | Frame | `assess-define` | brief.md | Outcome testable; Non-goals stated |
-| 9 | Outline | `plan` | outline.md | One idea per section; Exercises mapped |
-| 10 | Draft | `implement` | draft.md | Every claim sourced or labelled; Examples run |
-| 11 | Edit | `editorial-review` | review.md | Plain language pass; Two-source rule; Accessibility checked |
-| 12 | Design | `doc` | final.md; final.pdf | Renders correctly; Alt text present |
-| 13 | Publish | `publish`, `case-study` | published.md | Version and changelog; Distribution links verified |
-| 14 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 8 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
+| 9 | Frame | `assess-define` | brief.md | Outcome testable; Non-goals stated |
+| 10 | Outline | `plan` | outline.md | One idea per section; Exercises mapped |
+| 11 | Draft | `implement` | draft.md | Every claim sourced or labelled; Examples run |
+| 12 | Edit | `editorial-review` | review.md | Plain language pass; Two-source rule; Accessibility checked |
+| 13 | Design | `doc` | final.md; final.pdf | Renders correctly; Alt text present |
+| 14 | Publish | `publish`, `case-study` | published.md | Version and changelog; Distribution links verified |
 | 15 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 16 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 17 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 18 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 19 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 20 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 21 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 22 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 
 ### Consulting Engagement (`consulting-engagement`, v2.0.0)
 
@@ -379,20 +399,22 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 | 5 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 6 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 7 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
-| 8 | Discovery | `assess-intake`, `assess-research` | discovery.md | Problem and success metric agreed; Decision-maker named |
-| 9 | Proposal | `proposal` | proposal.md | Acceptance criteria per deliverable; Exclusions explicit |
-| 10 | Contract | `proposal` | sow.md | Signed before work; Change and termination process |
-| 11 | Mobilize | `doc` | charter.md; raid.md | Roles and cadence agreed; Access and data rules |
-| 12 | Deliver | `implement`, `checklist` | deliverables/; status-reports/ | Acceptance per deliverable; Risks current |
-| 13 | Handover | `editorial-review`, `doc` | handover.md | Client can operate it; Open items owned |
-| 14 | Close | `postmortem`, `case-study` | closure.md; case-study.md | Final payment; Lessons recorded |
-| 15 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 8 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
+| 9 | Discovery | `assess-intake`, `assess-research` | discovery.md | Problem and success metric agreed; Decision-maker named |
+| 10 | Proposal | `proposal` | proposal.md | Acceptance criteria per deliverable; Exclusions explicit |
+| 11 | Contract | `proposal` | sow.md | Signed before work; Change and termination process |
+| 12 | Mobilize | `doc` | charter.md; raid.md | Roles and cadence agreed; Access and data rules |
+| 13 | Deliver | `implement`, `checklist` | deliverables/; status-reports/ | Acceptance per deliverable; Risks current |
+| 14 | Handover | `editorial-review`, `doc` | handover.md | Client can operate it; Open items owned |
+| 15 | Close | `postmortem`, `case-study` | closure.md; case-study.md | Final payment; Lessons recorded |
 | 16 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 17 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 18 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 19 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 20 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 21 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 22 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 23 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 
 ### Proposal / Tender Response (`proposal-tender`, v2.0.0)
 
@@ -412,25 +434,28 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 | 5 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 6 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 7 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
-| 8 | Parse requirements | `assess-intake` | matrix.md | Every requirement mapped; Scoring criteria known |
-| 9 | Shape solution | `assess-shape` | solution.md | Approach answers criteria; Assumptions listed |
-| 10 | Price | `proposal` | pricing.md | Margin acceptable; Options priced |
-| 11 | Risk and compliance | `security-review`, `checklist` | risk.md | Knock-out risks addressed; Compliance evidence |
-| 12 | Submit | `editorial-review`, `doc` | proposal.pdf | Requirement coverage complete; Editorial pass |
-| 13 | Grant and funder compliance | `checklist`, `proposal` | funder-matrix.md | Eligibility proven; Every criterion mapped |
-| 14 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
-| 15 | Grant and funder compliance | `checklist`, `proposal` | funder-matrix.md | Eligibility proven; Every criterion mapped |
-| 16 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
-| 17 | Grant and funder compliance | `checklist`, `proposal` | funder-matrix.md | Eligibility proven; Every criterion mapped |
-| 18 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
-| 19 | Grant and funder compliance | `checklist`, `proposal` | funder-matrix.md | Eligibility proven; Every criterion mapped |
-| 20 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
-| 21 | Grant and funder compliance | `checklist`, `proposal` | funder-matrix.md | Eligibility proven; Every criterion mapped |
-| 22 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
-| 23 | Grant and funder compliance | `checklist`, `proposal` | funder-matrix.md | Eligibility proven; Every criterion mapped |
-| 24 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
-| 25 | Grant and funder compliance | `checklist`, `proposal` | funder-matrix.md | Eligibility proven; Every criterion mapped |
-| 26 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 8 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
+| 9 | Parse requirements | `assess-intake` | matrix.md | Every requirement mapped; Scoring criteria known |
+| 10 | Shape solution | `assess-shape` | solution.md | Approach answers criteria; Assumptions listed |
+| 11 | Price | `proposal` | pricing.md | Margin acceptable; Options priced |
+| 12 | Risk and compliance | `security-review`, `checklist` | risk.md | Knock-out risks addressed; Compliance evidence |
+| 13 | Submit | `editorial-review`, `doc` | proposal.pdf | Requirement coverage complete; Editorial pass |
+| 14 | Grant and funder compliance | `checklist`, `proposal` | funder-matrix.md | Eligibility proven; Every criterion mapped |
+| 15 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 16 | Grant and funder compliance | `checklist`, `proposal` | funder-matrix.md | Eligibility proven; Every criterion mapped |
+| 17 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 18 | Grant and funder compliance | `checklist`, `proposal` | funder-matrix.md | Eligibility proven; Every criterion mapped |
+| 19 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 20 | Grant and funder compliance | `checklist`, `proposal` | funder-matrix.md | Eligibility proven; Every criterion mapped |
+| 21 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 22 | Grant and funder compliance | `checklist`, `proposal` | funder-matrix.md | Eligibility proven; Every criterion mapped |
+| 23 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 24 | Grant and funder compliance | `checklist`, `proposal` | funder-matrix.md | Eligibility proven; Every criterion mapped |
+| 25 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 26 | Grant and funder compliance | `checklist`, `proposal` | funder-matrix.md | Eligibility proven; Every criterion mapped |
+| 27 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 28 | Grant and funder compliance | `checklist`, `proposal` | funder-matrix.md | Eligibility proven; Every criterion mapped |
+| 29 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 
 ### Career Evidence Pack (`career-evidence-pack`, v2.0.0)
 
@@ -450,19 +475,21 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 | 5 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 6 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 7 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
-| 8 | Inventory evidence | `assess-intake` | inventory.md | Every claim has proof; Gaps named |
-| 9 | Write case studies | `case-study` | case-studies/ | Four signals present; Measured outcome |
-| 10 | Portfolio | `publish`, `doc` | portfolio.md | Loads on mobile; Links live |
-| 11 | CV and profiles | `doc` | cv.md | Tailored to target; Consistent dates |
-| 12 | Applications | `research`, `doc` | pipeline.md | Volume and quality targets; Conversion tracked |
-| 13 | Interview | `case-study` | interview-prep.md | Stories rehearsed; Evidence at hand |
-| 14 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 8 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
+| 9 | Inventory evidence | `assess-intake` | inventory.md | Every claim has proof; Gaps named |
+| 10 | Write case studies | `case-study` | case-studies/ | Four signals present; Measured outcome |
+| 11 | Portfolio | `publish`, `doc` | portfolio.md | Loads on mobile; Links live |
+| 12 | CV and profiles | `doc` | cv.md | Tailored to target; Consistent dates |
+| 13 | Applications | `research`, `doc` | pipeline.md | Volume and quality targets; Conversion tracked |
+| 14 | Interview | `case-study` | interview-prep.md | Stories rehearsed; Evidence at hand |
 | 15 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 16 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 17 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 18 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 19 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 20 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 21 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 22 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 
 ### Long-Horizon Plan Execution (`plan-execution`, v2.0.0)
 
@@ -482,26 +509,29 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 | 5 | Set up the plan workspace | `plan-init`, `plan-status`, `portfolio` | .sdd/plan.json; .sdd/state.json | Plan imported; Cursor and projects recorded |
 | 6 | Set up the plan workspace | `plan-init`, `plan-status`, `portfolio` | .sdd/plan.json; .sdd/state.json | Plan imported; Cursor and projects recorded |
 | 7 | Set up the plan workspace | `plan-init`, `plan-status`, `portfolio` | .sdd/plan.json; .sdd/state.json | Plan imported; Cursor and projects recorded |
-| 8 | Import plan | `plan-init` | .sdd/plan.json; .sdd/state.json | Phases/weeks/tasks parsed; Checkboxes and projects found |
-| 9 | Generate day packs | `today` | .sdd/days/; .sdd/context/current.md | Day packs exist; Context under 2 KB |
-| 10 | Execute days | `today`, `close` | .sdd/daily/ | Every tick has evidence; Daily log written |
-| 11 | Weekly review | `week`, `metrics` | .sdd/weeks/ | Metrics recorded; Next week set |
-| 12 | Monthly checkpoint | `month` | .sdd/months/ | Progress and decisions reviewed; Constraints named |
-| 13 | Phase gate | `gate` | .sdd/gates/ | Criteria evidenced; Decision recorded |
-| 14 | Refresh and portfolio | `plan-import`, `plan-status`, `portfolio`, `vault` | .sdd/plan.json; career/ | Model refreshed; Progress preserved; Vault exported |
-| 15 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
-| 16 | Refresh and portfolio | `plan-import`, `plan-status`, `portfolio`, `vault` | .sdd/plan.json; career/ | Model refreshed; Progress preserved; Vault exported |
-| 17 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
-| 18 | Refresh and portfolio | `plan-import`, `plan-status`, `portfolio`, `vault` | .sdd/plan.json; career/ | Model refreshed; Progress preserved; Vault exported |
-| 19 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
-| 20 | Refresh and portfolio | `plan-import`, `plan-status`, `portfolio`, `vault` | .sdd/plan.json; career/ | Model refreshed; Progress preserved; Vault exported |
-| 21 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
-| 22 | Refresh and portfolio | `plan-import`, `plan-status`, `portfolio`, `vault` | .sdd/plan.json; career/ | Model refreshed; Progress preserved; Vault exported |
-| 23 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
-| 24 | Refresh and portfolio | `plan-import`, `plan-status`, `portfolio`, `vault` | .sdd/plan.json; career/ | Model refreshed; Progress preserved; Vault exported |
-| 25 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
-| 26 | Refresh and portfolio | `plan-import`, `plan-status`, `portfolio`, `vault` | .sdd/plan.json; career/ | Model refreshed; Progress preserved; Vault exported |
-| 27 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 8 | Set up the plan workspace | `plan-init`, `plan-status`, `portfolio` | .sdd/plan.json; .sdd/state.json | Plan imported; Cursor and projects recorded |
+| 9 | Import plan | `plan-init` | .sdd/plan.json; .sdd/state.json | Phases/weeks/tasks parsed; Checkboxes and projects found |
+| 10 | Generate day packs | `today` | .sdd/days/; .sdd/context/current.md | Day packs exist; Context under 2 KB |
+| 11 | Execute days | `today`, `close` | .sdd/daily/ | Every tick has evidence; Daily log written |
+| 12 | Weekly review | `week`, `metrics` | .sdd/weeks/ | Metrics recorded; Next week set |
+| 13 | Monthly checkpoint | `month` | .sdd/months/ | Progress and decisions reviewed; Constraints named |
+| 14 | Phase gate | `gate` | .sdd/gates/ | Criteria evidenced; Decision recorded |
+| 15 | Refresh and portfolio | `plan-import`, `plan-status`, `portfolio`, `vault` | .sdd/plan.json; career/ | Model refreshed; Progress preserved; Vault exported |
+| 16 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 17 | Refresh and portfolio | `plan-import`, `plan-status`, `portfolio`, `vault` | .sdd/plan.json; career/ | Model refreshed; Progress preserved; Vault exported |
+| 18 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 19 | Refresh and portfolio | `plan-import`, `plan-status`, `portfolio`, `vault` | .sdd/plan.json; career/ | Model refreshed; Progress preserved; Vault exported |
+| 20 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 21 | Refresh and portfolio | `plan-import`, `plan-status`, `portfolio`, `vault` | .sdd/plan.json; career/ | Model refreshed; Progress preserved; Vault exported |
+| 22 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 23 | Refresh and portfolio | `plan-import`, `plan-status`, `portfolio`, `vault` | .sdd/plan.json; career/ | Model refreshed; Progress preserved; Vault exported |
+| 24 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 25 | Refresh and portfolio | `plan-import`, `plan-status`, `portfolio`, `vault` | .sdd/plan.json; career/ | Model refreshed; Progress preserved; Vault exported |
+| 26 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 27 | Refresh and portfolio | `plan-import`, `plan-status`, `portfolio`, `vault` | .sdd/plan.json; career/ | Model refreshed; Progress preserved; Vault exported |
+| 28 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 29 | Refresh and portfolio | `plan-import`, `plan-status`, `portfolio`, `vault` | .sdd/plan.json; career/ | Model refreshed; Progress preserved; Vault exported |
+| 30 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 
 ### Launch / Go-to-Market (`launch-gtm`, v2.0.0)
 
@@ -521,19 +551,21 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 | 5 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 6 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 7 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
-| 8 | Position | `assess-define`, `assess-shape` | positioning.md | One-sentence promise; Proof assets named |
-| 9 | Assets | `publish`, `doc` | launch-pack.md | Claims evidence-backed; Links tested |
-| 10 | Channels | `plan` | channel-plan.md | Channel-specific asset per channel; Effort budget |
-| 11 | Launch | `publish` | launch-log.md | All links verified; Support path live |
-| 12 | Measure | `metrics`, `operate` | metrics.md | Baseline and target; Instrumentation working |
-| 13 | Post-launch review | `postmortem`, `assess-decide` | review.md | Decision on next bet; Lessons recorded |
-| 14 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 8 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
+| 9 | Position | `assess-define`, `assess-shape` | positioning.md | One-sentence promise; Proof assets named |
+| 10 | Assets | `publish`, `doc` | launch-pack.md | Claims evidence-backed; Links tested |
+| 11 | Channels | `plan` | channel-plan.md | Channel-specific asset per channel; Effort budget |
+| 12 | Launch | `publish` | launch-log.md | All links verified; Support path live |
+| 13 | Measure | `metrics`, `operate` | metrics.md | Baseline and target; Instrumentation working |
+| 14 | Post-launch review | `postmortem`, `assess-decide` | review.md | Decision on next bet; Lessons recorded |
 | 15 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 16 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 17 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 18 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 19 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 20 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 21 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 22 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 
 ### Venture Validation (`venture-validation`, v2.0.0)
 
@@ -553,18 +585,20 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 | 5 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 6 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 7 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
-| 8 | Intake | `assess-intake` | intake.md | Claim falsifiable; Audience named |
-| 9 | Market evidence | `assess-research`, `research` | research.md | Two independent sources per claim; Against-case included |
-| 10 | Unit economics | `assess-shape` | economics.md | Assumptions explicit; Sensitivity checked |
-| 11 | Decision | `assess-decide` | decision.md | Go/kill with reasons; Kill criteria pre-written |
-| 12 | Handoff | `plan` | handoff.md | Chosen playbook; First gate criteria |
-| 13 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 8 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
+| 9 | Intake | `assess-intake` | intake.md | Claim falsifiable; Audience named |
+| 10 | Market evidence | `assess-research`, `research` | research.md | Two independent sources per claim; Against-case included |
+| 11 | Unit economics | `assess-shape` | economics.md | Assumptions explicit; Sensitivity checked |
+| 12 | Decision | `assess-decide` | decision.md | Go/kill with reasons; Kill criteria pre-written |
+| 13 | Handoff | `plan` | handoff.md | Chosen playbook; First gate criteria |
 | 14 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 15 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 16 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 17 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 18 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 19 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 20 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 21 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 
 ### Mobile App Delivery (`mobile-app`, v2.0.0)
 
@@ -583,18 +617,20 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 | 4 | Set up the workspace | `init`, `feature`, `status`, `template` | .specify/state.json; .specify/templates/; specs/ | Project initialized; Active feature recorded; Template stack resolves |
 | 5 | Set up the workspace | `init`, `feature`, `status`, `template` | .specify/state.json; .specify/templates/; specs/ | Project initialized; Active feature recorded; Template stack resolves |
 | 6 | Set up the workspace | `init`, `feature`, `status`, `template` | .specify/state.json; .specify/templates/; specs/ | Project initialized; Active feature recorded; Template stack resolves |
-| 7 | Specify | `specify`, `plan` | spec.md; plan.md | Platform scope fixed; Permissions justified |
-| 8 | Build | `implement`, `converge` | code; tests | Core journeys work offline; Tests pass |
-| 9 | Device and accessibility QA | `bug-test`, `editorial-review` | device-matrix.md; a11y-report.md | Oldest and newest OS tested; Screen reader journeys pass; Touch targets and contrast pass |
-| 10 | Privacy and store compliance | `security-review` | privacy-review.md | Declarations match collection; Deletion path exists |
-| 11 | Release | `deploy`, `publish` | release-plan.md | Signed and versioned; Staged rollout set; Crash reporting symbols uploaded |
-| 12 | Operate | `operate`, `metrics` | SLO.md | Crash/ANR thresholds; Update cadence owned |
-| 13 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 7 | Set up the workspace | `init`, `feature`, `status`, `template` | .specify/state.json; .specify/templates/; specs/ | Project initialized; Active feature recorded; Template stack resolves |
+| 8 | Specify | `specify`, `plan` | spec.md; plan.md | Platform scope fixed; Permissions justified |
+| 9 | Build | `implement`, `converge` | code; tests | Core journeys work offline; Tests pass |
+| 10 | Device and accessibility QA | `bug-test`, `editorial-review` | device-matrix.md; a11y-report.md | Oldest and newest OS tested; Screen reader journeys pass; Touch targets and contrast pass |
+| 11 | Privacy and store compliance | `security-review` | privacy-review.md | Declarations match collection; Deletion path exists |
+| 12 | Release | `deploy`, `publish` | release-plan.md | Signed and versioned; Staged rollout set; Crash reporting symbols uploaded |
+| 13 | Operate | `operate`, `metrics` | SLO.md | Crash/ANR thresholds; Update cadence owned |
 | 14 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 15 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 16 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 17 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 18 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 19 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 20 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 
 ### AI / LLM Product (`ai-llm-product`, v2.0.0)
 
@@ -613,17 +649,19 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 | 4 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 5 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 6 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
-| 7 | Frame risk | `assess-define`, `assess-research` | ai-risk.md | Intended use and limits; Non-AI alternative considered |
-| 8 | Specify and design | `specify`, `plan` | spec.md; plan.md | Evaluation criteria defined; Human override path |
-| 9 | Evaluate and red team | `implement`, `bug-test`, `security-review` | eval-report.md; red-team.md | Quality thresholds met; Injection and data-leak tests pass; Safety failures triaged |
-| 10 | Deploy with controls | `deploy`, `operate` | release-plan.md; SLO.md | Cost and latency budgets; Fallback and rollback |
-| 11 | Monitor and improve | `operate`, `metrics`, `postmortem` | monitoring.md | Quality and drift alerts; Review cadence |
-| 12 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 7 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
+| 8 | Frame risk | `assess-define`, `assess-research` | ai-risk.md | Intended use and limits; Non-AI alternative considered |
+| 9 | Specify and design | `specify`, `plan` | spec.md; plan.md | Evaluation criteria defined; Human override path |
+| 10 | Evaluate and red team | `implement`, `bug-test`, `security-review` | eval-report.md; red-team.md | Quality thresholds met; Injection and data-leak tests pass; Safety failures triaged |
+| 11 | Deploy with controls | `deploy`, `operate` | release-plan.md; SLO.md | Cost and latency budgets; Fallback and rollback |
+| 12 | Monitor and improve | `operate`, `metrics`, `postmortem` | monitoring.md | Quality and drift alerts; Review cadence |
 | 13 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 14 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 15 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 16 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 17 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 18 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 19 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 
 ### API / SDK Platform (`api-platform`, v2.0.0)
 
@@ -642,17 +680,19 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 | 4 | Set up the workspace | `init`, `feature`, `status`, `template` | .specify/state.json; .specify/templates/; specs/ | Project initialized; Active feature recorded; Template stack resolves |
 | 5 | Set up the workspace | `init`, `feature`, `status`, `template` | .specify/state.json; .specify/templates/; specs/ | Project initialized; Active feature recorded; Template stack resolves |
 | 6 | Set up the workspace | `init`, `feature`, `status`, `template` | .specify/state.json; .specify/templates/; specs/ | Project initialized; Active feature recorded; Template stack resolves |
-| 7 | Design the contract | `specify`, `plan` | openapi.yaml; plan.md | Contract reviewed; Error model defined; Versioning chosen |
-| 8 | Build and test | `implement`, `converge` | code; tests | Contract tests pass; Backward compatibility checked |
-| 9 | Document and publish SDK | `editorial-review`, `doc`, `publish` | docs/; CHANGELOG.md | Every endpoint documented; Examples tested |
-| 10 | Release and deprecate | `deploy`, `publish` | release-plan.md; deprecation.md | Migration guide; Deprecation timeline; Rollback |
-| 11 | Operate | `operate`, `metrics` | SLO.md | Usage and error budgets; Support path |
-| 12 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 7 | Set up the workspace | `init`, `feature`, `status`, `template` | .specify/state.json; .specify/templates/; specs/ | Project initialized; Active feature recorded; Template stack resolves |
+| 8 | Design the contract | `specify`, `plan` | openapi.yaml; plan.md | Contract reviewed; Error model defined; Versioning chosen |
+| 9 | Build and test | `implement`, `converge` | code; tests | Contract tests pass; Backward compatibility checked |
+| 10 | Document and publish SDK | `editorial-review`, `doc`, `publish` | docs/; CHANGELOG.md | Every endpoint documented; Examples tested |
+| 11 | Release and deprecate | `deploy`, `publish` | release-plan.md; deprecation.md | Migration guide; Deprecation timeline; Rollback |
+| 12 | Operate | `operate`, `metrics` | SLO.md | Usage and error budgets; Support path |
 | 13 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 14 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 15 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 16 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 17 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 18 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 19 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 
 ### Frontend & Accessibility (`frontend-accessibility`, v2.0.0)
 
@@ -671,17 +711,19 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 | 4 | Set up the workspace | `init`, `feature`, `status`, `template` | .specify/state.json; .specify/templates/; specs/ | Project initialized; Active feature recorded; Template stack resolves |
 | 5 | Set up the workspace | `init`, `feature`, `status`, `template` | .specify/state.json; .specify/templates/; specs/ | Project initialized; Active feature recorded; Template stack resolves |
 | 6 | Set up the workspace | `init`, `feature`, `status`, `template` | .specify/state.json; .specify/templates/; specs/ | Project initialized; Active feature recorded; Template stack resolves |
-| 7 | Design system and flows | `specify`, `plan` | design-system.md; plan.md | States defined; Responsive rules |
-| 8 | Build | `implement` | code; tests | Keyboard paths work; Semantics correct |
-| 9 | Accessibility audit | `editorial-review`, `bug-test` | a11y-report.md | No critical violations; Screen reader flows pass; Focus and target size pass |
-| 10 | Performance | `deploy`, `operate` | perf-report.md | Core Web Vitals budgets; Bundle budget |
-| 11 | Release | `deploy`, `publish` | release-plan.md | Smoke and rollback; RUM enabled |
-| 12 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 7 | Set up the workspace | `init`, `feature`, `status`, `template` | .specify/state.json; .specify/templates/; specs/ | Project initialized; Active feature recorded; Template stack resolves |
+| 8 | Design system and flows | `specify`, `plan` | design-system.md; plan.md | States defined; Responsive rules |
+| 9 | Build | `implement` | code; tests | Keyboard paths work; Semantics correct |
+| 10 | Accessibility audit | `editorial-review`, `bug-test` | a11y-report.md | No critical violations; Screen reader flows pass; Focus and target size pass |
+| 11 | Performance | `deploy`, `operate` | perf-report.md | Core Web Vitals budgets; Bundle budget |
+| 12 | Release | `deploy`, `publish` | release-plan.md | Smoke and rollback; RUM enabled |
 | 13 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 14 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 15 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 16 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 17 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 18 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 19 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 
 ### Analytics / Data Product (`data-product`, v2.0.0)
 
@@ -700,17 +742,19 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 | 4 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 5 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 6 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
-| 7 | Define metrics | `assess-define`, `specify` | metrics-spec.md | Definitions unambiguous; Owners named |
-| 8 | Build pipeline | `implement`, `converge` | code; tests | Freshness and schema tests; Idempotent loads |
-| 9 | Validate | `bug-test`, `checklist` | validation.md | Reconciles to source; Null/duplicate handling |
-| 10 | Publish | `doc`, `publish` | dashboard.md | Access and permissions; Definitions visible |
-| 11 | Adoption and review | `metrics`, `operate` | adoption.md | Usage measured; Feedback loop |
-| 12 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 7 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
+| 8 | Define metrics | `assess-define`, `specify` | metrics-spec.md | Definitions unambiguous; Owners named |
+| 9 | Build pipeline | `implement`, `converge` | code; tests | Freshness and schema tests; Idempotent loads |
+| 10 | Validate | `bug-test`, `checklist` | validation.md | Reconciles to source; Null/duplicate handling |
+| 11 | Publish | `doc`, `publish` | dashboard.md | Access and permissions; Definitions visible |
+| 12 | Adoption and review | `metrics`, `operate` | adoption.md | Usage measured; Feedback loop |
 | 13 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 14 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 15 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 16 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 17 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 18 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 19 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 
 ### Legacy Migration (`legacy-migration`, v2.0.0)
 
@@ -729,17 +773,19 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 | 4 | Set up the workspace | `init`, `feature`, `status`, `template` | .specify/state.json; .specify/templates/; specs/ | Project initialized; Active feature recorded; Template stack resolves |
 | 5 | Set up the workspace | `init`, `feature`, `status`, `template` | .specify/state.json; .specify/templates/; specs/ | Project initialized; Active feature recorded; Template stack resolves |
 | 6 | Set up the workspace | `init`, `feature`, `status`, `template` | .specify/state.json; .specify/templates/; specs/ | Project initialized; Active feature recorded; Template stack resolves |
-| 7 | Inventory | `analyze`, `assess-intake` | inventory.md | Consumers mapped; Unknowns owned |
-| 8 | Migration plan | `plan`, `checklist` | migration-plan.md | Slice order; Rollback path; Success metrics |
-| 9 | Migrate slices | `implement`, `converge` | code; tests | Slice parity tests; No consumer breakage |
-| 10 | Verify dual-run | `bug-test`, `deploy` | dual-run-report.md | Reconciliation clean; Latency acceptable |
-| 11 | Cut over and decommission | `deploy`, `postmortem` | cutover.md | Cutover rehearsal; Decommission approved |
-| 12 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 7 | Set up the workspace | `init`, `feature`, `status`, `template` | .specify/state.json; .specify/templates/; specs/ | Project initialized; Active feature recorded; Template stack resolves |
+| 8 | Inventory | `analyze`, `assess-intake` | inventory.md | Consumers mapped; Unknowns owned |
+| 9 | Migration plan | `plan`, `checklist` | migration-plan.md | Slice order; Rollback path; Success metrics |
+| 10 | Migrate slices | `implement`, `converge` | code; tests | Slice parity tests; No consumer breakage |
+| 11 | Verify dual-run | `bug-test`, `deploy` | dual-run-report.md | Reconciliation clean; Latency acceptable |
+| 12 | Cut over and decommission | `deploy`, `postmortem` | cutover.md | Cutover rehearsal; Decommission approved |
 | 13 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 14 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 15 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 16 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 17 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 18 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 19 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 
 ### Compliance Readiness (`compliance-readiness`, v2.0.0)
 
@@ -758,17 +804,19 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 | 4 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 5 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 6 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
-| 7 | Scope and criteria | `security-review`, `checklist` | scope.md | Boundary written; Criteria justified |
-| 8 | Control map | `security-review` | control-map.md | Every criterion mapped; Owners named |
-| 9 | Gap assessment | `checklist`, `analyze` | gap-plan.md | Gaps prioritized; Remediation dated |
-| 10 | Evidence system | `operate`, `doc` | evidence-register.md | Evidence reproducible; Retention policy |
-| 11 | Internal test | `bug-test`, `postmortem` | internal-audit.md | Sample passes; Findings closed or accepted |
-| 12 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 7 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
+| 8 | Scope and criteria | `security-review`, `checklist` | scope.md | Boundary written; Criteria justified |
+| 9 | Control map | `security-review` | control-map.md | Every criterion mapped; Owners named |
+| 10 | Gap assessment | `checklist`, `analyze` | gap-plan.md | Gaps prioritized; Remediation dated |
+| 11 | Evidence system | `operate`, `doc` | evidence-register.md | Evidence reproducible; Retention policy |
+| 12 | Internal test | `bug-test`, `postmortem` | internal-audit.md | Sample passes; Findings closed or accepted |
 | 13 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 14 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 15 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 16 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 17 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 18 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 19 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 
 ### E-commerce Store (`commerce-store`, v2.0.0)
 
@@ -787,17 +835,19 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 | 4 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 5 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 6 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
-| 7 | Model the store | `specify`, `assess-shape` | store-spec.md | Tax and shipping rules; Refund policy |
-| 8 | Build | `implement`, `converge` | code; tests | Checkout paths; Error and retry |
-| 9 | Payments and PCI | `security-review`, `checklist` | pci-scope.md | No card data touches servers; Refund path tested |
-| 10 | Fulfilment | `operate`, `doc` | fulfilment.md | Exception queue; Customer notifications |
-| 11 | Launch | `deploy`, `publish`, `metrics` | launch-plan.md | Test order end to end; Monitoring and rollback |
-| 12 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 7 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
+| 8 | Model the store | `specify`, `assess-shape` | store-spec.md | Tax and shipping rules; Refund policy |
+| 9 | Build | `implement`, `converge` | code; tests | Checkout paths; Error and retry |
+| 10 | Payments and PCI | `security-review`, `checklist` | pci-scope.md | No card data touches servers; Refund path tested |
+| 11 | Fulfilment | `operate`, `doc` | fulfilment.md | Exception queue; Customer notifications |
+| 12 | Launch | `deploy`, `publish`, `metrics` | launch-plan.md | Test order end to end; Monitoring and rollback |
 | 13 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 14 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 15 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 16 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 17 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 18 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 19 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 
 ### Content Engine (`content-engine`, v2.0.0)
 
@@ -816,17 +866,19 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 | 4 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 5 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 6 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
-| 7 | Strategy | `assess-define`, `assess-research` | content-strategy.md | Audience and goal; Cadence realistic |
-| 8 | Calendar | `plan` | calendar.md | Pipeline coverage; Repurposing plan |
-| 9 | Produce | `implement`, `editorial-review` | drafts/; review.md | Two-source rule; Edited and accessible |
-| 10 | Distribute | `publish` | distribution.md | Links and metadata verified; Tracking |
-| 11 | Measure and iterate | `metrics`, `postmortem` | report.md | Metrics reviewed; Next cycle decisions |
-| 12 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 7 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
+| 8 | Strategy | `assess-define`, `assess-research` | content-strategy.md | Audience and goal; Cadence realistic |
+| 9 | Calendar | `plan` | calendar.md | Pipeline coverage; Repurposing plan |
+| 10 | Produce | `implement`, `editorial-review` | drafts/; review.md | Two-source rule; Edited and accessible |
+| 11 | Distribute | `publish` | distribution.md | Links and metadata verified; Tracking |
+| 12 | Measure and iterate | `metrics`, `postmortem` | report.md | Metrics reviewed; Next cycle decisions |
 | 13 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 14 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 15 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 16 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 17 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 18 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 19 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 
 ### Personal Operations (`personal-operations`, v2.0.0)
 
@@ -845,17 +897,19 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 | 4 | Set up the plan workspace | `plan-init`, `plan-status`, `portfolio` | .sdd/plan.json; .sdd/state.json | Plan imported; Cursor and projects recorded |
 | 5 | Set up the plan workspace | `plan-init`, `plan-status`, `portfolio` | .sdd/plan.json; .sdd/state.json | Plan imported; Cursor and projects recorded |
 | 6 | Set up the plan workspace | `plan-init`, `plan-status`, `portfolio` | .sdd/plan.json; .sdd/state.json | Plan imported; Cursor and projects recorded |
-| 7 | Baseline | `assess-intake`, `metrics` | baseline.md | Baseline recorded; Out-of-scope flagged |
-| 8 | Design routines | `plan` | operating-system.md | Routines sustainable; Owners and times |
-| 9 | Execute | `today`, `close` | .sdd/daily/ | Actions recorded; Evidence per action |
-| 10 | Review | `week`, `month`, `metrics` | reviews/ | Trends reviewed; Adjustments made |
-| 11 | Escalate | `bug-assess`, `proposal` | escalation.md | Professional path named; No advice substituted |
-| 12 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 7 | Set up the plan workspace | `plan-init`, `plan-status`, `portfolio` | .sdd/plan.json; .sdd/state.json | Plan imported; Cursor and projects recorded |
+| 8 | Baseline | `assess-intake`, `metrics` | baseline.md | Baseline recorded; Out-of-scope flagged |
+| 9 | Design routines | `plan` | operating-system.md | Routines sustainable; Owners and times |
+| 10 | Execute | `today`, `close` | .sdd/daily/ | Actions recorded; Evidence per action |
+| 11 | Review | `week`, `month`, `metrics` | reviews/ | Trends reviewed; Adjustments made |
+| 12 | Escalate | `bug-assess`, `proposal` | escalation.md | Professional path named; No advice substituted |
 | 13 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 14 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 15 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 16 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 17 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 18 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 19 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 
 ### Engine Operations (`engine-operations`, v2.0.0)
 
@@ -874,16 +928,18 @@ has setup and closeout. Select via `/sdd-engine` → **Start a playbook**.
 | 4 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 5 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
 | 6 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
-| 7 | Provision | `init`, `feature`, `integration`, `doctor` | .specify/state.json; .specify/integration.json | Init clean; Integration recorded; Doctor passes |
-| 8 | Compose | `extension`, `preset`, `bundle`, `template`, `artifact` | .specify/extensions.yml; manifests/; artifact list | Components reviewed; Composition resolves; No unread hooks |
-| 9 | Automate | `workflow`, `overlay`, `step`, `function`, `hooks` | .specify/workflows/; .specify/steps/; .specify/functions/ | Shell steps approved; Custom code trusted explicitly; Hooks surfaced |
-| 10 | Sources and auth | `catalog`, `auth` | .specify/state.json catalogs | Only trusted catalogs; Credentials host-scoped |
-| 11 | Author playbooks | `playbook-start`, `playbook-resume`, `playbook-compose` | .specify/playbooks/ | Stages and gates valid; No duplicate ids |
-| 12 | Retire | `upgrade`, `uninstall`, `postmortem`, `vault` | upgrade-report.md; vault/ | Modified files preserved; Specs retained or archived; Exit recorded |
-| 13 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 7 | Set up the workspace | `status`, `assess-intake`, `doc` | workspace notes | Inputs and constraints recorded; Owner and deadline named |
+| 8 | Provision | `init`, `feature`, `integration`, `doctor` | .specify/state.json; .specify/integration.json | Init clean; Integration recorded; Doctor passes |
+| 9 | Compose | `extension`, `preset`, `bundle`, `template`, `artifact` | .specify/extensions.yml; manifests/; artifact list | Components reviewed; Composition resolves; No unread hooks |
+| 10 | Automate | `workflow`, `overlay`, `step`, `function`, `hooks` | .specify/workflows/; .specify/steps/; .specify/functions/ | Shell steps approved; Custom code trusted explicitly; Hooks surfaced |
+| 11 | Sources and auth | `catalog`, `auth` | .specify/state.json catalogs | Only trusted catalogs; Credentials host-scoped |
+| 12 | Author playbooks | `playbook-start`, `playbook-resume`, `playbook-compose` | .specify/playbooks/ | Stages and gates valid; No duplicate ids |
+| 13 | Retire | `upgrade`, `uninstall`, `postmortem`, `vault` | upgrade-report.md; vault/ | Modified files preserved; Specs retained or archived; Exit recorded |
 | 14 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 15 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 16 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 17 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 | 18 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 19 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
+| 20 | Close out and hand over | `doc`, `artifact`, `upgrade`, `postmortem` | README.md; CHANGELOG.md; decision-log.md; artifact inventory | Documentation current; Artifacts inventoried; Lessons and follow-ups owned |
 

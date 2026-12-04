@@ -217,10 +217,14 @@ def test_every_question_has_recommended_options(tmp_path: Path):
     for stage in book["stages"]:
         for question in stage["questions"]:
             assert any(o.get("recommended") for o in question["options"])
-            normal = [o for o in question["options"] if not o.get("action")]
+            normal = [
+                o
+                for o in question["options"]
+                if not o.get("action") and o.get("value") != "research"
+            ]
             recommended = [o for o in normal if o.get("recommended")]
             if question["multiple"]:
-                assert len(recommended) >= 2
+                assert len(recommended) == len(normal)
             else:
                 assert len(recommended) == 1
             assert question["select_all_recommended"] is True
@@ -291,6 +295,133 @@ def test_brainstorm_recommendations_are_first_and_multiple(project: Path):
         project,
     )
     for question in result["brainstorm_request"]["question_tool"]["questions"]:
+        options = question["options"]
+        assert sum(1 for o in options if o["recommended"]) >= 2
+        flags = [bool(o["recommended"]) for o in options]
+        first_non = flags.index(False) if False in flags else len(flags)
+        assert all(flags[:first_non])
+
+
+def test_stage_navigator_lists_all_stages_and_actions(project: Path):
+    started = _new(project)
+    navigator = started["stage_navigator"]
+    assert navigator["total"] == 14
+    assert len(navigator["options"]) == 17
+    assert any(o["label"] == "Skip a stage" for o in navigator["options"])
+    assert any(o["label"] == "Redo a stage" for o in navigator["options"])
+    assert len(started["stage_todos"]) > 10
+
+
+def test_stage_skip_and_redo_preserve_history(project: Path):
+    _new(project)
+    skipped = run_sdd(
+        "playbook",
+        "stage",
+        "product-zero-to-one",
+        "--stage",
+        "3",
+        "--action",
+        "skip",
+        "--path",
+        project,
+    )
+    assert skipped["stage"]["id"] == "business-case"
+    assert skipped["stage_navigator"]["completed"] >= 0
+    run_sdd(
+        "playbook",
+        "answer",
+        "product-zero-to-one",
+        "--stage",
+        "3",
+        "--question",
+        "value-prop",
+        "--value",
+        "Old value",
+        "--path",
+        project,
+    )
+    redone = run_sdd(
+        "playbook",
+        "stage",
+        "product-zero-to-one",
+        "--stage",
+        "3",
+        "--action",
+        "redo",
+        "--path",
+        project,
+    )
+    assert redone["progress"]["answered"] == 0
+    archive = project / ".specify" / "playbooks" / "product-zero-to-one" / "archive"
+    assert any(archive.iterdir())
+
+
+def test_change_approval_and_rejection_are_recorded(project: Path):
+    _new(project)
+    proposed = run_sdd(
+        "playbook",
+        "change",
+        "product-zero-to-one",
+        "--stage",
+        "discovery",
+        "--aspect",
+        "Problem frequency",
+        "--current",
+        "weekly",
+        "--proposed",
+        "daily",
+        "--reason",
+        "Research shows daily reconciliation.",
+        "--source",
+        "https://example.com/source",
+        "--path",
+        project,
+    )
+    assert proposed["change"]["decision"] == "propose"
+    assert proposed["pending"]
+    approved = run_sdd(
+        "playbook",
+        "change",
+        "product-zero-to-one",
+        "--stage",
+        "discovery",
+        "--aspect",
+        "Problem frequency",
+        "--current",
+        "weekly",
+        "--proposed",
+        "daily",
+        "--reason",
+        "Research shows daily reconciliation.",
+        "--source",
+        "https://example.com/source",
+        "--approve",
+        "--path",
+        project,
+    )
+    assert approved["approved"]
+    assert approved["approved"][0]["aspect"] == "Problem frequency"
+
+
+def test_brainstorm_requires_research_before_questions(project: Path):
+    _new(project)
+    result = run_sdd(
+        "playbook",
+        "answer",
+        "product-zero-to-one",
+        "--stage",
+        "discovery",
+        "--question",
+        "outcome",
+        "--brainstorm",
+        "--path",
+        project,
+    )
+    request = result["brainstorm_request"]
+    assert request["research_required"] is True
+    assert request["research_request"]["queries"]
+    assert request["question_tool"]["questions"]
+    for question in request["question_tool"]["questions"]:
         options = question["options"]
         assert sum(1 for o in options if o["recommended"]) >= 2
         flags = [bool(o["recommended"]) for o in options]

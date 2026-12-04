@@ -75,6 +75,16 @@ steps:
     message: "Gate 7: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
     options: [approve, reject]
     on_reject: abort
+  - id: "setup"
+    command: "sdd.status"
+    input:
+      args: "complete stage Set up the workspace for Micro-SaaS Business"
+  - id: "gate-setup"
+    type: gate
+    verdict_input: "micro_saas_setup_verdict"
+    message: "Gate 8: Set up the workspace. Evidence: Inputs and constraints recorded; Owner and deadline named"
+    options: [approve, reject]
+    on_reject: abort
   - id: "validate"
     command: "sdd.assess"
     input:
@@ -82,7 +92,7 @@ steps:
   - id: "gate-validate"
     type: gate
     verdict_input: "micro_saas_validate_verdict"
-    message: "Gate 8: Validate demand. Evidence: Paid signal or strong proxy; Competitor gap named"
+    message: "Gate 9: Validate demand. Evidence: Paid signal or strong proxy; Competitor gap named"
     options: [approve, reject]
     on_reject: abort
   - id: "offer"
@@ -92,7 +102,7 @@ steps:
   - id: "gate-offer"
     type: gate
     verdict_input: "micro_saas_offer_verdict"
-    message: "Gate 9: Define offer and pricing. Evidence: Unit economics positive; Offer testable in one sentence"
+    message: "Gate 10: Define offer and pricing. Evidence: Unit economics positive; Offer testable in one sentence"
     options: [approve, reject]
     on_reject: abort
   - id: "build"
@@ -102,7 +112,7 @@ steps:
   - id: "gate-build"
     type: gate
     verdict_input: "micro_saas_build_verdict"
-    message: "Gate 10: Build the product. Evidence: MVP acceptance met; Billing tested"
+    message: "Gate 11: Build the product. Evidence: MVP acceptance met; Billing tested"
     options: [approve, reject]
     on_reject: abort
   - id: "launch"
@@ -112,7 +122,7 @@ steps:
   - id: "gate-launch"
     type: gate
     verdict_input: "micro_saas_launch_verdict"
-    message: "Gate 11: Launch. Evidence: Payment works end to end; Support channel live"
+    message: "Gate 12: Launch. Evidence: Payment works end to end; Support channel live"
     options: [approve, reject]
     on_reject: abort
   - id: "operate"
@@ -122,7 +132,7 @@ steps:
   - id: "gate-operate"
     type: gate
     verdict_input: "micro_saas_operate_verdict"
-    message: "Gate 12: Operate. Evidence: Incident path defined; Metrics reviewed weekly"
+    message: "Gate 13: Operate. Evidence: Incident path defined; Metrics reviewed weekly"
     options: [approve, reject]
     on_reject: abort
   - id: "review"
@@ -132,17 +142,7 @@ steps:
   - id: "gate-review"
     type: gate
     verdict_input: "micro_saas_review_verdict"
-    message: "Gate 13: Post-launch review. Evidence: Churn and conversion analyzed; Next bet chosen"
-    options: [approve, reject]
-    on_reject: abort
-  - id: "closeout"
-    command: "sdd.doc"
-    input:
-      args: "complete stage Close out and hand over for Micro-SaaS Business"
-  - id: "gate-closeout"
-    type: gate
-    verdict_input: "micro_saas_closeout_verdict"
-    message: "Gate 14: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    message: "Gate 14: Post-launch review. Evidence: Churn and conversion analyzed; Next bet chosen"
     options: [approve, reject]
     on_reject: abort
   - id: "closeout"
@@ -203,5 +203,25 @@ steps:
     type: gate
     verdict_input: "micro_saas_closeout_verdict"
     message: "Gate 20: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Micro-SaaS Business"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "micro_saas_closeout_verdict"
+    message: "Gate 21: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
+    options: [approve, reject]
+    on_reject: abort
+  - id: "closeout"
+    command: "sdd.doc"
+    input:
+      args: "complete stage Close out and hand over for Micro-SaaS Business"
+  - id: "gate-closeout"
+    type: gate
+    verdict_input: "micro_saas_closeout_verdict"
+    message: "Gate 22: Close out and hand over. Evidence: Documentation current; Artifacts inventoried; Lessons and follow-ups owned"
     options: [approve, reject]
     on_reject: abort
