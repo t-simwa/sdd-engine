@@ -10,7 +10,7 @@ RULES = """- Ask with the `question` tool for any missing folder, phase, task or
 - Hard evidence is required for completion: a URL, file path, screenshot path, or command output.
 - Never rewrite plan prose without the engine backup + `--yes` path.
 - Do not claim a gate passed without running the gate command."""
-ROOT = "C:\\Users\\Ted Simwa\\Desktop\\Vanity\\Education\\career-research"
+ROOT = "$env:SDD_PLANS"
 
 
 def page(name, title, authority, purpose, steps, calls, outputs, verify, rules=""):

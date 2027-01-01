@@ -14,7 +14,7 @@
 Register a scheduled task yourself after reviewing it:
 
 ```powershell
-$action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -WindowStyle Hidden -File `"$env:USERPROFILE\Desktop\Vanity\Projects\sdd-engine\scripts\watch.ps1`""
+$action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -WindowStyle Hidden -File `"$env:USERPROFILE\sdd-engine\scripts\watch.ps1`""
 $trigger = New-ScheduledTaskTrigger -AtLogOn
 Register-ScheduledTask -TaskName "sdd-engine-sync" -Action $action -Trigger $trigger
 ```

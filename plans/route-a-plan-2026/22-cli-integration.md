@@ -16,7 +16,7 @@ The professional-operations system (file 21) defines *what* world-class looks li
 | 4. Senses | MCP servers | The agent's hands and eyes: GitHub, Context7, Task Master, Serena, Playwright, Parallel (section 2) |
 | 5. Automation | GitHub Actions + gh-aw | The always-on colleagues: CI gates, release automation, issue triage (section 8) |
 
-Placement rule: **global** (`C:\Users\Ted Simwa\.config\kilo\`) for anything that applies everywhere (constitution rules, `/standup`, `/weekly`, the reviewer agent); **per-repo** (`.kilo/`) for project-specific commands and permissions. Both are loaded; project wins on name conflicts.
+Placement rule: **global** (`%USERPROFILE%\.config\kilo\`) for anything that applies everywhere (constitution rules, `/standup`, `/weekly`, the reviewer agent); **per-repo** (`.kilo/`) for project-specific commands and permissions. Both are loaded; project wins on name conflicts.
 
 Budget note: everything in this file is free-tier. The only paid items anywhere in the stack remain GitHub Pro (only if a private protected repo is ever needed — file 21 section 2.5) and Context7 Pro (only past 1,000 free doc calls/month).
 
@@ -24,7 +24,7 @@ Budget note: everything in this file is free-tier. The only paid items anywhere 
 
 ## 2. MCP servers — the agent's hands and eyes
 
-Add to `kilo.json` (global file: `C:\Users\Ted Simwa\.config\kilo\kilo.jsonc`, merged with your existing config). The `mcp` block below shows the additions; your existing `parallel` and `playwright` entries stay.
+Add to `kilo.json` (global file: `%USERPROFILE%\.config\kilo\kilo.jsonc`, merged with your existing config). The `mcp` block below shows the additions; your existing `parallel` and `playwright` entries stay.
 
 ### 2.1 GitHub official MCP server (the backbone)
 
@@ -166,7 +166,7 @@ Spec Kit writes `.specify/` scaffolding and the `/speckit.`-prefixed commands in
 
 ## 4. The AGENTS.md constitution (ready to paste)
 
-Append to the global `C:\Users\Ted Simwa\.config\kilo\AGENTS.md` (and mirror the repo-specific parts into each repository's `AGENTS.md`). This is the layer that makes every Kilo session — this one included — operate by file 21's rules without being told each time:
+Append to the global `%USERPROFILE%\.config\kilo\AGENTS.md` (and mirror the repo-specific parts into each repository's `AGENTS.md`). This is the layer that makes every Kilo session — this one included — operate by file 21's rules without being told each time:
 
 ```markdown
 ## Engineering operating rules (professional-operations system)
@@ -198,7 +198,7 @@ Per-repo `AGENTS.md` adds the project's specifics: the tech stack, the test comm
 
 ## 5. Kilo commands — the SOPs as slash commands
 
-Create these as markdown files. **Global** (in `C:\Users\Ted Simwa\.config\kilo\command\`) for the rhythms that apply everywhere; **per-repo** (`.kilo/command/`) for project-specific flows. Frontmatter: `description` (shown in the command list), optional `agent` (route to a role), `subtask: true` (run as a subtask). `$1`–`$N` take positional args, `$ARGUMENTS` the full string, `@file` injects file contents.
+Create these as markdown files. **Global** (in `%USERPROFILE%\.config\kilo\command\`) for the rhythms that apply everywhere; **per-repo** (`.kilo/command/`) for project-specific flows. Frontmatter: `description` (shown in the command list), optional `agent` (route to a role), `subtask: true` (run as a subtask). `$1`–`$N` take positional args, `$ARGUMENTS` the full string, `@file` injects file contents.
 
 ### 5.1 `/standup` — the 3-minute daily artifact (global)
 

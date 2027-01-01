@@ -178,7 +178,7 @@ stage-gated playbooks.
 Requires Python 3.11+; Windows PowerShell 5.1 works.
 
 ```powershell
-cd "$env:USERPROFILE\\Desktop\\Vanity\\Projects\\sdd-engine"
+cd "$env:USERPROFILE\\sdd-engine"
 python -m pip install -e ".[dev]"
 ./scripts/install-skill.ps1
 ```
